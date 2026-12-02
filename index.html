@@ -1948,7 +1948,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
             <div id="videoWatchLayout" class="h0w1e-watch-layout">
               <div class="h0w1e-watch-main">
                 <div id="h0w1eWatchStage" class="h0w1e-watch-stage" ondblclick="h0w1eToggleVideoFullscreen(event)" onmousemove="h0w1eShowVideoControls()" onpointerdown="h0w1eShowVideoControls()">
-                  <video id="h0w1eVideoPlayer" playsinline preload="metadata" crossorigin="anonymous" controlsList="nodownload noremoteplayback" class="h0w1e-video-element" onclick="h0w1eToggleVideoPlayback()"></video>
+                  <video id="h0w1eVideoPlayer" playsinline preload="metadata" controlsList="nodownload noremoteplayback" class="h0w1e-video-element" onclick="h0w1eToggleVideoPlayback()"></video>
                   <button id="videoCenterPlay" type="button" class="h0w1e-watch-center" onclick="h0w1eToggleVideoPlayback()" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
                   <div class="h0w1e-watch-controls" aria-label="Video controls">
                     <input id="videoSeek" class="h0w1e-video-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video" oninput="h0w1eSeekVideo(this.value)">
@@ -3862,7 +3862,19 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       player.addEventListener('ended', h0w1eHandleVideoEnded);
       player.addEventListener('error', () => {
         const status = document.getElementById('videoPlaybackStatus');
-        if (status) { status.textContent = 'This video could not be played. Check the R2 URL, format, Content-Type and CORS policy.'; status.classList.remove('hidden'); }
+        const mediaError = player.error;
+        const mediaErrorMessages = {
+          1: 'Playback was aborted before the video finished loading.',
+          2: 'The browser could not retrieve the video. Check the public R2 URL, object access and network connection.',
+          3: 'The browser received the video but could not decode it. Check the video codec and encoding.',
+          4: 'The browser does not support this video source or MIME type. Use MP4 with H.264 video and AAC audio, or a compatible WebM file.'
+        };
+        if (status) {
+          status.textContent = mediaError
+            ? `Video playback failed (browser error ${mediaError.code}): ${mediaErrorMessages[mediaError.code] || 'Unknown media playback error.'}`
+            : 'Video playback failed. Check the public R2 URL and video format.';
+          status.classList.remove('hidden');
+        }
         h0w1eSyncVideoControls();
       });
       document.addEventListener('fullscreenchange', h0w1eSyncVideoControls);
