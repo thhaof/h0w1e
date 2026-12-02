@@ -1941,23 +1941,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
                 <button id="videoAddToggleButton" type="button" class="h0w1e-primary-button ha-admin-only hidden" onclick="h0w1eToggleVideoAddForm()"><i class="fa-solid fa-plus"></i> ADD VIDEO</button>
               </div>
             </div>
-            <section id="videoAddPanel" class="h0w1e-video-add-panel hidden" aria-label="Add a video">
-              <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)">
-                <div class="h0w1e-video-add-heading"><strong>ADD VIDEO</strong><button type="button" class="h0w1e-icon-button" onclick="h0w1eToggleVideoAddForm(false)" aria-label="Close add video form"><i class="fa-solid fa-xmark"></i></button></div>
-                <div class="h0w1e-video-add-grid">
-                  <label class="h0w1e-video-form-field">TITLE<input id="h0w1eVideoAddTitle" class="h0w1e-video-form-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video title"></label>
-                  <label class="h0w1e-video-form-field">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="h0w1e-video-form-input" rows="2" maxlength="1000" placeholder="Optional description"></textarea></label>
-                  <label class="h0w1e-video-form-field h0w1e-video-form-wide">VIDEO URL<input id="h0w1eVideoAddUrl" class="h0w1e-video-form-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
-                  <label class="h0w1e-video-form-field h0w1e-video-form-wide">THUMBNAIL URL<input id="h0w1eVideoAddThumbnail" class="h0w1e-video-form-input" type="url" required inputmode="url" placeholder="https://.../videos/thumbnails/example.jpg"></label>
-                  <label class="h0w1e-video-form-field">1080P URL (OPTIONAL)<input id="h0w1eVideoAdd1080" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
-                  <label class="h0w1e-video-form-field">720P URL (OPTIONAL)<input id="h0w1eVideoAdd720" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
-                  <label class="h0w1e-video-form-field">480P URL (OPTIONAL)<input id="h0w1eVideoAdd480" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
-                  <label class="h0w1e-video-form-field">SUBTITLE WEBVTT URL (OPTIONAL)<input id="h0w1eVideoAddCaptions" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://.../captions.vtt"></label>
-                  <label class="h0w1e-video-form-field">SUBTITLE LANGUAGE<input id="h0w1eVideoAddCaptionsLang" class="h0w1e-video-form-input" type="text" maxlength="12" value="en" placeholder="en"></label>
-                </div>
-                <div class="h0w1e-video-add-footer"><p id="h0w1eVideoAddStatus" role="status" aria-live="polite"></p><div><button type="button" class="h0w1e-secondary-button" onclick="h0w1eToggleVideoAddForm(false)">CANCEL</button><button id="h0w1eVideoAddSubmit" type="submit" class="h0w1e-primary-button"><i class="fa-solid fa-plus"></i> ADD VIDEO</button></div></div>
-              </form>
-            </section>
+            <!-- Add Video modal is mounted at body level with other dialogs. -->
             <div id="videoGrid" class="h0w1e-video-grid"></div>
           </div>
 
@@ -2535,6 +2519,26 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     </div>
   </div>
 
+
+  <div id="videoAddPanel" class="h0w1e-video-add-modal hidden" role="dialog" aria-modal="true" aria-label="Add a video" onclick="if(event.target===this)h0w1eToggleVideoAddForm(false)">
+              <div class="h0w1e-video-add-dialog">
+              <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)">
+                <div class="h0w1e-video-add-heading"><strong>ADD VIDEO</strong><button type="button" class="h0w1e-icon-button" onclick="h0w1eToggleVideoAddForm(false)" aria-label="Close add video form"><i class="fa-solid fa-xmark"></i></button></div>
+                <div class="h0w1e-video-add-grid">
+                  <label class="h0w1e-video-form-field">TITLE<input id="h0w1eVideoAddTitle" class="h0w1e-video-form-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video title"></label>
+                  <label class="h0w1e-video-form-field">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="h0w1e-video-form-input" rows="2" maxlength="1000" placeholder="Optional description"></textarea></label>
+                  <label class="h0w1e-video-form-field h0w1e-video-form-wide">VIDEO URL<input id="h0w1eVideoAddUrl" class="h0w1e-video-form-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
+                  <label class="h0w1e-video-form-field h0w1e-video-form-wide">THUMBNAIL URL<input id="h0w1eVideoAddThumbnail" class="h0w1e-video-form-input" type="url" required inputmode="url" placeholder="https://.../videos/thumbnails/example.jpg"></label>
+                  <label class="h0w1e-video-form-field">1080P URL (OPTIONAL)<input id="h0w1eVideoAdd1080" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
+                  <label class="h0w1e-video-form-field">720P URL (OPTIONAL)<input id="h0w1eVideoAdd720" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
+                  <label class="h0w1e-video-form-field">480P URL (OPTIONAL)<input id="h0w1eVideoAdd480" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
+                  <label class="h0w1e-video-form-field">SUBTITLE WEBVTT URL (OPTIONAL)<input id="h0w1eVideoAddCaptions" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://.../captions.vtt"></label>
+                  <label class="h0w1e-video-form-field">SUBTITLE LANGUAGE<input id="h0w1eVideoAddCaptionsLang" class="h0w1e-video-form-input" type="text" maxlength="12" value="en" placeholder="en"></label>
+                </div>
+                <div class="h0w1e-video-add-footer"><p id="h0w1eVideoAddStatus" role="status" aria-live="polite"></p><div><button type="button" class="h0w1e-secondary-button" onclick="h0w1eToggleVideoAddForm(false)">CANCEL</button><button id="h0w1eVideoAddSubmit" type="submit" class="h0w1e-primary-button"><i class="fa-solid fa-plus"></i> ADD VIDEO</button></div></div>
+              </form>
+                          </div>
+            </div>
 
   <!-- Manual video catalog entry: upload the large video object directly to R2 first. -->
   <!-- PHASE 3 CHAT DIALOGS — intentionally do not close by outside clicks -->
@@ -3668,15 +3672,23 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       </button>`;
     }
     function h0w1eAlbumCard(album) {
-      return `<button type="button" class="h0w1e-media-card" onclick='openGroupDetail("album", decodeURIComponent(this.dataset.album))' data-album="${encodeDataValue(album.name)}">
+      const releaseType = String(album.type || 'Album').toUpperCase();
+      const releaseDate = groupBannerReleaseDate(album.releaseDate || '');
+      const artist = String(album.artist || '').trim();
+      const count = Number(album.count || 0);
+      return `<button type="button" class="h0w1e-media-card h0w1e-album-info-card" onclick='openGroupDetail("album", decodeURIComponent(this.dataset.album))' data-album="${encodeDataValue(album.name)}">
         <img class="h0w1e-media-cover" src="${haEscape(album.cover || '')}" alt="" loading="lazy" onerror="this.style.display='none'">
-        <h3>${haEscape(album.name)}</h3><p>${haEscape(albumDescriptionHTML(album).replace(/<[^>]*>/g,''))}</p>
+        <span class="h0w1e-media-card-kicker">${haEscape(releaseType)}</span>
+        <h3>${haEscape(album.name)}</h3>
+        <p class="h0w1e-media-card-artist">${haEscape(artist || 'Unknown artist')}</p>
+        <div class="h0w1e-media-card-meta"><span>${haEscape(releaseDate || 'Release date unavailable')}</span><span>${haEscape(formatCount(count, 'SONG'))}</span></div>
       </button>`;
     }
     function h0w1eArtistCard(name, artistSongs) {
-      return `<button type="button" class="h0w1e-media-card" onclick='openGroupDetail("artist", decodeURIComponent(this.dataset.artist))' data-artist="${encodeDataValue(name)}">
+      return `<button type="button" class="h0w1e-media-card h0w1e-artist-info-card" onclick='openGroupDetail("artist", decodeURIComponent(this.dataset.artist))' data-artist="${encodeDataValue(name)}">
         <span class="h0w1e-artist-avatar"><i class="fa-solid fa-microphone-lines"></i></span>
-        <h3>${haEscape(name)}</h3><p>${formatCount(artistSongs.length, 'SONG')}</p>
+        <span class="h0w1e-media-card-kicker">ARTIST</span>
+        <h3>${haEscape(name)}</h3><p class="h0w1e-media-card-artist">${haEscape(formatCount(artistSongs.length, 'SONG'))}</p>
       </button>`;
     }
     function h0w1ePlaylistCard(pl, isPublic = false) {
@@ -3756,9 +3768,9 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       if (!panel) return;
       const shouldOpen = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
       panel.classList.toggle('hidden', !shouldOpen);
+      document.body.classList.toggle('h0w1e-video-add-open', shouldOpen);
       if (shouldOpen) {
-        panel.scrollIntoView({behavior:'smooth',block:'nearest'});
-        setTimeout(() => document.getElementById('h0w1eVideoAddTitle')?.focus(), 80);
+        setTimeout(() => document.getElementById('h0w1eVideoAddTitle')?.focus(), 90);
       }
     }
     function h0w1eOpenVideoAddForm() {
@@ -3766,6 +3778,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       if (viewFromVisibleDOM() !== 'videos') switchView('videos');
       requestAnimationFrame(() => h0w1eToggleVideoAddForm(true));
     }
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const modal = document.getElementById('videoAddPanel');
+      const form = document.getElementById('h0w1eVideoAddForm');
+      if (!modal || modal.classList.contains('hidden') || form?.dataset.saving === '1') return;
+      h0w1eToggleVideoAddForm(false);
+    });
     async function h0w1eSaveVideoFromAdmin(event) {
       event?.preventDefault();
       if (!musicCanEdit() || !currentUser?.id) return;
@@ -8064,7 +8083,10 @@ function adminApplyAccess() {
   const nameEl = document.getElementById('menuDisplayName');
   if (nameEl) nameEl.textContent = isHowieAdmin ? 'Howie (Admin)' : (currentUser && currentUsername ? currentUsername.charAt(0).toUpperCase() + currentUsername.slice(1) : 'Guest');
   document.querySelectorAll('#adminDashboardView .ha-admin-only, #adminVideosView .ha-admin-only, #videosView .ha-admin-only').forEach(el => el.classList.toggle('hidden', !isHowieAdmin));
-  if (!isHowieAdmin) document.getElementById('videoAddPanel')?.classList.add('hidden');
+  if (!isHowieAdmin) {
+    document.getElementById('videoAddPanel')?.classList.add('hidden');
+    document.body.classList.remove('h0w1e-video-add-open');
+  }
   document.getElementById('haDashboardStats')?.classList.toggle('hidden', !isHowieAdmin);
   const description = document.getElementById('haManagementDescription');
   if (description) description.textContent = ''; // Reserved for older clients.
@@ -9714,6 +9736,143 @@ async function chatShareSong(id){
     #haMetrics .ha-metric small{font-size:7px!important;letter-spacing:.02em!important}
     #haMetrics .ha-metric strong{font-size:16px!important}
   }
+</style>
+
+
+<style id="h0w1e-rev4-styles">
+  /* SIDEBAR: each destination owns one accent, shared by icon, label, active surface and hover glow. */
+  #nav-home{--side-accent:#60a5fa;--side-rgb:96,165,250}
+  #nav-home.howie-management-selected{--side-accent:#a78bfa;--side-rgb:167,139,250}
+  #nav-chat{--side-accent:#c084fc;--side-rgb:192,132,252}
+  #nav-music{--side-accent:#22d3ee;--side-rgb:34,211,238}
+  #nav-videos{--side-accent:#fb7185;--side-rgb:251,113,133}
+  #nav-games{--side-accent:#34d399;--side-rgb:52,211,153}
+  #mainSidebar .nav-item{
+    border-left:4px solid transparent!important;
+    border-radius:10px!important;
+    transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease!important;
+  }
+  #mainSidebar .nav-item>i{color:var(--side-accent)!important;transition:color .18s ease,filter .18s ease!important}
+  #mainSidebar .nav-item>span:not(#chatSidebarBadge){transition:color .18s ease!important}
+  #mainSidebar .nav-item:is(:hover,.active-nav){
+    color:var(--side-accent)!important;
+    border-left-color:var(--side-accent)!important;
+    background:linear-gradient(90deg,rgba(var(--side-rgb),.18),rgba(var(--side-rgb),.035))!important;
+    box-shadow:inset 0 0 0 1px rgba(var(--side-rgb),.12),0 0 18px rgba(var(--side-rgb),.08)!important;
+  }
+  #mainSidebar .nav-item:is(:hover,.active-nav)>i{color:var(--side-accent)!important;filter:drop-shadow(0 0 7px rgba(var(--side-rgb),.40))}
+  #mainSidebar .nav-item:is(:hover,.active-nav)>span:not(#chatSidebarBadge){color:var(--side-accent)!important}
+  #mainSidebar .howie-home-nav.howie-has-admin:has(#nav-home.active-nav){border-left-color:#60a5fa!important;background:linear-gradient(90deg,rgba(96,165,250,.12),rgba(96,165,250,.025))!important}
+  #mainSidebar .howie-home-nav.howie-has-admin:has(#nav-home.active-nav.howie-management-selected){border-left-color:#a78bfa!important;background:linear-gradient(90deg,rgba(167,139,250,.15),rgba(167,139,250,.03))!important}
+  #mainSidebar .howie-home-nav.howie-has-admin #nav-home.active-nav{border-left-color:transparent!important;background:transparent!important;box-shadow:none!important}
+  #mainSidebar .howie-home-nav.howie-has-admin .howie-mode-switch{color:#a78bfa!important;transition:background .18s ease,color .18s ease!important}
+  #mainSidebar .howie-home-nav.howie-has-admin .howie-mode-switch:hover{background:rgba(167,139,250,.14)!important;color:#c4b5fd!important}
+  body.sidebar-collapsed #mainSidebar .nav-item:is(:hover,.active-nav){border-left-color:transparent!important;box-shadow:inset 0 0 0 1px rgba(var(--side-rgb),.15),0 0 16px rgba(var(--side-rgb),.08)!important}
+
+  /* ALBUM / ARTIST cards restore the richer pre-minimal information hierarchy. */
+  .h0w1e-album-info-card,.h0w1e-artist-info-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;gap:0!important}
+  .h0w1e-media-card-kicker{display:block!important;margin:1px 0 5px!important;color:#7db8ff!important;font-size:8px!important;font-weight:900!important;letter-spacing:.14em!important;line-height:1.2!important;text-transform:uppercase!important}
+  .h0w1e-album-info-card .h0w1e-media-card-kicker{color:#8b9cff!important}
+  .h0w1e-album-info-card h3,.h0w1e-artist-info-card h3{margin:0!important}
+  .h0w1e-media-card-artist{display:block!important;margin-top:4px!important;color:var(--tx-2,#cbd5e1)!important;font-size:10px!important;font-weight:650!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-transform:none!important}
+  .h0w1e-media-card-meta{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;margin-top:7px!important;padding-top:6px!important;border-top:1px solid var(--line,rgba(255,255,255,.09))!important;color:var(--tx-3,#9ca3af)!important;font-size:8px!important;line-height:1.3!important;text-transform:uppercase!important}
+  .h0w1e-media-card-meta span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .h0w1e-artist-info-card .h0w1e-artist-avatar{margin-bottom:9px!important}
+  .h0w1e-artist-info-card .h0w1e-media-card-kicker{color:#c084fc!important}
+  .h0w1e-artist-info-card .h0w1e-media-card-artist{color:var(--tx-3,#9ca3af)!important}
+
+  /* GAMES: use the actual space between header and player; hide page overflow and scale controls to viewport. */
+  main:has(#gamesView:not(.hidden)){overflow:hidden!important;padding:10px 22px!important}
+  #gamesView:not(.hidden){display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;height:calc(100dvh - 190px)!important;min-height:0!important;max-height:calc(100dvh - 190px)!important;overflow:hidden!important}
+  #gamesView>.mb-6{flex:0 0 auto!important;margin:0 0 6px!important}
+  #gamesView>.mb-6 .h0w1e-kicker{font-size:8px!important;margin-bottom:2px!important}
+  #gamesView>.mb-6 .h0w1e-page-title{font-size:clamp(20px,3vh,28px)!important;line-height:1.05!important;margin:0!important}
+  #gamesView .h0w1e-game-tabs{flex:0 0 auto!important;gap:5px!important;margin:0 auto 7px!important;padding:3px!important}
+  #gamesView .h0w1e-game-tabs button{min-height:29px!important;padding:6px 12px!important;font-size:9px!important}
+  #gamesView .h0w1e-game-panel:not(.hidden){display:flex!important;flex:1 1 0!important;flex-direction:column!important;justify-content:center!important;width:min(100%,900px)!important;max-width:900px!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;margin:0 auto!important;padding:clamp(7px,1.2vh,12px)!important;gap:clamp(4px,.8vh,8px)!important}
+  #gamesView .h0w1e-game-title-row{flex:0 0 auto!important;margin:0!important;min-height:24px!important}
+  #gamesView .h0w1e-game-title-row h2{font-size:clamp(14px,2vh,20px)!important}
+  #gamesView .h0w1e-game-title-row button{min-height:25px!important;padding:5px 9px!important;font-size:8px!important}
+  .h0w1e-game-2048-layout{grid-template-columns:minmax(0,1fr) minmax(120px,185px)!important;align-items:center!important;gap:clamp(8px,2vw,20px)!important;min-height:0!important;flex:1 1 auto!important}
+  .h0w1e-game-2048-panel .h0w1e-2048-board-wrap{width:min(38vh, min(100%, 300px))!important;max-width:100%!important}
+  .h0w1e-game-2048-panel .h0w1e-2048-board{gap:clamp(3px,.6vh,6px)!important;padding:clamp(4px,.8vh,8px)!important}
+  .h0w1e-game-side-controls{gap:clamp(5px,1vh,10px)!important}
+  .h0w1e-game-side-controls .h0w1e-game-controls{gap:clamp(4px,.8vh,8px)!important}
+  .h0w1e-game-side-controls .h0w1e-game-status{min-height:0!important;font-size:9px!important;line-height:1.3!important}
+  .h0w1e-game-hint{font-size:7px!important}
+  .h0w1e-direction-pad button{width:clamp(27px,4vh,36px)!important;height:clamp(25px,3.7vh,33px)!important}
+  .h0w1e-wordle-layout{grid-template-columns:minmax(0,1fr) minmax(210px,310px)!important;align-items:center!important;gap:clamp(8px,2vw,20px)!important;min-height:0!important;flex:1 1 auto!important}
+  .h0w1e-wordle-board{grid-template-columns:repeat(5,clamp(27px,4.2vh,37px))!important;gap:clamp(2px,.45vh,4px)!important;margin:0 auto 4px!important}
+  .h0w1e-wordle-cell{width:clamp(27px,4.2vh,37px)!important;height:clamp(27px,4.2vh,37px)!important;font-size:clamp(12px,2vh,17px)!important;border-radius:4px!important}
+  .h0w1e-wordle-play-area .h0w1e-game-status{min-height:0!important;margin:2px 0 0!important;font-size:8px!important}
+  .h0w1e-wordle-keyboard{max-width:310px!important;gap:clamp(2px,.45vh,4px)!important;margin:0 auto!important}
+  .h0w1e-wordle-keyrow{gap:clamp(2px,.35vh,4px)!important}
+  .h0w1e-wordle-key{height:clamp(25px,3.7vh,33px)!important;min-width:0!important;padding:0 2px!important;font-size:clamp(7px,1vh,9px)!important;border-radius:4px!important}
+  .h0w1e-wordle-key.wide{min-width:0!important;font-size:clamp(7px,.95vh,8px)!important}
+  @media(max-width:760px){
+    main:has(#gamesView:not(.hidden)){padding:8px 10px!important}
+    .h0w1e-game-2048-layout{grid-template-columns:minmax(0,1fr) minmax(105px,145px)!important;gap:7px!important}
+    .h0w1e-game-2048-panel .h0w1e-2048-board-wrap{width:min(34vh, min(100%, 240px))!important}
+    .h0w1e-wordle-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:4px!important;align-content:center!important}
+    .h0w1e-wordle-board{grid-template-columns:repeat(5,clamp(25px,3.8vh,32px))!important}
+    .h0w1e-wordle-cell{width:clamp(25px,3.8vh,32px)!important;height:clamp(25px,3.8vh,32px)!important}
+    .h0w1e-wordle-keyboard{max-width:min(100%,380px)!important}
+  }
+  @media(max-height:650px){
+    #gamesView>.mb-6{margin-bottom:3px!important}
+    #gamesView .h0w1e-game-tabs{margin-bottom:4px!important}
+    #gamesView .h0w1e-game-panel:not(.hidden){padding:4px!important;gap:3px!important}
+    .h0w1e-game-2048-panel .h0w1e-2048-board-wrap{width:min(31vh,220px,100%)!important}
+    .h0w1e-wordle-board{grid-template-columns:repeat(5,25px)!important;gap:2px!important}
+    .h0w1e-wordle-cell{width:25px!important;height:25px!important;font-size:11px!important}
+    .h0w1e-wordle-key{height:23px!important;font-size:7px!important}
+  }
+
+  /* ADD VIDEO: centered modal using the same presentation pattern as Music Upload. */
+  .h0w1e-video-add-modal{position:fixed!important;inset:0!important;z-index:125!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:14px!important;background:rgba(0,0,0,.82)!important;backdrop-filter:blur(8px)!important}
+  .h0w1e-video-add-modal.hidden{display:none!important}
+  .h0w1e-video-add-dialog{width:min(100%,760px)!important;max-height:92vh!important;overflow-y:auto!important;padding:20px!important;border:1px solid var(--line,#383c53)!important;border-radius:17px!important;background:var(--surface-2,#191b29)!important;color:var(--tx,#fff)!important;box-shadow:0 22px 70px rgba(0,0,0,.48)!important;text-transform:none!important}
+  .h0w1e-video-add-dialog .h0w1e-video-add-heading{margin-bottom:15px!important;font-size:15px!important}
+  .h0w1e-video-add-dialog .h0w1e-video-form-input{min-height:38px!important}
+  .h0w1e-video-add-dialog textarea.h0w1e-video-form-input{min-height:64px!important}
+  .h0w1e-video-add-dialog .h0w1e-video-add-footer{align-items:center!important;margin-top:16px!important}
+  body.h0w1e-video-add-open{overflow:hidden!important}
+  @media(max-width:600px){.h0w1e-video-add-dialog{padding:15px!important;max-height:94vh!important}.h0w1e-video-add-grid{grid-template-columns:minmax(0,1fr)!important}.h0w1e-video-form-wide{grid-column:auto!important}}
+
+  /* PRIVACY: neutral, compact rows; remove purple round panels and explanatory copy. */
+  #privacyHubModal .privacy-hub-dialog{width:min(100%,620px)!important;padding:18px 20px!important;border:1px solid var(--line,#34394a)!important;border-radius:12px!important;background:var(--surface-2,#191b29)!important;box-shadow:0 18px 50px rgba(0,0,0,.38)!important}
+  #privacyHubModal .privacy-hub-header{margin-bottom:4px!important}
+  #privacyHubModal .privacy-hub-eyebrow{display:none!important}
+  #privacyHubModal .privacy-hub-header h2{margin:0!important;color:var(--tx,#fff)!important;font-size:18px!important;letter-spacing:.02em!important}
+  #privacyHubModal .privacy-hub-header>.howie-live-button{padding:4px 8px!important;border:0!important;border-radius:4px!important;background:transparent!important;color:var(--tx-3,#9ca3af)!important}
+  #privacyHubModal .privacy-hub-dialog>p{display:none!important}
+  #privacyHubModal .privacy-hub-section{margin:8px 0 0!important;padding:12px 0!important;border:0!important;border-top:1px solid var(--line,#34394a)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+  #privacyHubModal .privacy-hub-section>h3,#privacyHubModal .privacy-hub-section .chat-sound-head h3{margin:0 0 5px!important;color:var(--tx-2,#d1d5db)!important;font-size:10px!important;font-weight:850!important;letter-spacing:.08em!important}
+  #privacyHubModal .privacy-hub-section>h3 i,#privacyHubModal .privacy-hub-section .chat-sound-head h3 i{display:none!important}
+  #privacyHubModal .privacy-hub-section>p:not(#howiePrivacyStatus):not(#chatSoundSettingsStatus){display:none!important}
+  #privacyHubModal .howie-live-field{padding:9px 0!important;border-bottom:1px solid var(--line,#34394a)!important}
+  #privacyHubModal .howie-live-field label{font-size:11px!important;font-weight:700!important}
+  #privacyHubModal .howie-live-field small{display:none!important}
+  #privacyHubModal .howie-live-field select{padding:6px 8px!important;min-width:120px!important;max-width:155px!important;border:1px solid var(--line,#42485b)!important;border-radius:5px!important;background:var(--input,#242735)!important}
+  #privacyHubModal .howie-live-field input[type=checkbox],#privacyHubModal .chat-sound-option input,#privacyHubModal .chat-receipts-setting input[type=checkbox]{accent-color:#9ca3af!important}
+  #privacyHubModal .howie-online-row{padding:8px 0!important}
+  #privacyHubModal .howie-online-tag,#privacyHubModal .howie-live-tag{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--tx-3,#9ca3af)!important;font-size:9px!important}
+  #privacyHubModal .howie-online-dot{box-shadow:none!important}
+  #privacyHubModal .chat-sound-option{align-items:center!important;padding:7px 0!important;margin:0!important;border:0!important;border-bottom:1px solid var(--line,#34394a)!important;border-radius:0!important;background:transparent!important}
+  #privacyHubModal .chat-sound-option:has(input:checked){border-color:var(--line,#34394a)!important;background:transparent!important}
+  #privacyHubModal .chat-sound-option small,#privacyHubModal .chat-sound-volume small,#privacyHubModal .chat-receipts-setting small{display:none!important}
+  #privacyHubModal .chat-sound-option strong{font-size:10px!important}
+  #privacyHubModal .chat-sound-volume{margin-top:10px!important}
+  #privacyHubModal .chat-sound-volume label{font-size:10px!important}
+  #privacyHubModal .chat-sound-volume input{margin:7px 0!important}
+  #privacyHubModal .chat-receipts-setting{margin-top:10px!important;padding:10px 0 3px!important;border-top:1px solid var(--line,#34394a)!important}
+  #privacyHubModal .chat-receipts-setting strong{font-size:10px!important;margin:0!important}
+  #privacyHubModal .howie-live-buttons{gap:6px!important;margin-top:11px!important}
+  #privacyHubModal .howie-live-button{padding:7px 10px!important;border:1px solid var(--line,#44485b)!important;border-radius:5px!important;background:transparent!important;color:var(--tx-2,#d1d5db)!important;font-size:9px!important}
+  #privacyHubModal .howie-live-button.main{border-color:#626b7b!important;background:#343b49!important;color:#fff!important}
+  #privacyHubModal .privacy-hub-footer{padding-top:8px!important}
+  #privacyHubModal #howiePrivacyStatus,#privacyHubModal #chatSoundSettingsStatus{font-size:10px!important;margin:5px 0!important}
+  @media(max-width:620px){#privacyHubModal .privacy-hub-dialog{padding:14px!important}#privacyHubModal .privacy-hub-section{padding:9px 0!important}}
 </style>
 
 </body>
