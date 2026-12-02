@@ -1376,7 +1376,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
   .h0w1e-video-card:hover{transform:translateY(-2px);border-color:rgba(244,114,182,.45)}
   .h0w1e-video-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#202231;display:flex;align-items:center;justify-content:center;color:#fb7185;font-size:36px}
   .h0w1e-video-card-body{padding:12px}.h0w1e-video-card h3{font-size:13px;font-weight:850;color:var(--tx,#fff);text-transform:none;line-height:1.4}.h0w1e-video-card p{font-size:10px;color:var(--tx-3,#a1a1aa);margin-top:6px;text-transform:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px}
-  .h0w1e-video-card-actions{display:flex;justify-content:flex-end;padding:0 12px 12px}.h0w1e-video-card-actions button{font-size:10px;font-weight:800;color:#fda4af;border:1px solid rgba(251,113,133,.24);padding:5px 8px;border-radius:8px}
   .h0w1e-icon-button{width:34px;height:34px;border:1px solid var(--line,rgba(255,255,255,.13));border-radius:10px;color:var(--tx-2,#ddd);display:flex;align-items:center;justify-content:center}
   .h0w1e-game-tabs{display:flex;gap:8px;margin-bottom:15px}.h0w1e-game-tabs button{padding:9px 16px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:10px;font-size:11px;font-weight:850;color:var(--tx-2,#cbd5e1)}.h0w1e-game-tabs button.active{background:rgba(59,130,246,.18);border-color:#60a5fa;color:#bfdbfe}
   .h0w1e-game-panel{max-width:560px;margin:0 auto}.h0w1e-game-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:15px}.h0w1e-game-title-row h2{font-size:23px;font-weight:900;color:var(--tx,#fff)}.h0w1e-game-title-row p{font-size:11px;color:var(--tx-3,#9ca3af);margin-top:3px}
@@ -1832,12 +1831,12 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
               <i class="fa-solid fa-right-left" aria-hidden="true"></i>
             </button>
           </div>
-          <a href="#" onclick="openMusicUploadModal(); return false;" id="nav-upload" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase"><i class="fa-solid fa-cloud-arrow-up text-lg w-5 text-center text-blue-400"></i><span>UPLOAD</span></a>
-          <a href="#" onclick="switchView('chat'); return false;" id="nav-chat" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase"><i class="fa-solid fa-comments text-lg w-5 text-center text-purple-400"></i><span>CHATS</span><span id="chatSidebarBadge" class="hidden ml-auto rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white" style="background:#7563e8">0</span></a>
+          <a href="#" onclick="switchView('chat'); return false;" id="nav-chat" title="Chats" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase"><i class="fa-solid fa-comments text-lg w-5 text-center text-purple-400"></i><span>CHATS</span><span id="chatSidebarBadge" class="hidden ml-auto rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white" style="background:#7563e8">0</span></a>
           <hr class="border-gray-800/80 my-3 mx-1">
-          <a href="#" onclick="switchView('music'); return false;" id="nav-music" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-music text-lg w-5 text-center text-blue-400"></i><span>MUSIC</span></a>
-          <a href="#" onclick="switchView('videos'); return false;" id="nav-videos" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-film text-lg w-5 text-center text-rose-400"></i><span>VIDEOS</span></a>
-          <a href="#" onclick="switchView('games'); return false;" id="nav-games" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-gamepad text-lg w-5 text-center text-emerald-400"></i><span>GAMES</span></a>
+          <div class="library-nav-label">LIBRARY</div>
+          <a href="#" onclick="switchView('music'); return false;" id="nav-music" title="Music" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-music text-lg w-5 text-center text-blue-400"></i><span>MUSIC</span></a>
+          <a href="#" onclick="switchView('videos'); return false;" id="nav-videos" title="Videos" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-film text-lg w-5 text-center text-rose-400"></i><span>VIDEOS</span></a>
+          <a href="#" onclick="switchView('games'); return false;" id="nav-games" title="Games" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-gamepad text-lg w-5 text-center text-emerald-400"></i><span>GAMES</span></a>
         </nav>
 
         <!-- Hidden legacy containers retained for existing playlist helpers and share-link compatibility. -->
@@ -1887,7 +1886,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
               <button type="button" onclick="switchView('music')" class="h0w1e-quick-card"><i class="fa-solid fa-music text-blue-400"></i><span>MUSIC</span></button>
               <button type="button" onclick="switchView('videos')" class="h0w1e-quick-card"><i class="fa-solid fa-film text-rose-400"></i><span>VIDEOS</span></button>
               <button type="button" onclick="switchView('games')" class="h0w1e-quick-card"><i class="fa-solid fa-gamepad text-emerald-400"></i><span>GAMES</span></button>
-              <button id="homeQuickUpload" type="button" onclick="openMusicUploadModal()" class="h0w1e-quick-card hidden"><i class="fa-solid fa-cloud-arrow-up text-blue-400"></i><span>UPLOAD</span></button>
               <button id="homeQuickChats" type="button" onclick="switchView('chat')" class="h0w1e-quick-card hidden"><i class="fa-solid fa-comments text-violet-400"></i><span>CHATS</span></button>
             </div>
           </section>
@@ -1905,7 +1903,10 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
         <!-- MUSIC HUB: songs, albums, artists and playlists -->
         <div id="musicView" class="hidden">
-          <div class="mb-7"><p class="h0w1e-kicker">LIBRARY</p><h1 class="h0w1e-page-title">MUSIC</h1><p class="text-sm text-gray-400 mt-2">Songs, albums, artists and playlists in one place.</p></div>
+          <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
+            <div><p class="h0w1e-kicker">LIBRARY</p><h1 class="h0w1e-page-title">MUSIC</h1><p class="text-sm text-gray-400 mt-2">Songs, albums, artists and playlists in one place.</p></div>
+            <button id="nav-upload" type="button" onclick="openMusicUploadModal()" class="h0w1e-primary-button hidden"><i class="fa-solid fa-cloud-arrow-up"></i> UPLOAD MUSIC</button>
+          </div>
           <section class="mb-9">
             <div class="h0w1e-section-head"><h2>SONGS <span id="musicSongsCount" class="h0w1e-count">0</span></h2><button type="button" onclick="switchView('discover')">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div>
             <div id="musicSongRail" class="h0w1e-media-rail"></div>
@@ -1928,17 +1929,44 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           </section>
         </div>
 
-        <!-- VIDEOS HUB: metadata is stored in Supabase; video files stay in R2. -->
+        <!-- VIDEOS HUB: read-only catalogue; video metadata is maintained directly in Supabase. -->
         <div id="videosView" class="hidden">
-          <div class="flex items-start justify-between gap-4 flex-wrap mb-6">
-            <div><p class="h0w1e-kicker">MULTIMEDIA LIBRARY</p><h1 class="h0w1e-page-title">VIDEOS</h1><p class="text-sm text-gray-400 mt-2">Stream videos stored in your public R2 bucket.</p></div>
-            <button id="videoAddOpenBtn" type="button" class="h0w1e-primary-button hidden" onclick="openVideoAddModal()"><i class="fa-solid fa-plus"></i> ADD VIDEO</button>
-          </div>
-          <section id="videoPlayerPanel" class="h0w1e-video-player-panel hidden mb-7">
-            <div class="flex items-center justify-between gap-3 mb-3"><div class="min-w-0"><h2 id="videoPlayerTitle" class="text-lg font-extrabold text-white truncate">VIDEO</h2><p id="videoPlayerDescription" class="text-xs text-gray-400 mt-1"></p></div><button type="button" onclick="closeH0wieVideo()" class="h0w1e-icon-button" aria-label="Close video player"><i class="fa-solid fa-xmark"></i></button></div>
-            <video id="h0w1eVideoPlayer" controls playsinline preload="metadata" controlsList="nodownload" class="h0w1e-video-element"></video>
+          <div class="mb-6"><p class="h0w1e-kicker">YOUR WATCH SPACE</p><h1 class="h0w1e-page-title">VIDEOS</h1><p class="text-sm text-gray-400 mt-2">A dedicated viewing space for your video library.</p></div>
+          <section id="videoPlayerPanel" class="h0w1e-watch-layout hidden mb-8" aria-label="Video player">
+            <div class="h0w1e-watch-main">
+              <div id="h0w1eWatchStage" class="h0w1e-watch-stage">
+                <video id="h0w1eVideoPlayer" playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture class="h0w1e-video-element" onclick="h0w1eToggleVideoPlayback()"></video>
+                <button id="videoCenterPlay" type="button" class="h0w1e-watch-center" onclick="h0w1eToggleVideoPlayback()" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
+                <div class="h0w1e-watch-controls" aria-label="Video controls">
+                  <input id="videoSeek" class="h0w1e-video-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video" oninput="h0w1eSeekVideo(this.value)">
+                  <div class="h0w1e-watch-control-row">
+                    <div class="h0w1e-watch-control-group">
+                      <button id="videoPlayButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoPlayback()" aria-label="Play or pause"><i id="videoPlayIcon" class="fa-solid fa-play"></i></button>
+                      <button type="button" class="h0w1e-watch-control" onclick="h0w1eSkipVideo(-10)" aria-label="Back 10 seconds"><i class="fa-solid fa-rotate-left"></i><small>10</small></button>
+                      <button type="button" class="h0w1e-watch-control" onclick="h0w1eSkipVideo(10)" aria-label="Forward 10 seconds"><i class="fa-solid fa-rotate-right"></i><small>10</small></button>
+                      <button id="videoMuteButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoMute()" aria-label="Mute"><i id="videoVolumeIcon" class="fa-solid fa-volume-high"></i></button>
+                      <input id="videoVolume" class="h0w1e-video-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Video volume" oninput="h0w1eSetVideoVolume(this.value)">
+                      <span id="videoTimeLabel" class="h0w1e-video-time">0:00 / 0:00</span>
+                    </div>
+                    <div class="h0w1e-watch-control-group">
+                      <button type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoFullscreen()" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+                      <button type="button" class="h0w1e-watch-control" onclick="closeH0wieVideo()" aria-label="Close player"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="h0w1e-watch-meta">
+                <p class="h0w1e-watch-eyebrow"><span class="h0w1e-watch-live-dot"></span> NOW WATCHING</p>
+                <h2 id="videoPlayerTitle">Choose a video</h2>
+                <p id="videoPlayerDescription"></p>
+              </div>
+            </div>
+            <aside class="h0w1e-watch-upnext" aria-label="Up next">
+              <div class="h0w1e-watch-upnext-head"><div><p class="h0w1e-watch-eyebrow">YOUR LIBRARY</p><h3>UP NEXT</h3></div><span id="videoUpNextCount">0</span></div>
+              <div id="videoUpNextList" class="h0w1e-watch-upnext-list"></div>
+            </aside>
           </section>
-          <p id="videoLibraryStatus" class="text-xs text-gray-500 mb-4" role="status" aria-live="polite"></p>
+          <div class="h0w1e-video-library-heading"><div><h2>VIDEO LIBRARY</h2><p>Choose a title to start watching.</p></div><p id="videoLibraryStatus" role="status" aria-live="polite">LOADING VIDEOS…</p></div>
           <div id="videoGrid" class="h0w1e-video-grid"></div>
         </div>
 
@@ -1973,7 +2001,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         <!-- ALL SONGS VIEW -->
         <div id="discoverView" class="hidden">
           <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-3 min-w-0">
+              <button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button>
               <h2 class="text-2xl font-extrabold tracking-tight text-white uppercase">SONGS <span id="totalSongsCount" class="text-xs font-medium text-gray-500 align-middle">0</span></h2>
               <button id="songsPlayAllBtn" onclick="playAllQueue([...sortSongsArray(songs, sortStates.songs)])" class="bg-blue-600/90 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl text-[10px] font-bold flex items-center gap-2 shadow-lg shadow-blue-600/20 transition active:scale-95 uppercase flex-shrink-0" title="PLAY ALL SONGS">
                 <i class="fa-solid fa-play"></i> PLAY ALL
@@ -1995,7 +2024,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         <!-- ALBUMS VIEW -->
         <div id="albumsView" class="hidden">
           <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
-            <h2 class="text-2xl font-extrabold tracking-tight text-white uppercase">FEATURED ALBUMS</h2>
+            <div class="flex items-center gap-3"><button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button><h2 class="text-2xl font-extrabold tracking-tight text-white uppercase">FEATURED ALBUMS</h2></div>
             <select data-sort-kind="albums" onchange="handleSortSelectChange('albums', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="artist">ARTIST</option><option value="release">RELEASE DATE</option></select>
           </div>
           <div id="albumList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -2004,7 +2033,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         <!-- ARTISTS VIEW -->
         <div id="artistsView" class="hidden">
           <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
-            <h2 class="text-2xl font-extrabold tracking-tight text-white uppercase">ARTISTS</h2>
+            <div class="flex items-center gap-3"><button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button><h2 class="text-2xl font-extrabold tracking-tight text-white uppercase">ARTISTS</h2></div>
             <select data-sort-kind="artists" onchange="handleSortSelectChange('artists', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="albums">ALBUM COUNT</option><option value="songs">SONG COUNT</option><option value="release">RELEASE DATE</option></select>
           </div>
           <div id="artistList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -2446,20 +2475,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
 
   <!-- Manual video catalog entry: upload the large video object directly to R2 first. -->
-  <div id="videoAddModal" class="fixed inset-0 bg-black/80 z-[96] flex items-center justify-center hidden backdrop-blur-sm p-3" role="dialog" aria-modal="true" aria-labelledby="videoAddTitle">
-    <div class="bg-[#181922] border border-gray-700 rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 normal-case">
-      <div class="flex items-center justify-between mb-5"><h2 id="videoAddTitle" class="text-lg font-extrabold text-white uppercase"><i class="fa-solid fa-film text-rose-400 mr-2"></i>ADD VIDEO</h2><button type="button" onclick="closeModal('videoAddModal')" class="text-gray-400 hover:text-white" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
-      <form id="videoAddForm" onsubmit="saveVideoMetadata(event)" class="space-y-4">
-        <label class="block text-xs text-gray-400">VIDEO TITLE<input id="videoMetaTitle" class="music-input mt-1" maxlength="160" required placeholder="Video name"></label>
-        <label class="block text-xs text-gray-400">PUBLIC VIDEO URL<input id="videoMetaUrl" class="music-input mt-1" type="url" required placeholder="https://pub-xxxx.r2.dev/videos/video.mp4"></label>
-        <label class="block text-xs text-gray-400">THUMBNAIL URL<input id="videoMetaThumbnail" class="music-input mt-1" type="url" required placeholder="https://pub-xxxx.r2.dev/videos/thumbnails/poster.jpg"></label>
-        <label class="block text-xs text-gray-400">DESCRIPTION (OPTIONAL)<textarea id="videoMetaDescription" class="music-input mt-1" rows="3" maxlength="1000" placeholder="About this video..."></textarea></label>
-        <p id="videoMetaStatus" class="text-xs text-blue-400" role="status" aria-live="polite"></p>
-        <div class="flex justify-end gap-2"><button type="button" onclick="closeModal('videoAddModal')" class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-xs rounded-xl font-bold uppercase">CANCEL</button><button id="videoMetaSaveBtn" type="submit" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-xs rounded-xl font-bold uppercase disabled:opacity-50">SAVE VIDEO</button></div>
-      </form>
-    </div>
-  </div>
-
   <!-- PHASE 3 CHAT DIALOGS — intentionally do not close by outside clicks -->
 <div id="chatComposeModal" class="hm-chat-modal hidden" role="dialog" aria-modal="true" aria-label="Create chat">
   <div class="hm-chat-dialog">
@@ -3431,6 +3446,37 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       }, 900);
     }
 
+    let h0w1eSidebarStateBeforeVideos = null;
+    function setH0w1eVideosPresentation(enabled) {
+      const body = document.body;
+      if (enabled) {
+        if (!body.classList.contains('h0w1e-videos-mode')) {
+          h0w1eSidebarStateBeforeVideos = {
+            collapsed: body.classList.contains('sidebar-collapsed'),
+            hidden: body.classList.contains('sidebar-hidden')
+          };
+        }
+        body.classList.add('h0w1e-videos-mode');
+        body.classList.remove('sidebar-collapsed','sidebar-hidden','videos-sidebar-expanded');
+        if (window.innerWidth < 1024 && typeof closeMobileDrawer === 'function') closeMobileDrawer();
+      } else {
+        body.classList.remove('h0w1e-videos-mode','videos-sidebar-expanded');
+        if (h0w1eSidebarStateBeforeVideos?.collapsed) body.classList.add('sidebar-collapsed');
+        if (h0w1eSidebarStateBeforeVideos?.hidden) body.classList.add('sidebar-hidden');
+        h0w1eSidebarStateBeforeVideos = null;
+      }
+    }
+    function h0w1eStopMusicForVideos() {
+      if (typeof audio !== 'undefined' && audio) {
+        audio.pause();
+        try { audio.currentTime = 0; } catch (_) {}
+      }
+      isPlaying = false;
+      if (typeof updatePlayIconsUI === 'function') updatePlayIconsUI();
+      if (typeof updateFloatingNavControls === 'function') updateFloatingNavControls();
+      try { if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; } catch (_) {}
+    }
+
     function switchView(viewName, options = {}) {
       // Howie starts on the normal Home, until switching to Management.
       if (viewName === 'home' && musicCanEdit() && howieManagementMode) viewName = 'adminDashboard';
@@ -3438,7 +3484,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       if (viewName === 'adminMonitor' && !haRequire()) viewName = 'home';
       if (viewName !== 'adminMonitor' && typeof adminStopMonitorRealtime === 'function') adminStopMonitorRealtime();
       const current = viewFromVisibleDOM();
-      if (current === 'videos' && viewName !== 'videos') closeH0wieVideo();
+      if (viewName === 'videos') {
+        setH0w1eVideosPresentation(true);
+        h0w1eStopMusicForVideos();
+      } else if (current === 'videos') {
+        closeH0wieVideo();
+        setH0w1eVideosPresentation(false);
+      }
       if (!options.fromBack && !options.replaceHistory && current !== viewName && !['group','playlist'].includes(current)) {
         rememberCurrentScroll();
         viewHistory.push(current);
@@ -3623,10 +3675,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     }
     function h0w1eVideoCard(video, compact = false) {
       const thumbnail = video.thumbnail_url ? `<img class="h0w1e-video-thumb" src="${haEscape(video.thumbnail_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;h0w1e-video-thumb&quot;><i class=&quot;fa-solid fa-film&quot;></i></div>'">` : `<div class="h0w1e-video-thumb"><i class="fa-solid fa-film"></i></div>`;
-      const own = currentUser && (String(video.created_by || '') === String(currentUser.id) || isHowieAdmin);
       return `<article class="h0w1e-video-card">
         <button type="button" class="block w-full text-left" onclick="openH0wieVideo('${haEscape(String(video.id))}')">${thumbnail}<div class="h0w1e-video-card-body"><h3>${haEscape(video.title)}</h3><p>${haEscape(video.description || ' ')}</p></div></button>
-        ${own ? `<div class="h0w1e-video-card-actions"><button type="button" onclick="h0w1eDeleteVideo(event,'${haEscape(String(video.id))}')"><i class="fa-solid fa-trash"></i> DELETE</button></div>` : ''}
       </article>`;
     }
     function renderVideosView() {
@@ -3640,68 +3690,133 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const latest = h0w1eVideos.slice(0,8);
       rail.innerHTML = latest.length ? latest.map(v => h0w1eVideoCard(v, true)).join('') : '<p class="text-xs text-gray-500 py-5">NO VIDEOS POSTED YET</p>';
     }
+    let h0w1eActiveVideoId = null;
+    let h0w1eVideoControlsReady = false;
+    function h0w1eFormatVideoTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+      const total = Math.floor(seconds);
+      const hours = Math.floor(total / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      return hours ? `${hours}:${String(minutes).padStart(2,'0')}:${String(secs).padStart(2,'0')}` : `${minutes}:${String(secs).padStart(2,'0')}`;
+    }
+    function h0w1eSyncVideoControls() {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      const stage = document.getElementById('h0w1eWatchStage');
+      const seek = document.getElementById('videoSeek');
+      const time = document.getElementById('videoTimeLabel');
+      const playIcon = document.getElementById('videoPlayIcon');
+      const center = document.getElementById('videoCenterPlay');
+      const volume = document.getElementById('videoVolume');
+      const volumeIcon = document.getElementById('videoVolumeIcon');
+      const duration = Number.isFinite(player.duration) ? player.duration : 0;
+      const current = Number.isFinite(player.currentTime) ? player.currentTime : 0;
+      if (seek && document.activeElement !== seek) seek.value = duration ? String(Math.round(current / duration * 1000)) : '0';
+      if (seek) seek.style.setProperty('--video-progress', `${duration ? current / duration * 100 : 0}%`);
+      if (time) time.textContent = `${h0w1eFormatVideoTime(current)} / ${h0w1eFormatVideoTime(duration)}`;
+      if (playIcon) playIcon.className = `fa-solid ${player.paused ? 'fa-play' : 'fa-pause'}`;
+      if (center) center.classList.toggle('is-hidden', !player.paused && !player.ended);
+      if (stage) stage.classList.toggle('is-playing', !player.paused && !player.ended);
+      if (volume && document.activeElement !== volume) volume.value = String(player.volume);
+      if (volumeIcon) volumeIcon.className = `fa-solid ${player.muted || player.volume === 0 ? 'fa-volume-xmark' : player.volume < .5 ? 'fa-volume-low' : 'fa-volume-high'}`;
+    }
+    function h0w1eInitVideoControls() {
+      if (h0w1eVideoControlsReady) return;
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      h0w1eVideoControlsReady = true;
+      ['loadedmetadata','durationchange','timeupdate','play','pause','volumechange','ended','seeking','seeked'].forEach(eventName => player.addEventListener(eventName, h0w1eSyncVideoControls));
+      player.addEventListener('error', () => {
+        const status = document.getElementById('videoPlayerDescription');
+        if (status) status.textContent = 'This video could not be played. Check its R2 URL, file format and Content-Type.';
+        h0w1eSyncVideoControls();
+      });
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eToggleVideoPlayback() {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player || !player.src) return;
+      if (player.paused || player.ended) {
+        if (player.ended) player.currentTime = 0;
+        player.play().catch(error => {
+          console.warn('Video playback was blocked:', error);
+          const desc = document.getElementById('videoPlayerDescription');
+          if (desc) desc.textContent = 'Playback was blocked. Press Play once more or check the public R2 URL.';
+        });
+      } else player.pause();
+    }
+    function h0w1eSeekVideo(value) {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player || !Number.isFinite(player.duration) || !player.duration) return;
+      player.currentTime = Math.max(0, Math.min(player.duration, Number(value) / 1000 * player.duration));
+    }
+    function h0w1eSkipVideo(seconds) {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player || !Number.isFinite(player.duration)) return;
+      player.currentTime = Math.max(0, Math.min(player.duration, player.currentTime + Number(seconds)));
+    }
+    function h0w1eSetVideoVolume(value) {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      player.volume = Math.max(0, Math.min(1, Number(value)));
+      if (player.volume > 0) player.muted = false;
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eToggleVideoMute() {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      player.muted = !player.muted;
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eToggleVideoFullscreen() {
+      const stage = document.getElementById('h0w1eWatchStage');
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!stage) return;
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else if (stage.requestFullscreen) { const request = stage.requestFullscreen(); request?.catch?.(() => player?.requestFullscreen?.()); }
+      else player?.webkitEnterFullscreen?.();
+    }
+    function renderH0w1eVideoUpNext() {
+      const list = document.getElementById('videoUpNextList');
+      const count = document.getElementById('videoUpNextCount');
+      if (!list) return;
+      const next = h0w1eVideos.filter(v => String(v.id) !== String(h0w1eActiveVideoId)).slice(0, 12);
+      if (count) count.textContent = String(next.length);
+      list.innerHTML = next.length ? next.map(video => {
+        const image = video.thumbnail_url
+          ? `<img src="${haEscape(video.thumbnail_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+          : `<span class="h0w1e-upnext-placeholder"><i class="fa-solid fa-film"></i></span>`;
+        return `<button type="button" class="h0w1e-upnext-item" onclick="openH0wieVideo('${haEscape(String(video.id))}')">${image}<span><strong>${haEscape(video.title)}</strong><small>${haEscape(video.description || 'H0W1E VIDEO LIBRARY')}</small></span><i class="fa-solid fa-play h0w1e-upnext-play"></i></button>`;
+      }).join('') : '<p class="h0w1e-upnext-empty">No other videos yet.</p>';
+    }
     function openH0wieVideo(id) {
       const video = h0w1eVideos.find(v => String(v.id) === String(id));
       if (!video) return;
-      // Video cards also appear on Home and Search; move to the visible Videos view first.
       if (viewFromVisibleDOM() !== 'videos') switchView('videos');
       const panel = document.getElementById('videoPlayerPanel');
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!panel || !player) return;
+      h0w1eInitVideoControls();
+      h0w1eActiveVideoId = String(video.id);
       document.getElementById('videoPlayerTitle').textContent = video.title;
-      document.getElementById('videoPlayerDescription').textContent = video.description || '';
-      player.pause(); player.src = video.video_url; player.poster = video.thumbnail_url || ''; player.load();
+      document.getElementById('videoPlayerDescription').textContent = video.description || 'Now playing from your H0W1E video library.';
+      player.pause();
+      player.src = video.video_url;
+      player.poster = video.thumbnail_url || '';
+      player.load();
       panel.classList.remove('hidden');
+      renderH0w1eVideoUpNext();
       panel.scrollIntoView({behavior:'smooth',block:'start'});
-      player.play().catch(() => {});
+      player.play().catch(() => h0w1eSyncVideoControls());
     }
     function closeH0wieVideo() {
       const panel = document.getElementById('videoPlayerPanel');
       const player = document.getElementById('h0w1eVideoPlayer');
       if (player) { player.pause(); player.removeAttribute('src'); player.removeAttribute('poster'); player.load(); }
+      h0w1eActiveVideoId = null;
       panel?.classList.add('hidden');
-    }
-    function openVideoAddModal() {
-      if (!currentUser) { document.getElementById('authModal')?.classList.remove('hidden'); return; }
-      const form = document.getElementById('videoAddForm');
-      form?.reset();
-      document.getElementById('videoMetaStatus').textContent = '';
-      openModal('videoAddModal');
-    }
-    async function saveVideoMetadata(event) {
-      event.preventDefault();
-      if (!currentUser) { document.getElementById('authModal')?.classList.remove('hidden'); return; }
-      const title = document.getElementById('videoMetaTitle').value.trim();
-      const videoUrl = document.getElementById('videoMetaUrl').value.trim();
-      const thumbnailUrl = document.getElementById('videoMetaThumbnail').value.trim();
-      const description = document.getElementById('videoMetaDescription').value.trim();
-      const status = document.getElementById('videoMetaStatus');
-      const btn = document.getElementById('videoMetaSaveBtn');
-      let parsedVideo, parsedThumb;
-      try { parsedVideo = new URL(videoUrl); parsedThumb = new URL(thumbnailUrl); } catch (_) { status.textContent='ENTER VALID PUBLIC URLS.'; return; }
-      const extension = parsedVideo.pathname.split('.').pop().toLowerCase();
-      if (parsedVideo.protocol !== 'https:' || !['mp4','webm','ogv'].includes(extension)) { status.textContent='VIDEO URL MUST BE HTTPS AND END IN .MP4, .WEBM OR .OGV.'; return; }
-      if (parsedThumb.protocol !== 'https:') { status.textContent='THUMBNAIL URL MUST USE HTTPS.'; return; }
-      btn.disabled = true; status.textContent='SAVING VIDEO DETAILS…';
-      try {
-        const { error } = await supabaseClient.from('media_videos').insert({ title, description, video_url:videoUrl, thumbnail_url:thumbnailUrl, created_by:currentUser.id });
-        if (error) throw error;
-        await loadH0w1eVideos();
-        closeModal('videoAddModal');
-        showToast('VIDEO ADDED');
-      } catch (error) {
-        status.textContent = 'COULD NOT SAVE VIDEO: ' + (error?.message || 'UNKNOWN ERROR');
-      } finally { btn.disabled = false; }
-    }
-    async function h0w1eDeleteVideo(event,id) {
-      event?.stopPropagation?.();
-      const video = h0w1eVideos.find(v => String(v.id) === String(id));
-      if (!video || !currentUser) return;
-      if (!window.confirm(`Delete video metadata for “${video.title}”? The R2 file will NOT be deleted.`)) return;
-      const { error } = await supabaseClient.from('media_videos').delete().eq('id',id);
-      if (error) { showToast('COULD NOT DELETE VIDEO'); console.error(error); return; }
-      if (String(document.getElementById('h0w1eVideoPlayer')?.src || '') === String(video.video_url)) closeH0wieVideo();
-      await loadH0w1eVideos();
+      h0w1eSyncVideoControls();
     }
 
     function renderHomeView() {
@@ -6145,7 +6260,8 @@ let h0w1e2048Board = [];
 let h0w1e2048Score = 0;
 let h0w1e2048Over = false;
 const H0W1E_2048_BEST_KEY = 'h0w1e-2048-best';
-const H0W1E_WORDLE_WORDS = ('about above adapt admit adobe adopt adult after again agent agree ahead alarm album alert alike alive allow alone along alter among angel anger angle angry apart apple apply arena argue arise armor aroma array arrow aside asset audio avoid awake award aware awful bacon badge badly baker basic beach began begin being below bench berry birth black blade blame blank blast blend bless blind block blood bloom board boost booth brain brand brave bread break breed brief bring broad broke brown brush build buyer cable cabin camel candy carry catch cause chain chair charm chart chase cheap check chest chief child chill china choice choir chose civil claim class clean clear clerk click clock close cloth cloud coach coast color comic coral could count court cover crack craft crash crazy cream crime crisp cross crowd crown curve cycle daily dance dealt death debut delay delta demon dense depth devil diary dirty doubt dozen draft drama dream dress drink drive earth eight elder elect elite empty enemy enjoy enter entry equal error essay event every exact exist extra faith false fancy fault feast fence fetch field fifth fifty fight final first flame flash fleet floor fluid focus force forth forty forum found frame frank fraud fresh front fruit funny giant given glass globe glory going grace grade grand grant grass grave great green greet grief gross group guard guess guest guide habit happy heart heavy hello hence hobby honor horse hotel house human humor ideal image imply index inner input issue ivory joint judge juice jury just knock known label labor laser later laugh layer learn least leave legal lemon level light limit liquid listen little local logic loose lucky lunch magic major maker march match maybe mayor medal media metal meter might minor minus model money month moral motor mount mouse mouth movie music naive naked nerve never night noble noise north noted novel nurse occur ocean offer often olive onset opera order other ought outer owner paint panel panic paper party peace phase phone photo piano piece pilot pitch place plain plane plant plate point pound power press price pride prime print prior prize proof proud prove queen query quick quiet quite radar radio raise range rapid ratio reach react ready realm rebel refer relax reply reset retro rhyme rider right rival river robot rocky romance rough round route royal ruler rural scale scene scope score screen script scrub sense serve setup seven shade shake shall shape share sharp shift shine shirt shock shoot short shown sight since sixth skill sleep slice slide small smart smile smoke snack solar solid solve sorry sound south space spare speak speed spend spent spice spite split sport staff stage stain stake stand start state steam steel stick still stone stood store storm story strip study stuff style sugar suite super sweet table taken taste teach thank theme there thick thing think third those three throw tiger tight timer title today topic total touch tough tower track trade train treat trend trial tribe trick tried trust truth twice under unite unity until upper urban usage usual valid value video visit vital voice waste watch water wheel where which while white whole whose woman women world worry worth write wrong year young youth zebra'.split(' '));
+const H0W1E_WORDLE_EXTRA_WORDS = 'abide abode abort abuse acorn adopt adorn adult agile aging aisle alarm album alert alley amend ample angel ankle annoy apart apple apron arise aroma array arrow ashes aside atlas attic audio audit avoid awake award aware awful badge badly baker balls balmy banal banjo barge basic basin basis batch bathe baton beach beard beast began begin belly below bench berry berth bison black blade blame bland blank blast blaze bleed blend bless blind blink bliss block bloke blood bloom blown blunt board boast bonus boost booth bored bossy bound brace braid brain brake brand brash brave bread break breed brick bride brief brine bring brink brisk broad broke brood brook broom brown brush brute buddy budge buggy build built bunch bunny burly burst buyer cabin cable cacao cache cagey cairn camel cameo canal candy canoe canon caper cargo carve caste catch cater cause cedar chain chair chalk champ chant chaos charm chart chase chasm cheap cheat check cheek cheer chess chest chief child chili chill chime china chirp choir choke chord chore chose chunk churn cigar cinch civic civil claim clamp clang clank clash clasp class clean clear cleat clerk click cliff climb cling cloak clock clone close cloth cloud clown clout clove coach coast cobra cocoa colon color comet comic comma coral corgi couch cough could count coupe court cover covet crack craft crane crank crash crate crave crawl crazy cream credo creek creep crest cried crime crisp croak cross crowd crown crude cruel crumb crush crust crypt cubic cumin curly curry curse curve cycle cynic daisy dance dandy datum dealt death debut decay decor delay delta demon dense depot depth derby deter detox diary digit dirty disco ditch ditto dizzy dodge dogma doing donor donut doubt dowel dozen draft drain drama drank drape drawl drawn dread dream dress dried drill drink drive drone drool drown dryer duchy dusty dwarf dwell eager eagle early earth easel eaten eater ebony eclat edema eerie eight eject elate elbow elder elect elite embed ember empty enact ended endow enemy enjoy ennui enter entry envoy epoch equal equip erase erect error erupt essay ether ethic evade event every exact exalt exams excel exert exile exist expel extra fable facet faint fairy faith false fancy farce fatal fatty fault fauna favor feast fecal fence feral ferry fetal fetch fever fewer fiber field fiend fifth fifty fight filer filet filly filmy final finch finer first fishy fixed fizzy flare flask fleet flesh flick flies fling flint flirt float flock flood floor flour fluid flush flute foamy focal focus foggy folio folly force forge forgo forte forth forty forum found foyer frail frame franc frank fraud freak freed fresh friar fried frill frisk fritz front frost froth frown froze fruit fungi funny fuzzy gaily gamer gamma gamut gassy gaudy gauge gaunt gauze gavel gawky gazer gecko geeky genie genre ghost ghoul giant giddy girly given giver glade gland glare glass glaze gleam glean glide glint gloat globe gloom glory gloss glove glyph gnash gnome going golly gotta grace grade graft grain grand grant grape graph grasp grass grate grave gravy graze great greed green greet grief grill grime grimy grind gripe groan groin groom gross group grout grove growl grown gruel gruff grunt guard guess guest guide guild guilt guise gulch gumbo gummy guppy gusty habit happy hardy harem harpy harsh haste hatch hater haunt haven havoc hazel heady heard heart heath heavy hedge hefty heist hello hence heron hertz hiker hinge hippo hitch hobby hoist holly homer honey honor horde horny horse hotel hotly hound house hovel hover howdy human humid humor humus hunch hunks hurry husky hutch hydro hyena ideal idiom idiot idols igloo image imply inbox incur index indie inert infer ingot inlay inlet inner input inter intro ionic irate irony issue ivory jaunt jazzy jelly jewel jiffy joint joist joker joust judge juice juicy jumbo jumpy junta juror karma kayak kebab khaki kiddo kinda kiosk kitty knack knead kneel knelt knife knock known koala label labor laden ladle lager lance lanky lapse large larva laser latch later latte laugh layer leach leafy leaky leash least leave ledge leech leery lefty legal legit lemon lemur level lever libra lidar liege lifer light lilac limit lined linen liner lingo lipid liter lithe lived liver livid llama loamy lobby local lodge lofty logic login loopy loose loser lotte lotus louse lover lower loyal lucid lucky lumen lunar lunch lunge lupus lurch lurid lusty lying lyric macaw macho macro madam madly magic magma maize major maker mambo mamma manga mango manor maple march marsh mason match matey matte mauve mayor mealy medal media melee melon mercy merge merit merry metal meter metro micro midge midst might milky mimic mince miner minor minty minus mixer moist molar moldy money month moody moose moral moron motel motif motor motto mould mound mount mourn mouse movie mower mucus muddy mulch mummy munch mural murky music musty myrrh nadir naive naked named nanny nasal nasty natal navvy needy nerdy nerve never newel newer newly niche niece night ninja ninth nippy noble nobly noise noisy nomad north nosey notch noted novel nudge nurse nutty nylon oasis occur ocean octet odder oddly offer often olden older olive omega onset opera opine opium optic orbit order organ other otter ought ounce outdo outer ovary ovate overt owner oxide ozone paddy pagan paint paler palsy panel panic pansy papal paper parka parry parse party pasta paste pasty patch patio patsy patty pause payee payer peace peach pearl pecan pedal penal penne penny peril perky pesto petty phase phone phony photo piano piece piety pilot pinch piney pinto pique pitch pivot pixel place plaid plain plane plank plant plate plaza plead pleat plied plier pluck plumb plume plump plunk plush poach point poise poker polar polka polyp poppy porch poser posit posse pouch pound power prawn press price prick pride prime primo print prior prism privy prize probe prone prong proof prose proud prove proxy prude prune psalm pulse punch pupil puppy purge purse pushy putty pygmy quack quake qualm quart queen quell query quest queue quick quiet quill quilt quirk quite quota quote rabbi rabid racer radar radii radio rainy raise rajah rally ramen ranch range rapid rarer raspy ratio raven rayon razor reach react ready realm rearm rebar rebel recap recur recut reedy refer regal rehab reign relax relay relic remix renal renew repay repel reply reset resin retro retry reuse revel revue rhino rhyme rider ridge rifle right rigid rigor rinse ripen risen riser risky ritzy rival river rivet roach roast robin robot rocky rodeo rogue roomy roost rotor rouge rough round rouse route rover rowdy royal ruddy rugby ruler rumba rumor rural rusty sable sadly safer saint salad salon salsa salty salve salvo sandy satin sauce saucy sauna saute saved savor savvy scale scalp scald scaly scamp scant scare scarf scary scene scent scoop scope score scorn scour scout scowl scram scrap scree screw scrub scrum scuba sedan seedy segue seize sense serum serve setup seven sever sewer shade shady shaft shake shako shalt shame shank shape shard share shark sharp shave shawl shear sheen sheep sheer sheet shelf shell shied shift shine shiny shire shirk shoal shock shone shook shoot shore shorn short shout shove shown showy shred shrew shrub shrug sidle siege sieve sight sigma silly since sinew singe siren skate skimp skint skirt skulk skull skunk slack slain slang slant slash slate slave sleek sleep sleet slept slice slick slide slime slimy sling slink slope slosh sloth slung slunk slurp slush slyly smack small smart smash smear smell smelt smile smirk smite smith smoke smoky smote snack snafu snail snake snaky snare snarl sneak sneer snide sniff snipe snoop snoot snore snort snout snowy soapy sober solid solve sonar sonic sooth sorry sound south suave sugar suite sulky sully sumac sunny super surge surly sushi swami swamp swarm swash swath swear sweat sweep sweet swell swept swift swill swine swing swipe swirl swish swoon swoop sword swore sworn syrup tabby table taboo taffy taint taken taker tally talon tamer tango tangy taper tapir tardy tarot taste tasty tatty taunt tawny teach teary tease teddy teens teeth tempo tempt tenet tenor tense tenth tepid terra terse testy texas thank theft their theme there these theta thick thief thigh thing think third thorn those three threw throw thrum thumb tibia tidal tiger tight tilde timer timid tipsy titan title toast today toddy token tonal tonic tooth topaz topic torch torse total toted touch tough towel tower toxic toxin trace track tract trade trail train trait tramp trash trawl tread treat trend triad trial tribe trice trick tried tripe trite troll troop trope trout trove truce truck truer truly trump trunk trust truth tuber tulip tummy tumor tunic turbo tutor twang tweak tweed tweet twerp twice twine twirl twist tying udder ulcer ultra umbra uncle under undue unfit unify union unite unity until unlit untie upper upset urban usage usher using usual usurp utile utter vague valet valid valor value valve vapor vault vaunt vegan venom venue verge verse verso verve vicar video vigil vigor villa vinyl viola viper viral virus visit visor vista vital vivid vocal vodka vogue voice vomit voter vouch vowel vying wacky wader wafer wager wagon waist waive waltz wanly wanna waste watch water waver weave wedge weedy weigh weird welch welsh whack whale wharf wheat wheel where which whisk white whole whoop whose widen wider widow width wield weary woken woman women woozy wordy world worry worse worst worth would wound woven wrack wrath wreak wreck wrest wring wrist write wrong wrote xerox yacht yodel yokel young youth yucca zebra zesty zonal'.split(' ');
+const H0W1E_WORDLE_WORDS = Array.from(new Set(('about above adapt admit adobe adopt adult after again agent agree ahead alarm album alert alike alive allow alone along alter among angel anger angle angry apart apple apply arena argue arise armor aroma array arrow aside asset audio avoid awake award aware awful bacon badge badly baker basic beach began begin being below bench berry birth black blade blame blank blast blend bless blind block blood bloom board boost booth brain brand brave bread break breed brief bring broad broke brown brush build buyer cable cabin camel candy carry catch cause chain chair charm chart chase cheap check chest chief child chill china choice choir chose civil claim class clean clear clerk click clock close cloth cloud coach coast color comic coral could count court cover crack craft crash crazy cream crime crisp cross crowd crown curve cycle daily dance dealt death debut delay delta demon dense depth devil diary dirty doubt dozen draft drama dream dress drink drive earth eight elder elect elite empty enemy enjoy enter entry equal error essay event every exact exist extra faith false fancy fault feast fence fetch field fifth fifty fight final first flame flash fleet floor fluid focus force forth forty forum found frame frank fraud fresh front fruit funny giant given glass globe glory going grace grade grand grant grass grave great green greet grief gross group guard guess guest guide habit happy heart heavy hello hence hobby honor horse hotel house human humor ideal image imply index inner input issue ivory joint judge juice jury just knock known label labor laser later laugh layer learn least leave legal lemon level light limit liquid listen little local logic loose lucky lunch magic major maker march match maybe mayor medal media metal meter might minor minus model money month moral motor mount mouse mouth movie music naive naked nerve never night noble noise north noted novel nurse occur ocean offer often olive onset opera order other ought outer owner paint panel panic paper party peace phase phone photo piano piece pilot pitch place plain plane plant plate point pound power press price pride prime print prior prize proof proud prove queen query quick quiet quite radar radio raise range rapid ratio reach react ready realm rebel refer relax reply reset retro rhyme rider right rival river robot rocky romance rough round route royal ruler rural scale scene scope score screen script scrub sense serve setup seven shade shake shall shape share sharp shift shine shirt shock shoot short shown sight since sixth skill sleep slice slide small smart smile smoke snack solar solid solve sorry sound south space spare speak speed spend spent spice spite split sport staff stage stain stake stand start state steam steel stick still stone stood store storm story strip study stuff style sugar suite super sweet table taken taste teach thank theme there thick thing think third those three throw tiger tight timer title today topic total touch tough tower track trade train treat trend trial tribe trick tried trust truth twice under unite unity until upper urban usage usual valid value video visit vital voice waste watch water wheel where which while white whole whose woman women world worry worth write wrong year young youth zebra'.split(' ').concat(H0W1E_WORDLE_EXTRA_WORDS).filter(word => /^[a-z]{5}$/.test(word)))));
 let h0w1eWordle = null;
 function h0w1eShowGame(name) {
   h0w1eActiveGame = name;
@@ -6321,6 +6437,11 @@ document.addEventListener('keydown',h0w1eHandleGameKeydown);
     function toggleSidebar() {
       // Phones: the same button opens / closes the slide-out drawer.
       if (window.innerWidth < 1024) { toggleMobileDrawer(); return; }
+      // In Videos, the automatic compact icon rail can be expanded without hiding it completely.
+      if (document.body.classList.contains('h0w1e-videos-mode')) {
+        document.body.classList.toggle('videos-sidebar-expanded');
+        return;
+      }
       const body = document.body;
       const sidebar = document.getElementById('mainSidebar');
       const collapse = !body.classList.contains('sidebar-collapsed');
@@ -7127,7 +7248,7 @@ function musicCreditsFromFilename(filename) {
 
 function updateSignedInNavigation() {
   const signedIn = !!currentUser;
-  for (const id of ['nav-upload','nav-chat','homeQuickUpload','homeQuickChats','videoAddOpenBtn']) {
+  for (const id of ['nav-upload','nav-chat','homeQuickChats']) {
     document.getElementById(id)?.classList.toggle('hidden', !signedIn);
   }
 }
@@ -8760,5 +8881,108 @@ async function chatShareSong(id){
 }
 
 </script>
+
+<style id="h0w1e-v1-user-refinements">
+  /* Library section and Music-only Upload entry */
+  .library-nav-label{padding:5px 16px 2px;margin-top:2px;font-size:9px;font-weight:900;letter-spacing:.19em;color:var(--tx-3,#8e95a8)}
+  #musicView #nav-upload{white-space:nowrap}
+  .h0w1e-back-button{display:inline-flex;align-items:center;gap:8px;min-height:35px;padding:8px 12px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.12));background:var(--surface,rgba(255,255,255,.04));color:var(--tx-2,#cbd5e1);font-size:10px;font-weight:850;letter-spacing:.06em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+  .h0w1e-back-button:hover{background:rgba(59,130,246,.14);border-color:rgba(96,165,250,.42);color:#bfdbfe;transform:translateX(-2px)}
+
+  /* Independent H0W1E watch layout: large viewing stage + a compact Up Next rail. */
+  .h0w1e-watch-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:18px;align-items:start;padding:16px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:22px;background:linear-gradient(145deg,rgba(31,35,54,.98),rgba(17,19,29,.98));box-shadow:0 22px 60px rgba(0,0,0,.22)}
+  .h0w1e-watch-layout.hidden{display:none!important}
+  html[data-theme="light"] .h0w1e-watch-layout{background:linear-gradient(145deg,#f8faff,#edf1f8)}
+  .h0w1e-watch-main{min-width:0}
+  .h0w1e-watch-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;min-height:180px;background:#05060a;border-radius:16px;isolation:isolate;box-shadow:0 16px 38px rgba(0,0,0,.3)}
+  .h0w1e-watch-stage:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center}
+  .h0w1e-watch-stage:fullscreen .h0w1e-video-element{width:100%;height:100%;max-height:100%;aspect-ratio:auto}
+  .h0w1e-video-element{display:block;width:100%;height:100%;max-height:none;aspect-ratio:16/9;object-fit:contain;background:#05060a;border-radius:0;cursor:pointer}
+  .h0w1e-watch-center{position:absolute;z-index:2;left:50%;top:50%;width:66px;height:66px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(20,24,38,.76);color:white;font-size:22px;backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(0,0,0,.35);transition:opacity .2s ease,transform .2s ease,background .2s ease}
+  .h0w1e-watch-center:hover{background:rgba(59,130,246,.86);transform:translate(-50%,-50%) scale(1.06)}
+  .h0w1e-watch-center.is-hidden{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.82)}
+  .h0w1e-watch-controls{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:28px 13px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92));color:#fff;opacity:.96;transition:opacity .18s ease}
+  .h0w1e-watch-stage.is-playing:not(:hover) .h0w1e-watch-controls{opacity:.34}
+  .h0w1e-watch-stage.is-playing:not(:hover) .h0w1e-watch-controls:focus-within{opacity:1}
+  .h0w1e-video-seek{display:block;width:100%;height:4px;margin:0 0 9px;appearance:none;-webkit-appearance:none;border-radius:99px;background:linear-gradient(to right,#60a5fa 0%,#60a5fa var(--video-progress,0%),rgba(255,255,255,.38) var(--video-progress,0%),rgba(255,255,255,.38) 100%);cursor:pointer;accent-color:#60a5fa}
+  .h0w1e-video-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .h0w1e-video-seek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff}
+  .h0w1e-watch-control-row,.h0w1e-watch-control-group{display:flex;align-items:center;gap:7px;min-width:0}
+  .h0w1e-watch-control-row{justify-content:space-between}
+  .h0w1e-watch-control{position:relative;width:32px;height:30px;display:inline-flex;align-items:center;justify-content:center;gap:2px;border-radius:8px;color:#f8fafc;font-size:13px;transition:background .16s ease,color .16s ease,transform .16s ease}
+  .h0w1e-watch-control:hover{background:rgba(255,255,255,.17);color:#fff;transform:translateY(-1px)}
+  .h0w1e-watch-control small{font-size:7px;font-weight:900}
+  .h0w1e-video-volume{width:72px;height:4px;accent-color:#60a5fa;cursor:pointer}
+  .h0w1e-video-time{white-space:nowrap;color:#e5e7eb;font-size:10px;font-variant-numeric:tabular-nums}
+  .h0w1e-watch-meta{padding:17px 3px 2px}
+  .h0w1e-watch-eyebrow{display:flex;align-items:center;gap:8px;color:#93c5fd;font-size:9px;font-weight:900;letter-spacing:.16em}
+  .h0w1e-watch-live-dot{width:7px;height:7px;border-radius:50%;background:#fb7185;box-shadow:0 0 0 4px rgba(251,113,133,.12)}
+  .h0w1e-watch-meta h2{margin-top:8px;color:var(--tx,#fff);font-size:clamp(17px,2vw,23px);font-weight:900;letter-spacing:-.02em;text-transform:none;line-height:1.25}
+  .h0w1e-watch-meta>p:last-child{margin-top:7px;color:var(--tx-3,#a1a1aa);font-size:11px;text-transform:none;line-height:1.6;white-space:pre-wrap}
+  .h0w1e-watch-upnext{min-width:0;padding:13px;border:1px solid var(--line,rgba(255,255,255,.09));border-radius:15px;background:rgba(255,255,255,.025)}
+  .h0w1e-watch-upnext-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 1px 12px;border-bottom:1px solid var(--line,rgba(255,255,255,.09));margin-bottom:9px}
+  .h0w1e-watch-upnext-head h3{margin-top:4px;color:var(--tx,#fff);font-size:14px;font-weight:900;letter-spacing:.04em}
+  .h0w1e-watch-upnext-head>span{min-width:25px;padding:4px 7px;border-radius:99px;background:rgba(59,130,246,.14);color:#93c5fd;text-align:center;font-size:9px;font-weight:900}
+  .h0w1e-watch-upnext-list{display:flex;flex-direction:column;gap:8px;max-height:clamp(260px,54vh,560px);overflow-y:auto;padding-right:4px}
+  .h0w1e-upnext-item{display:grid;grid-template-columns:104px minmax(0,1fr) 18px;align-items:center;gap:9px;width:100%;padding:7px;border-radius:10px;text-align:left;transition:background .16s ease,transform .16s ease}
+  .h0w1e-upnext-item:hover{background:rgba(96,165,250,.1);transform:translateX(2px)}
+  .h0w1e-upnext-item>img,.h0w1e-upnext-placeholder{width:104px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#202638}
+  .h0w1e-upnext-placeholder{display:flex;align-items:center;justify-content:center;color:#fb7185}
+  .h0w1e-upnext-item>span:nth-child(2){display:flex;min-width:0;flex-direction:column;gap:4px}
+  .h0w1e-upnext-item strong{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:var(--tx,#fff);font-size:10px;font-weight:850;line-height:1.4;text-transform:none}
+  .h0w1e-upnext-item small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx-3,#9ca3af);font-size:8px;text-transform:none}
+  .h0w1e-upnext-play{color:var(--tx-3,#9ca3af);font-size:10px}
+  .h0w1e-upnext-empty{padding:20px 8px;color:var(--tx-3,#9ca3af);font-size:11px;text-align:center;text-transform:none}
+  .h0w1e-video-library-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 13px}
+  .h0w1e-video-library-heading h2{font-size:15px;font-weight:900;letter-spacing:.04em;color:var(--tx,#fff)}
+  .h0w1e-video-library-heading p{margin-top:3px;color:var(--tx-3,#9ca3af);font-size:10px;text-transform:none}
+  .h0w1e-video-library-heading>#videoLibraryStatus{font-size:9px;text-align:right}
+  body.h0w1e-videos-mode #playerFooter{display:none!important}
+  @media(min-width:1024px){
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar{width:4.75rem!important;min-width:4.75rem!important;flex-basis:4.75rem!important;visibility:visible!important;opacity:1!important;border-right-color:rgba(75,85,99,.35)!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar>*{width:4.74rem!important;min-width:4.74rem!important;opacity:1!important;transform:none!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .sidebar-scroll{overflow-x:hidden;overflow-y:auto;padding-left:0!important;padding-right:0!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar nav{padding-left:.45rem!important;padding-right:.45rem!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .nav-item{display:flex!important;justify-content:center!important;align-items:center!important;gap:0!important;width:3.2rem;margin:0 auto;padding:.88rem 0!important;border-left-width:0!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .nav-item span,body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .library-nav-label,body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar nav>hr{display:none!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .nav-item i{width:auto!important;margin:0!important;font-size:19px!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .howie-mode-switch{display:none!important}
+    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .howie-home-nav{display:block!important}
+  }
+  @media(max-width:1023px){.h0w1e-watch-layout{grid-template-columns:minmax(0,1fr);padding:10px;gap:12px}.h0w1e-watch-upnext{padding:10px}.h0w1e-watch-upnext-list{max-height:320px}.h0w1e-upnext-item{grid-template-columns:96px minmax(0,1fr) 16px}.h0w1e-upnext-item>img,.h0w1e-upnext-placeholder{width:96px}}
+  @media(max-width:560px){.h0w1e-watch-controls{padding:24px 8px 8px}.h0w1e-watch-control-row,.h0w1e-watch-control-group{gap:3px}.h0w1e-watch-control{width:27px;height:27px;font-size:11px}.h0w1e-video-volume{width:48px}.h0w1e-video-time{font-size:8px}.h0w1e-watch-center{width:54px;height:54px}.h0w1e-video-library-heading{align-items:flex-start;flex-direction:column}.h0w1e-video-library-heading>#videoLibraryStatus{text-align:left}}
+  @media(hover:none){.h0w1e-watch-stage.is-playing .h0w1e-watch-controls{opacity:.96}}
+
+  /* Softer game transitions: tiles pop, Wordle letters flip in sequence. */
+  @keyframes h0w1eTilePop{0%{opacity:.45;transform:scale(.72)}62%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes h0w1eWordleFlip{0%{transform:rotateX(0);filter:brightness(1)}48%{transform:rotateX(88deg);filter:brightness(.8)}100%{transform:rotateX(0);filter:brightness(1)}}
+  @keyframes h0w1eLetterPop{0%{transform:scale(.82)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes h0w1eGamePanelIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .h0w1e-2048-tile{animation:h0w1eTilePop .22s cubic-bezier(.2,.8,.2,1) both;transition:filter .16s ease,box-shadow .16s ease}
+  .h0w1e-2048-tile:hover{filter:brightness(1.08);box-shadow:0 5px 16px rgba(0,0,0,.18)}
+  .h0w1e-game-panel:not(.hidden){animation:h0w1eGamePanelIn .32s cubic-bezier(.22,1,.36,1) both}
+  .h0w1e-wordle-cell{transform-style:preserve-3d;transition:border-color .16s ease,background .18s ease,transform .16s ease}
+  .h0w1e-wordle-cell.filled{animation:h0w1eLetterPop .16s ease both}
+  .h0w1e-wordle-cell.correct,.h0w1e-wordle-cell.present,.h0w1e-wordle-cell.absent{animation:h0w1eWordleFlip .42s ease both}
+  .h0w1e-wordle-key{transition:background .18s ease,transform .14s ease,filter .14s ease}
+  .h0w1e-wordle-key:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .h0w1e-wordle-key:active,.h0w1e-game-controls button:active{transform:scale(.94)}
+  .h0w1e-game-tabs button{transition:background .2s ease,border-color .2s ease,transform .18s ease}
+  .h0w1e-game-tabs button:hover{transform:translateY(-1px)}
+
+  /* Horizontal rails use the same visible, rounded scrollbar language as vertical scrolling. */
+  *{scrollbar-width:thin;scrollbar-color:#3f3f46 #181922}
+  html[data-theme="light"] *{scrollbar-color:#b6bfd1 #e9edf6}
+  .h0w1e-media-rail{scrollbar-width:thin;scrollbar-color:#555b6b #181922;padding-bottom:16px}
+  .h0w1e-media-rail::-webkit-scrollbar{height:8px}
+  .h0w1e-media-rail::-webkit-scrollbar-track{background:#181922;border-radius:999px}
+  .h0w1e-media-rail::-webkit-scrollbar-thumb{background:#555b6b;border:2px solid #181922;border-radius:999px}
+  .h0w1e-media-rail::-webkit-scrollbar-thumb:hover{background:#7b8497}
+  html[data-theme="light"] .h0w1e-media-rail{scrollbar-color:#98a3ba #e9edf6}
+  html[data-theme="light"] .h0w1e-media-rail::-webkit-scrollbar-track{background:#e9edf6}
+  html[data-theme="light"] .h0w1e-media-rail::-webkit-scrollbar-thumb{background:#98a3ba;border-color:#e9edf6}
+  @media(prefers-reduced-motion:reduce){.h0w1e-2048-tile,.h0w1e-wordle-cell,.h0w1e-game-panel:not(.hidden){animation:none!important;transition:none!important}}
+</style>
+
 </body>
 </html>
