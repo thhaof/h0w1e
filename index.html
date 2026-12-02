@@ -1725,7 +1725,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
        TOP BAR  (always visible: menu button, greeting, search, account menu)
   ========================================================== -->
   <header id="topBar">
-    <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" aria-label="Show or hide the menu" title="SHOW / HIDE MENU" class="topbar-btn">
+    <button id="sidebarToggleBtn" type="button" onclick="toggleSidebar()" aria-label="Collapse or expand sidebar" title="COLLAPSE / EXPAND SIDEBAR" class="topbar-btn">
       <i class="fa-solid fa-bars"></i>
     </button>
 
@@ -1872,7 +1872,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           <section class="h0w1e-home-hero mb-7">
             <div class="h0w1e-home-kicker">YOUR PERSONAL MULTIMEDIA SPACE</div>
             <h1 id="homeWelcomeTitle" class="h0w1e-home-title">H0W1E</h1>
-            <p id="homeWelcomeSubtitle" class="text-sm text-gray-400 mt-2">Music, videos and games — all in one place.</p>
             <div class="h0w1e-hero-actions">
               <button type="button" onclick="switchView('music')"><i class="fa-solid fa-music"></i> EXPLORE MUSIC</button>
               <button type="button" onclick="switchView('videos')"><i class="fa-solid fa-film"></i> WATCH VIDEOS</button>
@@ -1882,7 +1881,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
           <section class="mb-9" aria-label="Quick access">
             <div class="flex items-center justify-between mb-3"><h2 class="text-sm font-extrabold text-gray-300 uppercase tracking-wider">QUICK ACCESS</h2></div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
+            <div class="h0w1e-quick-grid">
               <button type="button" onclick="switchView('music')" class="h0w1e-quick-card"><i class="fa-solid fa-music text-blue-400"></i><span>MUSIC</span></button>
               <button type="button" onclick="switchView('videos')" class="h0w1e-quick-card"><i class="fa-solid fa-film text-rose-400"></i><span>VIDEOS</span></button>
               <button type="button" onclick="switchView('games')" class="h0w1e-quick-card"><i class="fa-solid fa-gamepad text-emerald-400"></i><span>GAMES</span></button>
@@ -1904,7 +1903,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         <!-- MUSIC HUB: songs, albums, artists and playlists -->
         <div id="musicView" class="hidden">
           <div class="flex items-end justify-between gap-4 flex-wrap mb-7">
-            <div><p class="h0w1e-kicker">LIBRARY</p><h1 class="h0w1e-page-title">MUSIC</h1><p class="text-sm text-gray-400 mt-2">Songs, albums, artists and playlists in one place.</p></div>
+            <div><p class="h0w1e-kicker">LIBRARY</p><h1 class="h0w1e-page-title">MUSIC</h1></div>
             <button id="nav-upload" type="button" onclick="openMusicUploadModal()" class="h0w1e-primary-button hidden"><i class="fa-solid fa-cloud-arrow-up"></i> UPLOAD MUSIC</button>
           </div>
           <section class="mb-9">
@@ -1929,59 +1928,82 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           </section>
         </div>
 
-        <!-- VIDEOS HUB: read-only catalogue; video metadata is maintained directly in Supabase. -->
+        <!-- VIDEOS HUB: read-only catalogue; video metadata is maintained in Supabase Dashboard. -->
         <div id="videosView" class="hidden">
-          <div class="mb-6"><p class="h0w1e-kicker">YOUR WATCH SPACE</p><h1 class="h0w1e-page-title">VIDEOS</h1><p class="text-sm text-gray-400 mt-2">A dedicated viewing space for your video library.</p></div>
-          <section id="videoPlayerPanel" class="h0w1e-watch-layout hidden mb-8" aria-label="Video player">
-            <div class="h0w1e-watch-main">
-              <div id="h0w1eWatchStage" class="h0w1e-watch-stage">
-                <video id="h0w1eVideoPlayer" playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture class="h0w1e-video-element" onclick="h0w1eToggleVideoPlayback()"></video>
-                <button id="videoCenterPlay" type="button" class="h0w1e-watch-center" onclick="h0w1eToggleVideoPlayback()" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
-                <div class="h0w1e-watch-controls" aria-label="Video controls">
-                  <input id="videoSeek" class="h0w1e-video-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video" oninput="h0w1eSeekVideo(this.value)">
-                  <div class="h0w1e-watch-control-row">
-                    <div class="h0w1e-watch-control-group">
-                      <button id="videoPlayButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoPlayback()" aria-label="Play or pause"><i id="videoPlayIcon" class="fa-solid fa-play"></i></button>
-                      <button type="button" class="h0w1e-watch-control" onclick="h0w1eSkipVideo(-10)" aria-label="Back 10 seconds"><i class="fa-solid fa-rotate-left"></i><small>10</small></button>
-                      <button type="button" class="h0w1e-watch-control" onclick="h0w1eSkipVideo(10)" aria-label="Forward 10 seconds"><i class="fa-solid fa-rotate-right"></i><small>10</small></button>
-                      <button id="videoMuteButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoMute()" aria-label="Mute"><i id="videoVolumeIcon" class="fa-solid fa-volume-high"></i></button>
-                      <input id="videoVolume" class="h0w1e-video-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Video volume" oninput="h0w1eSetVideoVolume(this.value)">
-                      <span id="videoTimeLabel" class="h0w1e-video-time">0:00 / 0:00</span>
+          <div id="videoLibraryView">
+            <div class="h0w1e-video-library-heading">
+              <h1 class="h0w1e-page-title">VIDEO LIBRARY</h1>
+              <p id="videoLibraryStatus" role="status" aria-live="polite">LOADING VIDEOS…</p>
+            </div>
+            <div id="videoGrid" class="h0w1e-video-grid"></div>
+          </div>
+
+          <section id="videoPlayerPanel" class="hidden mb-8" aria-label="Video player">
+            <div class="h0w1e-video-player-head">
+              <button type="button" class="h0w1e-back-button" onclick="h0w1eReturnToVideoLibrary()" aria-label="Back to video library">
+                <i class="fa-solid fa-arrow-left"></i><span>BACK TO LIBRARY</span>
+              </button>
+              <h1 id="videoPlayerTitle" class="h0w1e-page-title">VIDEO</h1>
+            </div>
+            <div id="videoWatchLayout" class="h0w1e-watch-layout">
+              <div class="h0w1e-watch-main">
+                <div id="h0w1eWatchStage" class="h0w1e-watch-stage" ondblclick="h0w1eToggleVideoFullscreen(event)" onmousemove="h0w1eShowVideoControls()" onpointerdown="h0w1eShowVideoControls()">
+                  <video id="h0w1eVideoPlayer" playsinline preload="metadata" crossorigin="anonymous" controlsList="nodownload noremoteplayback" class="h0w1e-video-element" onclick="h0w1eToggleVideoPlayback()"></video>
+                  <button id="videoCenterPlay" type="button" class="h0w1e-watch-center" onclick="h0w1eToggleVideoPlayback()" aria-label="Play video"><i class="fa-solid fa-play"></i></button>
+                  <div class="h0w1e-watch-controls" aria-label="Video controls">
+                    <input id="videoSeek" class="h0w1e-video-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek video" oninput="h0w1eSeekVideo(this.value)">
+                    <div class="h0w1e-watch-control-row">
+                      <div class="h0w1e-watch-control-group h0w1e-watch-left-controls">
+                        <button type="button" class="h0w1e-watch-control" onclick="h0w1ePlayPreviousVideo()" aria-label="Previous video" title="Previous video"><i class="fa-solid fa-backward-step"></i></button>
+                        <button id="videoPlayButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoPlayback()" aria-label="Play or pause" title="Play / Pause (K)"><i id="videoPlayIcon" class="fa-solid fa-play"></i></button>
+                        <button type="button" class="h0w1e-watch-control" onclick="h0w1eSkipVideo(-10)" aria-label="Back 10 seconds" title="Back 10 seconds (←)"><i class="fa-solid fa-rotate-left"></i><small>10</small></button>
+                        <button type="button" class="h0w1e-watch-control" onclick="h0w1eSkipVideo(10)" aria-label="Forward 10 seconds" title="Forward 10 seconds (→)"><i class="fa-solid fa-rotate-right"></i><small>10</small></button>
+                        <button type="button" class="h0w1e-watch-control" onclick="h0w1ePlayNextVideo()" aria-label="Next video" title="Next video"><i class="fa-solid fa-forward-step"></i></button>
+                        <button id="videoMuteButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoMute()" aria-label="Mute" title="Mute (M)"><i id="videoVolumeIcon" class="fa-solid fa-volume-high"></i></button>
+                        <input id="videoVolume" class="h0w1e-video-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Video volume" oninput="h0w1eSetVideoVolume(this.value)">
+                        <span id="videoTimeLabel" class="h0w1e-video-time">0:00 / 0:00</span>
+                      </div>
+                      <div class="h0w1e-watch-control-group h0w1e-watch-right-controls">
+                        <button id="videoAutoNextButton" type="button" class="h0w1e-watch-control is-active" onclick="h0w1eToggleVideoAutoplay()" aria-label="Autoplay on" title="Autoplay"><i class="fa-solid fa-forward"></i></button>
+                        <button id="videoLoopButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoLoop()" aria-label="Loop off" title="Loop"><i class="fa-solid fa-repeat"></i></button>
+                        <button id="videoSettingsButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoSettings()" aria-label="Settings" title="Settings"><i class="fa-solid fa-gear"></i></button>
+                        <button id="videoTheaterButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoTheater()" aria-label="Theater mode" title="Theater mode (T)"><i class="fa-solid fa-table-columns"></i></button>
+                        <button id="videoMiniButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoMiniPlayer()" aria-label="Mini player" title="Mini player (I)"><i class="fa-regular fa-window-restore"></i></button>
+                        <button id="videoPipButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoPip()" aria-label="Picture in picture" title="Picture in picture"><i class="fa-regular fa-window-maximize"></i></button>
+                        <button id="videoCastButton" type="button" class="h0w1e-watch-control hidden" onclick="h0w1ePromptVideoRemote()" aria-label="Cast video" title="Cast / AirPlay"><i class="fa-solid fa-tv"></i></button>
+                        <button id="videoFullscreenButton" type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoFullscreen()" aria-label="Fullscreen" title="Fullscreen (F)"><i class="fa-solid fa-expand"></i></button>
+                      </div>
                     </div>
-                    <div class="h0w1e-watch-control-group">
-                      <button type="button" class="h0w1e-watch-control" onclick="h0w1eToggleVideoFullscreen()" aria-label="Fullscreen"><i class="fa-solid fa-expand"></i></button>
-                      <button type="button" class="h0w1e-watch-control" onclick="closeH0wieVideo()" aria-label="Close player"><i class="fa-solid fa-xmark"></i></button>
+                    <div id="videoSettingsPanel" class="h0w1e-video-settings hidden" aria-label="Video settings">
+                      <label>QUALITY<select id="videoQualitySelect" onchange="h0w1eSetVideoQuality(this.value)" aria-label="Video quality"><option value="auto">Auto</option></select></label>
+                      <label>PLAYBACK SPEED<select id="videoSpeedSelect" onchange="h0w1eSetVideoPlaybackRate(this.value)" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></label>
+                      <button id="videoCaptionsButton" type="button" class="h0w1e-video-captions" onclick="h0w1eToggleVideoCaptions()" disabled><i class="fa-solid fa-closed-captioning"></i> CAPTIONS OFF</button>
+                      <span class="h0w1e-video-shortcuts">← / → or J / L · 0–9 Seek · ↑ / ↓ Volume · K Play · M Mute · F Fullscreen</span>
                     </div>
                   </div>
+                  <div id="videoPlaybackStatus" class="h0w1e-video-status hidden" role="status" aria-live="polite"></div>
                 </div>
               </div>
-              <div class="h0w1e-watch-meta">
-                <p class="h0w1e-watch-eyebrow"><span class="h0w1e-watch-live-dot"></span> NOW WATCHING</p>
-                <h2 id="videoPlayerTitle">Choose a video</h2>
-                <p id="videoPlayerDescription"></p>
-              </div>
+              <aside class="h0w1e-watch-upnext" aria-label="Video queue">
+                <div class="h0w1e-watch-upnext-head"><h3>QUEUE</h3><span id="videoUpNextCount">0</span></div>
+                <div id="videoUpNextList" class="h0w1e-watch-upnext-list"></div>
+              </aside>
             </div>
-            <aside class="h0w1e-watch-upnext" aria-label="Up next">
-              <div class="h0w1e-watch-upnext-head"><div><p class="h0w1e-watch-eyebrow">YOUR LIBRARY</p><h3>UP NEXT</h3></div><span id="videoUpNextCount">0</span></div>
-              <div id="videoUpNextList" class="h0w1e-watch-upnext-list"></div>
-            </aside>
           </section>
-          <div class="h0w1e-video-library-heading"><div><h2>VIDEO LIBRARY</h2><p>Choose a title to start watching.</p></div><p id="videoLibraryStatus" role="status" aria-live="polite">LOADING VIDEOS…</p></div>
-          <div id="videoGrid" class="h0w1e-video-grid"></div>
         </div>
 
         <!-- GAMES HUB: local browser games, no backend table required. -->
         <div id="gamesView" class="hidden">
-          <div class="mb-6"><p class="h0w1e-kicker">TAKE A BREAK</p><h1 class="h0w1e-page-title">GAMES</h1><p class="text-sm text-gray-400 mt-2">Quick games you can play right here.</p></div>
+          <div class="mb-6"><p class="h0w1e-kicker">TAKE A BREAK</p><h1 class="h0w1e-page-title">GAMES</h1></div>
           <div class="h0w1e-game-tabs"><button type="button" id="gameTab2048" class="active" onclick="h0w1eShowGame('2048')">2048</button><button type="button" id="gameTabWordle" onclick="h0w1eShowGame('wordle')">WORDLE</button></div>
           <section id="game2048Panel" class="h0w1e-game-panel">
-            <div class="h0w1e-game-title-row"><div><h2>2048</h2><p>Join the tiles. Reach 2048.</p></div><div class="h0w1e-score-wrap"><span>SCORE <b id="game2048Score">0</b></span><span>BEST <b id="game2048Best">0</b></span></div></div>
+            <div class="h0w1e-game-title-row"><div><h2>2048</h2></div><div class="h0w1e-score-wrap"><span>SCORE <b id="game2048Score">0</b></span><span>BEST <b id="game2048Best">0</b></span></div></div>
             <div class="h0w1e-2048-board-wrap"><div id="game2048Board" class="h0w1e-2048-board" role="grid" aria-label="2048 game board"></div></div>
             <div class="h0w1e-game-controls"><button type="button" onclick="h0w1eNew2048()">NEW GAME</button><div class="h0w1e-direction-pad"><button type="button" onclick="h0w1eMove2048('up')" aria-label="Up"><i class="fa-solid fa-chevron-up"></i></button><div><button type="button" onclick="h0w1eMove2048('left')" aria-label="Left"><i class="fa-solid fa-chevron-left"></i></button><button type="button" onclick="h0w1eMove2048('down')" aria-label="Down"><i class="fa-solid fa-chevron-down"></i></button><button type="button" onclick="h0w1eMove2048('right')" aria-label="Right"><i class="fa-solid fa-chevron-right"></i></button></div></div></div>
             <p id="game2048Status" class="h0w1e-game-status">Use your arrow keys or the buttons to move tiles.</p>
           </section>
           <section id="wordlePanel" class="h0w1e-game-panel hidden">
-            <div class="h0w1e-game-title-row"><div><h2>WORDLE</h2><p>Guess the 5-letter word in six tries.</p></div><button type="button" class="h0w1e-game-new" onclick="h0w1eResetWordle()">NEW DAY / RESET</button></div>
+            <div class="h0w1e-game-title-row"><div><h2>WORDLE</h2></div><button type="button" class="h0w1e-game-new" onclick="h0w1eResetWordle()">NEW DAY / RESET</button></div>
             <div id="wordleBoard" class="h0w1e-wordle-board" aria-label="Wordle board"></div>
             <p id="wordleStatus" class="h0w1e-game-status" aria-live="polite">Type a 5-letter word.</p>
             <div id="wordleKeyboard" class="h0w1e-wordle-keyboard" aria-label="Wordle keyboard"></div>
@@ -2045,7 +2067,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
   <button id="groupDetailBackBtn"
     type="button"
     onclick="goBackFromGroupDetail()" 
-    class="mb-4 flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white bg-gray-800/60 hover:bg-gray-800 px-4 py-2 rounded-xl transition cursor-pointer"
+    class="h0w1e-back-button mb-4"
   >
     <i class="fa-solid fa-arrow-left"></i> BACK
   </button>
@@ -2074,6 +2096,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
         <!-- PLAYLIST DETAIL VIEW -->
         <div id="playlistDetailView" class="hidden">
+          <button id="playlistDetailBackBtn" type="button" onclick="goBack()" class="h0w1e-back-button mb-5"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button>
           <div id="playlistDetailHero" class="flex flex-col sm:flex-row items-start sm:items-end gap-6 mb-8 bg-gradient-to-r from-blue-950/40 via-transparent to-transparent p-6 rounded-2xl border border-white/5 playlist-theme-private">
             <div class="w-44 h-44 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl border border-white/10 flex-shrink-0">
               <i class="fa-solid fa-music text-6xl text-white/80"></i>
@@ -2142,14 +2165,15 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       <!-- ADMIN MANAGEMENT: isolated views; never replaces the public player -->
 <div id="adminDashboardView" class="ha-wrap hidden" aria-label="Manage">
   <div class="ha-flex ha-management-heading">
-    <div><div class="ha-upper">H0W1E</div><h1 class="ha-heading">MANAGE</h1><p class="ha-desc" id="haManagementDescription">Backups, account monitoring, library tools and notifications in one place.</p></div>
+    <div><div class="ha-upper">H0W1E</div><h1 class="ha-heading">MANAGE</h1></div>
     <span class="ha-bubble" id="haStaffBadge"><i class="fa-solid fa-shield-halved"></i> HOWIE (ADMIN)</span>
   </div>
   <div class="ha-management-grid" aria-label="Manage sections">
-    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminExportCatalog()"><i class="fa-solid fa-file-arrow-down"></i><span>EXPORT BACKUP</span><small>Download JSON catalog</small></button>
-    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminOpenMonitor()"><i class="fa-solid fa-users-viewfinder"></i><span>MONITOR</span><small>Accounts and activity</small></button>
-    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminOpenStudio('songs')"><i class="fa-solid fa-book-open"></i><span>LIBRARY MANAGEMENT</span><small>Edit songs and albums</small></button>
-    <button type="button" class="ha-management-tile ha-message-tile ha-admin-only" onclick="openAdminMsgModal()"><i class="fa-solid fa-paper-plane"></i><span>SEND MESSAGE</span><small>Notifications to selected accounts</small></button>
+    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminExportCatalog()"><i class="fa-solid fa-file-arrow-down"></i><span>EXPORT BACKUP</span></button>
+    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminOpenMonitor()"><i class="fa-solid fa-users-viewfinder"></i><span>MONITOR</span></button>
+    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminOpenStudio('songs')"><i class="fa-solid fa-book-open"></i><span>LIBRARY MANAGEMENT</span></button>
+    <button type="button" class="ha-management-tile ha-admin-only" onclick="adminOpenVideos()"><i class="fa-solid fa-film"></i><span>VIDEOS</span></button>
+    <button type="button" class="ha-management-tile ha-message-tile ha-admin-only" onclick="openAdminMsgModal()"><i class="fa-solid fa-paper-plane"></i><span>SEND MESSAGE</span></button>
   </div>
   <div id="haDashboardStats" class="ha-dashboard-section">
     <div class="ha-flex"><h2 class="ha-section-title"><i class="fa-solid fa-chart-pie" style="color:#a599fb;margin-right:7px"></i> DASHBOARD</h2><span class="ha-bubble">LIVE CATALOG</span></div>
@@ -2158,13 +2182,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
   </div>
 </div>
 <div id="adminMonitorView" class="ha-wrap hidden" aria-label="Account Monitor">
-  <div class="ha-flex ha-management-heading"><div><div class="ha-upper">MANAGE</div><h1 class="ha-heading">MONITOR</h1><p class="ha-desc">Online status, latest playback and playlists.</p></div>
+  <div class="ha-flex ha-management-heading"><div><div class="ha-upper">MANAGE</div><h1 class="ha-heading">MONITOR</h1></div>
     <div class="ha-toolbar"><span id="haMonitorRealtimeStatus" class="ha-monitor-live-status" data-mode="connecting" role="status" aria-live="polite">CONNECTING TO LIVE UPDATES</span><button type="button" class="ha-btn" onclick="switchView('adminDashboard')"><i class="fa-solid fa-arrow-left"></i> BACK</button><button type="button" class="ha-btn ha-primary" onclick="adminLoadMonitor()"><i class="fa-solid fa-rotate"></i> REFRESH</button></div></div>
     <div class="ha-monitor-layout"><div class="ha-card"><label class="ha-label" for="haMonitorSearch">SEARCH ACCOUNTS</label><input id="haMonitorSearch" class="ha-input" placeholder="Username..." oninput="adminRenderMonitorAccounts()"><div id="haMonitorAccounts" class="ha-monitor-accounts"></div></div><div id="haMonitorDetails" class="ha-card"><p class="ha-desc">Choose an account to view status, latest playback and playlists.</p></div></div>
   <p id="haMonitorStatus" class="ha-status" aria-live="polite"></p>
 </div>
 <div id="adminStudioView" class="ha-wrap hidden" aria-label="Manage Studio">
-  <div class="ha-flex"><div><div class="ha-upper">MANAGE</div><h1 class="ha-heading">LIBRARY MANAGEMENT</h1><p class="ha-desc">Edit songs, update complete albums and manage track order.</p></div>
+  <div class="ha-flex"><div><div class="ha-upper">MANAGE</div><h1 class="ha-heading">LIBRARY MANAGEMENT</h1></div>
     <div class="ha-toolbar"><button type="button" class="ha-btn" onclick="switchView('adminDashboard')"><i class="fa-solid fa-arrow-left"></i> BACK</button></div></div>
   <div class="ha-tabs"><button type="button" id="haSongTab" class="ha-tab active" onclick="adminSwitchTab('songs')">SONGS</button><button type="button" id="haAlbumTab" class="ha-tab" onclick="adminSwitchTab('albums')">ALBUMS</button></div>
   <div class="ha-filters"><input id="haSearch" type="search" class="ha-input" placeholder="Search title, artist, album, or ID..." oninput="adminFilterChanged()" aria-label="Search admin library">
@@ -2176,6 +2200,12 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
   </div>
   <div id="haAlbumAdmin" class="hidden"><p id="haAlbumResultCount" class="ha-desc"></p><div id="haAlbumGrid" class="ha-albumgrid"></div></div>
   <p id="haStudioStatus" class="ha-status" role="status" aria-live="polite"></p>
+</div>
+<div id="adminVideosView" class="ha-wrap hidden" aria-label="Manage Videos">
+  <div class="ha-flex ha-management-heading"><div><div class="ha-upper">MANAGE</div><h1 class="ha-heading">VIDEOS</h1></div>
+    <div class="ha-toolbar"><button type="button" class="ha-btn" onclick="switchView('adminDashboard')"><i class="fa-solid fa-arrow-left"></i> BACK</button><button type="button" class="ha-btn ha-primary" onclick="adminOpenSupabaseVideos()"><i class="fa-solid fa-database"></i> OPEN SUPABASE</button><button type="button" class="ha-btn" onclick="loadH0w1eVideos()"><i class="fa-solid fa-rotate"></i> REFRESH</button></div></div>
+  <section class="ha-card"><div class="ha-flex"><h2 class="ha-section-title">VIDEO CATALOG</h2><span id="haVideoCount" class="ha-bubble">0 VIDEOS</span></div><div id="haVideoRows" class="ha-video-rows"></div></section>
+  <p id="haVideosStatus" class="ha-status" role="status" aria-live="polite"></p>
 </div>
 
       </div>
@@ -3063,8 +3093,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       renderSidebarPlaylists();
       loadPublicPlaylists();
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active-nav'));
-      if (parent === 'videos') closeH0wieVideo();
-      ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','chatView'].forEach(v => document.getElementById(v)?.classList.add('hidden'));
+      if (parent === 'videos') { closeH0wieVideo(); setH0w1eVideosPresentation(false); }
+      ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','adminVideosView','chatView'].forEach(v => document.getElementById(v)?.classList.add('hidden'));
       document.getElementById('playlistDetailView').classList.remove('hidden');
       document.getElementById('playlistDetailTitle').innerText = pl.name;
       setPlaylistCreator(pl.creatorName || (currentUser && pl.user_id === currentUser.id ? profileNameCache[currentUser.id] : ''));
@@ -3405,7 +3435,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     }
 
     function viewFromVisibleDOM() {
-      const map = { homeView:'home', musicView:'music', videosView:'videos', gamesView:'games', searchView:'search', discoverView:'discover', albumsView:'albums', artistsView:'artists', groupDetailView:'group', playlistDetailView:'playlist', adminDashboardView:'adminDashboard', adminStudioView:'adminStudio', adminMonitorView:'adminMonitor', chatView:'chat' };
+      const map = { homeView:'home', musicView:'music', videosView:'videos', gamesView:'games', searchView:'search', discoverView:'discover', albumsView:'albums', artistsView:'artists', groupDetailView:'group', playlistDetailView:'playlist', adminDashboardView:'adminDashboard', adminStudioView:'adminStudio', adminMonitorView:'adminMonitor', adminVideosView:'adminVideos', chatView:'chat' };
       for (const [id,name] of Object.entries(map)) {
         const el=document.getElementById(id);
         if (el && !el.classList.contains('hidden')) return name;
@@ -3446,47 +3476,53 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       }, 900);
     }
 
-    let h0w1eSidebarStateBeforeVideos = null;
-    function setH0w1eVideosPresentation(enabled) {
-      const body = document.body;
-      if (enabled) {
-        if (!body.classList.contains('h0w1e-videos-mode')) {
-          h0w1eSidebarStateBeforeVideos = {
-            collapsed: body.classList.contains('sidebar-collapsed'),
-            hidden: body.classList.contains('sidebar-hidden')
-          };
-        }
-        body.classList.add('h0w1e-videos-mode');
-        body.classList.remove('sidebar-collapsed','sidebar-hidden','videos-sidebar-expanded');
-        if (window.innerWidth < 1024 && typeof closeMobileDrawer === 'function') closeMobileDrawer();
-      } else {
-        body.classList.remove('h0w1e-videos-mode','videos-sidebar-expanded');
-        if (h0w1eSidebarStateBeforeVideos?.collapsed) body.classList.add('sidebar-collapsed');
-        if (h0w1eSidebarStateBeforeVideos?.hidden) body.classList.add('sidebar-hidden');
-        h0w1eSidebarStateBeforeVideos = null;
-      }
-    }
-    function h0w1eStopMusicForVideos() {
-      if (typeof audio !== 'undefined' && audio) {
-        audio.pause();
-        try { audio.currentTime = 0; } catch (_) {}
-      }
-      isPlaying = false;
+    let h0w1eMusicWasPlayingBeforeVideo = false;
+    let h0w1eMusicResumeSnapshot = null;
+    function h0w1ePauseMusicForVideos() {
+      if (typeof audio === 'undefined' || !audio) return;
+      h0w1eMusicWasPlayingBeforeVideo = !audio.paused && !!audio.src;
+      h0w1eMusicResumeSnapshot = {
+        src: audio.currentSrc || audio.src || '',
+        currentTime: Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+        wasPlaying: h0w1eMusicWasPlayingBeforeVideo
+      };
+      if (h0w1eMusicWasPlayingBeforeVideo) audio.pause();
       if (typeof updatePlayIconsUI === 'function') updatePlayIconsUI();
       if (typeof updateFloatingNavControls === 'function') updateFloatingNavControls();
       try { if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; } catch (_) {}
+    }
+    function setH0w1eVideosPresentation(enabled) {
+      document.body.classList.toggle('h0w1e-videos-mode', !!enabled);
+      if (!enabled) {
+        const snapshot = h0w1eMusicResumeSnapshot;
+        const shouldResume = !!(snapshot?.wasPlaying && h0w1eMusicWasPlayingBeforeVideo);
+        h0w1eMusicWasPlayingBeforeVideo = false;
+        h0w1eMusicResumeSnapshot = null;
+        if (typeof audio !== 'undefined' && audio && snapshot?.src) {
+          const currentSrc = audio.currentSrc || audio.src || '';
+          if (currentSrc === snapshot.src && Number.isFinite(snapshot.currentTime)) {
+            try { audio.currentTime = snapshot.currentTime; } catch (_) {}
+          }
+          if (shouldResume) {
+            audio.play().then(() => {
+              if (typeof updatePlayIconsUI === 'function') updatePlayIconsUI();
+              if (typeof updateFloatingNavControls === 'function') updateFloatingNavControls();
+            }).catch(error => console.warn('Music resume after Videos was blocked:', error));
+          }
+        }
+      }
     }
 
     function switchView(viewName, options = {}) {
       // Howie starts on the normal Home, until switching to Management.
       if (viewName === 'home' && musicCanEdit() && howieManagementMode) viewName = 'adminDashboard';
-      if (['adminDashboard','adminStudio'].includes(viewName) && !musicCanEdit()) viewName = 'home';
+      if (['adminDashboard','adminStudio','adminVideos'].includes(viewName) && !musicCanEdit()) viewName = 'home';
       if (viewName === 'adminMonitor' && !haRequire()) viewName = 'home';
       if (viewName !== 'adminMonitor' && typeof adminStopMonitorRealtime === 'function') adminStopMonitorRealtime();
       const current = viewFromVisibleDOM();
       if (viewName === 'videos') {
+        if (current !== 'videos') h0w1ePauseMusicForVideos();
         setH0w1eVideosPresentation(true);
-        h0w1eStopMusicForVideos();
       } else if (current === 'videos') {
         closeH0wieVideo();
         setH0w1eVideosPresentation(false);
@@ -3505,7 +3541,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active-nav'));
       renderSidebarPlaylists();
 
-      const views = ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','chatView'];
+      const views = ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','adminVideosView','chatView'];
       views.forEach(v => { const el=document.getElementById(v); if(el) el.classList.add('hidden'); });
 
       if (viewName === 'chat') {
@@ -3524,6 +3560,10 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         document.getElementById('nav-home')?.classList.add('active-nav');
         document.getElementById('adminStudioView').classList.remove('hidden');
         adminRenderStudio();
+      } else if (viewName === 'adminVideos') {
+        document.getElementById('nav-home')?.classList.add('active-nav');
+        document.getElementById('adminVideosView').classList.remove('hidden');
+        adminRenderVideos();
       } else if (viewName === 'home') {
         document.getElementById('nav-home')?.classList.add('active-nav');
         document.getElementById('homeView').classList.remove('hidden');
@@ -3649,13 +3689,15 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     let h0w1eVideos = [];
     let h0w1eVideoTableReady = false;
     let h0w1eVideoLoading = false;
+    let h0w1eVideoLoadAttempted = false;
     async function loadH0w1eVideos() {
       if (h0w1eVideoLoading) return;
+      h0w1eVideoLoadAttempted = true;
       h0w1eVideoLoading = true;
       const status = document.getElementById('videoLibraryStatus');
       try {
         const { data, error } = await supabaseClient.from('media_videos')
-          .select('id,title,description,video_url,thumbnail_url,created_by,created_at')
+          .select('id,title,description,video_url,thumbnail_url,video_1080_url,video_720_url,video_480_url,captions_url,captions_lang,created_by,created_at')
           .order('created_at', { ascending: false }).limit(200);
         if (error) throw error;
         h0w1eVideos = data || [];
@@ -3670,13 +3712,15 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         h0w1eVideoLoading = false;
         renderVideosView();
         renderHomeVideoRail();
+        if (currentViewName === 'adminVideos') adminRenderVideos();
+        if (currentViewName === 'adminDashboard' && typeof adminRenderDashboard === 'function') adminRenderDashboard();
         if (viewFromVisibleDOM() === 'search' && document.getElementById('searchInput')?.value.trim()) filterSongs();
       }
     }
     function h0w1eVideoCard(video, compact = false) {
       const thumbnail = video.thumbnail_url ? `<img class="h0w1e-video-thumb" src="${haEscape(video.thumbnail_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;h0w1e-video-thumb&quot;><i class=&quot;fa-solid fa-film&quot;></i></div>'">` : `<div class="h0w1e-video-thumb"><i class="fa-solid fa-film"></i></div>`;
       return `<article class="h0w1e-video-card">
-        <button type="button" class="block w-full text-left" onclick="openH0wieVideo('${haEscape(String(video.id))}')">${thumbnail}<div class="h0w1e-video-card-body"><h3>${haEscape(video.title)}</h3><p>${haEscape(video.description || ' ')}</p></div></button>
+        <button type="button" class="block w-full text-left" onclick="openH0wieVideo('${haEscape(String(video.id))}')">${thumbnail}<div class="h0w1e-video-card-body"><h3>${haEscape(video.title)}</h3></div></button>
       </article>`;
     }
     function renderVideosView() {
@@ -3692,6 +3736,16 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     }
     let h0w1eActiveVideoId = null;
     let h0w1eVideoControlsReady = false;
+    let h0w1eVideoQueue = [];
+    let h0w1eVideoAutoNext = true;
+    let h0w1eVideoLoop = false;
+    let h0w1eVideoTheater = false;
+    let h0w1eVideoMini = false;
+    let h0w1eCurrentVideoQuality = 'auto';
+    let h0w1ePendingVideoSeek = null;
+    let h0w1eVideoControlsTimer = null;
+    try { h0w1eVideoAutoNext = localStorage.getItem('h0w1e-video-autoplay') !== '0'; } catch (_) {}
+
     function h0w1eFormatVideoTime(seconds) {
       if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
       const total = Math.floor(seconds);
@@ -3699,6 +3753,46 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const minutes = Math.floor((total % 3600) / 60);
       const secs = total % 60;
       return hours ? `${hours}:${String(minutes).padStart(2,'0')}:${String(secs).padStart(2,'0')}` : `${minutes}:${String(secs).padStart(2,'0')}`;
+    }
+    function h0w1eCurrentVideo() {
+      return h0w1eVideos.find(video => String(video.id) === String(h0w1eActiveVideoId)) || null;
+    }
+    function h0w1eQualityFields(video) {
+      return [
+        ['1080p', video?.video_1080_url],
+        ['720p', video?.video_720_url],
+        ['480p', video?.video_480_url]
+      ].filter(([,url]) => typeof url === 'string' && /^https:\/\//i.test(url));
+    }
+    function h0w1ePopulateVideoSettings(video) {
+      const quality = document.getElementById('videoQualitySelect');
+      if (quality) {
+        const options = [['auto','Auto'], ...h0w1eQualityFields(video)];
+        quality.innerHTML = options.map(([value,label]) => `<option value="${haEscape(value)}">${haEscape(label)}</option>`).join('');
+        quality.value = 'auto';
+      }
+      const speed = document.getElementById('videoSpeedSelect');
+      if (speed) speed.value = '1';
+      const captions = document.getElementById('videoCaptionsButton');
+      if (captions) {
+        const available = !!(video?.captions_url && /^https:\/\//i.test(video.captions_url));
+        captions.disabled = !available;
+        captions.innerHTML = '<i class="fa-solid fa-closed-captioning"></i> CAPTIONS OFF';
+        captions.setAttribute('aria-pressed','false');
+      }
+    }
+    function h0w1eInstallVideoCaptions(video) {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      player.querySelectorAll('track[data-h0w1e-caption="1"]').forEach(track => track.remove());
+      if (!video?.captions_url || !/^https:\/\//i.test(video.captions_url)) return;
+      const track = document.createElement('track');
+      track.kind = 'subtitles';
+      track.label = video.captions_lang || 'Subtitles';
+      track.srclang = (video.captions_lang || 'en').slice(0,2).toLowerCase();
+      track.src = video.captions_url;
+      track.dataset.h0w1eCaption = '1';
+      player.appendChild(track);
     }
     function h0w1eSyncVideoControls() {
       const player = document.getElementById('h0w1eVideoPlayer');
@@ -3713,25 +3807,74 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const duration = Number.isFinite(player.duration) ? player.duration : 0;
       const current = Number.isFinite(player.currentTime) ? player.currentTime : 0;
       if (seek && document.activeElement !== seek) seek.value = duration ? String(Math.round(current / duration * 1000)) : '0';
-      if (seek) seek.style.setProperty('--video-progress', `${duration ? current / duration * 100 : 0}%`);
+      const progress = duration ? current / duration * 100 : 0;
+      if (seek) seek.style.setProperty('--video-progress', `${progress}%`);
       if (time) time.textContent = `${h0w1eFormatVideoTime(current)} / ${h0w1eFormatVideoTime(duration)}`;
       if (playIcon) playIcon.className = `fa-solid ${player.paused ? 'fa-play' : 'fa-pause'}`;
       if (center) center.classList.toggle('is-hidden', !player.paused && !player.ended);
       if (stage) stage.classList.toggle('is-playing', !player.paused && !player.ended);
       if (volume && document.activeElement !== volume) volume.value = String(player.volume);
+      if (volume) volume.style.setProperty('--video-volume', `${player.muted ? 0 : player.volume * 100}%`);
       if (volumeIcon) volumeIcon.className = `fa-solid ${player.muted || player.volume === 0 ? 'fa-volume-xmark' : player.volume < .5 ? 'fa-volume-low' : 'fa-volume-high'}`;
+      const auto = document.getElementById('videoAutoNextButton');
+      if (auto) { auto.classList.toggle('is-active', h0w1eVideoAutoNext); auto.setAttribute('aria-label', `Autoplay ${h0w1eVideoAutoNext ? 'on' : 'off'}`); }
+      const loop = document.getElementById('videoLoopButton');
+      if (loop) { loop.classList.toggle('is-active', h0w1eVideoLoop); loop.setAttribute('aria-label', `Loop ${h0w1eVideoLoop ? 'on' : 'off'}`); }
+      const theater = document.getElementById('videoTheaterButton');
+      if (theater) theater.classList.toggle('is-active', h0w1eVideoTheater);
+      const mini = document.getElementById('videoMiniButton');
+      if (mini) mini.classList.toggle('is-active', h0w1eVideoMini);
+      const pip = document.getElementById('videoPipButton');
+      if (pip) pip.classList.toggle('is-active', document.pictureInPictureElement === player);
+      const cast = document.getElementById('videoCastButton');
+      if (cast && player.remote) cast.classList.toggle('is-active', player.remote.state === 'connected');
+      const fs = document.getElementById('videoFullscreenButton');
+      if (fs) fs.innerHTML = document.fullscreenElement ? '<i class="fa-solid fa-compress"></i>' : '<i class="fa-solid fa-expand"></i>';
+    }
+    function h0w1eShowVideoControls() {
+      const stage = document.getElementById('h0w1eWatchStage');
+      if (!stage) return;
+      stage.classList.remove('controls-idle');
+      clearTimeout(h0w1eVideoControlsTimer);
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (player && !player.paused && !player.ended && window.matchMedia('(hover: hover)').matches) {
+        h0w1eVideoControlsTimer = setTimeout(() => {
+          if (!stage.matches(':hover') && !stage.contains(document.activeElement)) stage.classList.add('controls-idle');
+        }, 2800);
+      }
     }
     function h0w1eInitVideoControls() {
       if (h0w1eVideoControlsReady) return;
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!player) return;
       h0w1eVideoControlsReady = true;
-      ['loadedmetadata','durationchange','timeupdate','play','pause','volumechange','ended','seeking','seeked'].forEach(eventName => player.addEventListener(eventName, h0w1eSyncVideoControls));
-      player.addEventListener('error', () => {
-        const status = document.getElementById('videoPlayerDescription');
-        if (status) status.textContent = 'This video could not be played. Check its R2 URL, file format and Content-Type.';
+      ['loadedmetadata','durationchange','timeupdate','play','pause','volumechange','ended','seeking','seeked','ratechange'].forEach(eventName => player.addEventListener(eventName, h0w1eSyncVideoControls));
+      player.addEventListener('loadedmetadata', () => {
+        if (h0w1ePendingVideoSeek !== null) {
+          const seekTo = h0w1ePendingVideoSeek;
+          h0w1ePendingVideoSeek = null;
+          try { player.currentTime = Math.max(0, Math.min(Number.isFinite(player.duration) ? player.duration : seekTo, seekTo)); } catch (_) {}
+        }
         h0w1eSyncVideoControls();
       });
+      player.addEventListener('play', h0w1eShowVideoControls);
+      player.addEventListener('pause', () => { document.getElementById('h0w1eWatchStage')?.classList.remove('controls-idle'); clearTimeout(h0w1eVideoControlsTimer); });
+      player.addEventListener('ended', h0w1eHandleVideoEnded);
+      player.addEventListener('error', () => {
+        const status = document.getElementById('videoPlaybackStatus');
+        if (status) { status.textContent = 'This video could not be played. Check the R2 URL, format, Content-Type and CORS policy.'; status.classList.remove('hidden'); }
+        h0w1eSyncVideoControls();
+      });
+      document.addEventListener('fullscreenchange', h0w1eSyncVideoControls);
+      player.addEventListener('enterpictureinpicture', h0w1eSyncVideoControls);
+      player.addEventListener('leavepictureinpicture', h0w1eSyncVideoControls);
+      const castButton = document.getElementById('videoCastButton');
+      const remoteAvailable = !!(player.remote && typeof player.remote.prompt === 'function') || typeof player.webkitShowPlaybackTargetPicker === 'function';
+      castButton?.classList.toggle('hidden', !remoteAvailable);
+      if (player.remote?.addEventListener) player.remote.addEventListener('connect', h0w1eSyncVideoControls);
+      if (player.remote?.addEventListener) player.remote.addEventListener('disconnect', h0w1eSyncVideoControls);
+      if (player.remote?.addEventListener) player.remote.addEventListener('availabilitychange', h0w1eSyncVideoControls);
+      document.addEventListener('keydown', h0w1eHandleVideoKeydown, true);
       h0w1eSyncVideoControls();
     }
     function h0w1eToggleVideoPlayback() {
@@ -3741,27 +3884,31 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         if (player.ended) player.currentTime = 0;
         player.play().catch(error => {
           console.warn('Video playback was blocked:', error);
-          const desc = document.getElementById('videoPlayerDescription');
-          if (desc) desc.textContent = 'Playback was blocked. Press Play once more or check the public R2 URL.';
+          const status = document.getElementById('videoPlaybackStatus');
+          if (status) { status.textContent = 'Playback was blocked. Press Play again or check the public R2 URL.'; status.classList.remove('hidden'); }
         });
       } else player.pause();
+      h0w1eShowVideoControls();
     }
     function h0w1eSeekVideo(value) {
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!player || !Number.isFinite(player.duration) || !player.duration) return;
       player.currentTime = Math.max(0, Math.min(player.duration, Number(value) / 1000 * player.duration));
+      h0w1eShowVideoControls();
     }
     function h0w1eSkipVideo(seconds) {
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!player || !Number.isFinite(player.duration)) return;
       player.currentTime = Math.max(0, Math.min(player.duration, player.currentTime + Number(seconds)));
+      h0w1eShowVideoControls();
     }
     function h0w1eSetVideoVolume(value) {
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!player) return;
       player.volume = Math.max(0, Math.min(1, Number(value)));
-      if (player.volume > 0) player.muted = false;
+      player.muted = player.volume === 0;
       h0w1eSyncVideoControls();
+      h0w1eShowVideoControls();
     }
     function h0w1eToggleVideoMute() {
       const player = document.getElementById('h0w1eVideoPlayer');
@@ -3769,53 +3916,232 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       player.muted = !player.muted;
       h0w1eSyncVideoControls();
     }
-    function h0w1eToggleVideoFullscreen() {
+    function h0w1eToggleVideoFullscreen(event) {
+      if (event && event.target?.closest?.('button,input,select')) return;
       const stage = document.getElementById('h0w1eWatchStage');
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!stage) return;
       if (document.fullscreenElement) document.exitFullscreen?.();
-      else if (stage.requestFullscreen) { const request = stage.requestFullscreen(); request?.catch?.(() => player?.requestFullscreen?.()); }
+      else if (stage.requestFullscreen) { const request = stage.requestFullscreen(); request?.catch?.(() => player?.webkitEnterFullscreen?.()); }
       else player?.webkitEnterFullscreen?.();
     }
-    function renderH0w1eVideoUpNext() {
+    function h0w1eToggleVideoSettings() {
+      const panel = document.getElementById('videoSettingsPanel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      document.getElementById('videoSettingsButton')?.classList.toggle('is-active', !panel.classList.contains('hidden'));
+    }
+    function h0w1eSetVideoPlaybackRate(value) {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      const rate = Number(value);
+      if (Number.isFinite(rate) && rate >= .25 && rate <= 2) player.playbackRate = rate;
+    }
+    function h0w1eSetVideoQuality(quality) {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      const video = h0w1eCurrentVideo();
+      if (!player || !video) return;
+      const sources = Object.fromEntries(h0w1eQualityFields(video));
+      const url = quality === 'auto' ? video.video_url : sources[quality];
+      if (!url || player.currentSrc === url || player.src === url) return;
+      const wasPlaying = !player.paused;
+      const oldTime = Number.isFinite(player.currentTime) ? player.currentTime : 0;
+      h0w1eCurrentVideoQuality = quality;
+      h0w1ePendingVideoSeek = oldTime;
+      player.src = url;
+      player.load();
+      h0w1eInstallVideoCaptions(video);
+      if (wasPlaying) player.addEventListener('loadedmetadata', () => player.play().catch(() => {}), {once:true});
+    }
+    function h0w1eToggleVideoCaptions() {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      const button = document.getElementById('videoCaptionsButton');
+      if (!player || !button || button.disabled) return;
+      const tracks = Array.from(player.textTracks || []).filter(track => ['subtitles','captions'].includes(track.kind));
+      if (!tracks.length) return;
+      const show = !tracks.some(track => track.mode === 'showing');
+      tracks.forEach(track => { track.mode = show ? 'showing' : 'hidden'; });
+      button.innerHTML = `<i class="fa-solid fa-closed-captioning"></i> CAPTIONS ${show ? 'ON' : 'OFF'}`;
+      button.setAttribute('aria-pressed', String(show));
+      button.classList.toggle('is-active', show);
+    }
+    function h0w1eToggleVideoAutoplay() {
+      h0w1eVideoAutoNext = !h0w1eVideoAutoNext;
+      try { localStorage.setItem('h0w1e-video-autoplay', h0w1eVideoAutoNext ? '1' : '0'); } catch (_) {}
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eToggleVideoLoop() {
+      h0w1eVideoLoop = !h0w1eVideoLoop;
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (player) player.loop = h0w1eVideoLoop;
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eToggleVideoTheater() {
+      h0w1eVideoTheater = !h0w1eVideoTheater;
+      document.getElementById('videoWatchLayout')?.classList.toggle('is-theater', h0w1eVideoTheater);
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eToggleVideoMiniPlayer() {
+      h0w1eVideoMini = !h0w1eVideoMini;
+      document.getElementById('videoWatchLayout')?.classList.toggle('is-mini', h0w1eVideoMini);
+      h0w1eSyncVideoControls();
+    }
+    async function h0w1eToggleVideoPip() {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      try {
+        if (document.pictureInPictureElement) await document.exitPictureInPicture();
+        else if (player.requestPictureInPicture) await player.requestPictureInPicture();
+      } catch (error) {
+        console.warn('Picture in Picture unavailable:', error);
+        const status = document.getElementById('videoPlaybackStatus');
+        if (status) { status.textContent = 'Picture in Picture is not supported by this browser or video source.'; status.classList.remove('hidden'); }
+      }
+      h0w1eSyncVideoControls();
+    }
+    async function h0w1ePromptVideoRemote() {
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      try {
+        if (player.remote?.prompt) await player.remote.prompt();
+        else if (typeof player.webkitShowPlaybackTargetPicker === 'function') player.webkitShowPlaybackTargetPicker();
+        else throw new Error('Remote playback is not supported by this browser.');
+      } catch (error) {
+        const status = document.getElementById('videoPlaybackStatus');
+        if (status) { status.textContent = error?.message || 'No compatible casting device is available.'; status.classList.remove('hidden'); }
+      }
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eVideoIndex(id = h0w1eActiveVideoId) {
+      return h0w1eVideos.findIndex(video => String(video.id) === String(id));
+    }
+    function h0w1eRenderVideoUpNext() {
       const list = document.getElementById('videoUpNextList');
       const count = document.getElementById('videoUpNextCount');
       if (!list) return;
-      const next = h0w1eVideos.filter(v => String(v.id) !== String(h0w1eActiveVideoId)).slice(0, 12);
-      if (count) count.textContent = String(next.length);
-      list.innerHTML = next.length ? next.map(video => {
+      const index = h0w1eVideoIndex();
+      h0w1eVideoQueue = index >= 0 ? h0w1eVideos.slice(index) : [];
+      const queue = h0w1eVideoQueue.slice(0, 30);
+      if (count) count.textContent = String(queue.length);
+      if (!queue.length) { list.innerHTML = '<p class="h0w1e-upnext-empty">QUEUE IS EMPTY</p>'; return; }
+      list.innerHTML = queue.map((video, position) => {
         const image = video.thumbnail_url
           ? `<img src="${haEscape(video.thumbnail_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`
           : `<span class="h0w1e-upnext-placeholder"><i class="fa-solid fa-film"></i></span>`;
-        return `<button type="button" class="h0w1e-upnext-item" onclick="openH0wieVideo('${haEscape(String(video.id))}')">${image}<span><strong>${haEscape(video.title)}</strong><small>${haEscape(video.description || 'H0W1E VIDEO LIBRARY')}</small></span><i class="fa-solid fa-play h0w1e-upnext-play"></i></button>`;
-      }).join('') : '<p class="h0w1e-upnext-empty">No other videos yet.</p>';
+        const current = position === 0;
+        return `<button type="button" class="h0w1e-upnext-item ${current ? 'is-current' : ''}" ${current ? 'disabled aria-current="true"' : `onclick="openH0wieVideo('${haEscape(String(video.id))}')"`}>
+          ${image}<span><strong>${haEscape(video.title)}</strong><small>${current ? 'NOW PLAYING' : `UP NEXT · ${position}`}</small></span><i class="fa-solid ${current ? 'fa-volume-high' : 'fa-play'} h0w1e-upnext-play"></i></button>`;
+      }).join('');
+    }
+    function h0w1eHandleVideoEnded() {
+      if (h0w1eVideoLoop) return;
+      if (h0w1eVideoAutoNext) h0w1ePlayNextVideo();
+    }
+    function h0w1ePlayNextVideo() {
+      const index = h0w1eVideoIndex();
+      const next = index >= 0 ? h0w1eVideos[index + 1] : null;
+      if (next) openH0wieVideo(next.id);
+      else {
+        const status = document.getElementById('videoPlaybackStatus');
+        if (status) { status.textContent = 'You reached the end of the video queue.'; status.classList.remove('hidden'); }
+      }
+    }
+    function h0w1ePlayPreviousVideo() {
+      const index = h0w1eVideoIndex();
+      const previous = index > 0 ? h0w1eVideos[index - 1] : null;
+      if (previous) openH0wieVideo(previous.id);
+      else h0w1eSkipVideo(-10);
+    }
+    function h0w1eHandleVideoKeydown(event) {
+      if (currentViewName !== 'videos' || !h0w1eActiveVideoId || document.getElementById('videoPlayerPanel')?.classList.contains('hidden')) return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target;
+      if (target && (target.matches?.('input,textarea,select,button,[contenteditable="true"]') || target.closest?.('[contenteditable="true"]'))) return;
+      const player = document.getElementById('h0w1eVideoPlayer');
+      if (!player) return;
+      const key = event.key.toLowerCase();
+      let handled = true;
+      if (event.key === 'ArrowLeft' || key === 'j') h0w1eSkipVideo(-10);
+      else if (event.key === 'ArrowRight' || key === 'l') h0w1eSkipVideo(10);
+      else if (event.key === 'ArrowUp') h0w1eSetVideoVolume(player.volume + .05);
+      else if (event.key === 'ArrowDown') h0w1eSetVideoVolume(player.volume - .05);
+      else if (event.key === 'Home') { if (Number.isFinite(player.duration)) player.currentTime = 0; }
+      else if (event.key === 'End') { if (Number.isFinite(player.duration)) player.currentTime = player.duration; }
+      else if (/^[0-9]$/.test(event.key) && Number.isFinite(player.duration)) player.currentTime = player.duration * (Number(event.key) / 10);
+      else if (key === ' ' || key === 'k') h0w1eToggleVideoPlayback();
+      else if (key === 'm') h0w1eToggleVideoMute();
+      else if (key === 'f') h0w1eToggleVideoFullscreen();
+      else if (key === 't') h0w1eToggleVideoTheater();
+      else if (key === 'i') h0w1eToggleVideoMiniPlayer();
+      else if (key === 'c') h0w1eToggleVideoCaptions();
+      else if (key === 'n') h0w1ePlayNextVideo();
+      else if (key === 'p') h0w1ePlayPreviousVideo();
+      else if (key === '>' || key === '.') { const speeds=[.25,.5,.75,1,1.25,1.5,1.75,2]; const next=speeds.find(v=>v>player.playbackRate)||2; player.playbackRate=next; const select=document.getElementById('videoSpeedSelect');if(select)select.value=String(next); }
+      else if (key === '<' || key === ',') { const speeds=[.25,.5,.75,1,1.25,1.5,1.75,2]; const previous=[...speeds].reverse().find(v=>v<player.playbackRate)||.25; player.playbackRate=previous; const select=document.getElementById('videoSpeedSelect');if(select)select.value=String(previous); }
+      else handled = false;
+      if (handled) { event.preventDefault(); h0w1eShowVideoControls(); }
     }
     function openH0wieVideo(id) {
-      const video = h0w1eVideos.find(v => String(v.id) === String(id));
+      const video = h0w1eVideos.find(item => String(item.id) === String(id));
       if (!video) return;
       if (viewFromVisibleDOM() !== 'videos') switchView('videos');
       const panel = document.getElementById('videoPlayerPanel');
+      const library = document.getElementById('videoLibraryView');
+      const layout = document.getElementById('videoWatchLayout');
       const player = document.getElementById('h0w1eVideoPlayer');
       if (!panel || !player) return;
       h0w1eInitVideoControls();
       h0w1eActiveVideoId = String(video.id);
+      h0w1eCurrentVideoQuality = 'auto';
+      h0w1eVideoTheater = false;
+      h0w1eVideoMini = false;
+      layout?.classList.remove('is-theater','is-mini');
       document.getElementById('videoPlayerTitle').textContent = video.title;
-      document.getElementById('videoPlayerDescription').textContent = video.description || 'Now playing from your H0W1E video library.';
+      const status = document.getElementById('videoPlaybackStatus');
+      if (status) { status.textContent = ''; status.classList.add('hidden'); }
+      const settings = document.getElementById('videoSettingsPanel');
+      settings?.classList.add('hidden');
+      document.getElementById('videoSettingsButton')?.classList.remove('is-active');
+      h0w1ePopulateVideoSettings(video);
       player.pause();
+      h0w1eInstallVideoCaptions(video);
+      player.loop = h0w1eVideoLoop;
+      player.playbackRate = 1;
       player.src = video.video_url;
       player.poster = video.thumbnail_url || '';
       player.load();
+      library?.classList.add('hidden');
       panel.classList.remove('hidden');
       renderH0w1eVideoUpNext();
       panel.scrollIntoView({behavior:'smooth',block:'start'});
       player.play().catch(() => h0w1eSyncVideoControls());
+      h0w1eSyncVideoControls();
+    }
+    function h0w1eReturnToVideoLibrary() {
+      closeH0wieVideo();
+      document.getElementById('videoLibraryView')?.classList.remove('hidden');
+      document.getElementById('videoLibraryView')?.scrollIntoView({behavior:'smooth',block:'start'});
     }
     function closeH0wieVideo() {
       const panel = document.getElementById('videoPlayerPanel');
       const player = document.getElementById('h0w1eVideoPlayer');
-      if (player) { player.pause(); player.removeAttribute('src'); player.removeAttribute('poster'); player.load(); }
+      if (player) {
+        if (document.pictureInPictureElement === player) {
+          try { document.exitPictureInPicture?.().catch?.(() => {}); } catch (_) {}
+        }
+        player.pause(); player.removeAttribute('src'); player.removeAttribute('poster');
+        player.querySelectorAll('track[data-h0w1e-caption="1"]').forEach(track => track.remove());
+        player.load();
+      }
       h0w1eActiveVideoId = null;
+      h0w1eVideoQueue = [];
+      h0w1eVideoTheater = false;
+      h0w1eVideoMini = false;
+      document.getElementById('videoWatchLayout')?.classList.remove('is-theater','is-mini');
+      document.getElementById('videoSettingsPanel')?.classList.add('hidden');
       panel?.classList.add('hidden');
+      document.getElementById('videoLibraryView')?.classList.remove('hidden');
+      document.getElementById('videoPlaybackStatus')?.classList.add('hidden');
       h0w1eSyncVideoControls();
     }
 
@@ -4540,7 +4866,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active-nav'));
       currentActivePlaylistId = null;
       renderSidebarPlaylists();
-      const views = ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','chatView'];
+      const views = ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','adminVideosView','chatView'];
       views.forEach(v => document.getElementById(v)?.classList.add('hidden'));
       document.getElementById('groupDetailView').classList.remove('hidden');
 
@@ -4608,8 +4934,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       currentActivePublicPlaylistId=null;
       refreshPublicPlaylistActiveStyles();
       renderSidebarPlaylists();
-      if (parent === 'videos') closeH0wieVideo();
-      const views=['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','chatView'];
+      if (parent === 'videos') { closeH0wieVideo(); setH0w1eVideosPresentation(false); }
+      const views=['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','adminVideosView','chatView'];
       views.forEach(v=>document.getElementById(v)?.classList.add('hidden'));
       document.getElementById('playlistDetailView').classList.remove('hidden');
       const pl=playlists.find(p=>p.id===playlistId);
@@ -4699,7 +5025,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       document.getElementById('welcomeHeader').innerText='SHARED PLAYLIST';
       const ids=(data.playlist_songs||[]).map(x=>Number(x.song_id));
       const playlistSongs=songs.filter(s=>ids.includes(s.id));
-      ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','chatView'].forEach(v=>document.getElementById(v)?.classList.add('hidden'));
+      ['homeView','musicView','videosView','gamesView','searchView','discoverView','albumsView','artistsView','groupDetailView','playlistDetailView','adminDashboardView','adminStudioView','adminMonitorView','adminVideosView','chatView'].forEach(v=>document.getElementById(v)?.classList.add('hidden'));
       document.getElementById('playlistDetailView').classList.remove('hidden');
       document.getElementById('playlistDetailTitle').innerText=data.name;
       setPlaylistCreator('');
@@ -6432,50 +6758,34 @@ document.addEventListener('keydown',h0w1eHandleGameKeydown);
        v2 ADDITIONS: sidebar toggle, account cover, dark/light mode, information
   ========================================================== -->
   <script>
-    /* ---------- Sidebar: pull in / out with the ≡ button ---------- */
-    const SIDEBAR_COLLAPSED_KEY = 'howies-music-server-sidebar-collapsed';
+    /* ---------- Sidebar: full width by default; toggle between full and icon rail ---------- */
+    const SIDEBAR_COLLAPSED_KEY = 'h0w1e-sidebar-collapsed-icons-v3';
     function toggleSidebar() {
-      // Phones: the same button opens / closes the slide-out drawer.
       if (window.innerWidth < 1024) { toggleMobileDrawer(); return; }
-      // In Videos, the automatic compact icon rail can be expanded without hiding it completely.
-      if (document.body.classList.contains('h0w1e-videos-mode')) {
-        document.body.classList.toggle('videos-sidebar-expanded');
-        return;
-      }
       const body = document.body;
       const sidebar = document.getElementById('mainSidebar');
       const collapse = !body.classList.contains('sidebar-collapsed');
-      try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapse ? '1' : '0'); } catch (e) {}
-      document.getElementById('sidebarToggleBtn')?.setAttribute('aria-expanded', collapse ? 'false' : 'true');
-      if (!sidebar || !sidebar.animate) {            // very old browsers: just switch
-        body.classList.toggle('sidebar-collapsed', collapse);
-        body.classList.toggle('sidebar-hidden', collapse);
-        return;
-      }
-
-      const kids = [...sidebar.children];
-      const startWidth = sidebar.getBoundingClientRect().width;       // works even if clicked mid-animation
-      [sidebar, ...kids].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-
-      body.classList.remove('sidebar-hidden');                        // must be visible while it moves
+      try { localStorage.setItem(SIDEBAR_COLLAPSED_KEY, collapse ? '1' : '0'); } catch (_) {}
+      document.getElementById('sidebarToggleBtn')?.setAttribute('aria-expanded', String(!collapse));
+      document.getElementById('sidebarToggleBtn')?.setAttribute('aria-label', collapse ? 'Expand sidebar' : 'Collapse sidebar');
+      document.getElementById('sidebarToggleBtn')?.setAttribute('title', collapse ? 'EXPAND SIDEBAR' : 'COLLAPSE SIDEBAR');
+      body.classList.remove('sidebar-hidden');
+      if (!sidebar) return;
+      const startWidth = sidebar.getBoundingClientRect().width || (collapse ? 256 : 76);
+      [sidebar, ...sidebar.children].forEach(el => el.getAnimations?.().forEach(a => a.cancel()));
       body.classList.toggle('sidebar-collapsed', collapse);
-      const endWidth = collapse ? 0 : parseFloat(getComputedStyle(document.documentElement).fontSize) * 16;
-
-      const timing = { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
-      const slide = sidebar.animate([{ width: startWidth + 'px' }, { width: endWidth + 'px' }], timing);
-      kids.forEach(el => el.animate(
-        collapse
-          ? [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(-1.5rem)' }]
-          : [{ opacity: 0, transform: 'translateX(-1.5rem)' }, { opacity: 1, transform: 'translateX(0)' }],
-        { ...timing, duration: collapse ? 260 : 380 }
-      ));
-      slide.finished.then(() => {
-        if (body.classList.contains('sidebar-collapsed')) body.classList.add('sidebar-hidden');   // out of tab order once closed
-      }).catch(() => {});
+      const endWidth = collapse ? 76 : 256;
+      if (sidebar.animate) {
+        sidebar.animate([{width:`${startWidth}px`},{width:`${endWidth}px`}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+      } else {
+        sidebar.style.width = `${endWidth}px`;
+      }
     }
     try {
-      if (localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1') document.body.classList.add('sidebar-collapsed', 'sidebar-hidden');
-    } catch (e) {}
+      const saved = localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
+      document.body.classList.toggle('sidebar-collapsed', saved === '1');
+      document.body.classList.remove('sidebar-hidden');
+    } catch (_) { document.body.classList.remove('sidebar-collapsed','sidebar-hidden'); }
 
     /* ---------- Settings dropdown: close on outside click / Escape ---------- */
     document.addEventListener('click', (event) => {
@@ -7653,7 +7963,7 @@ function adminApplyAccess() {
   document.querySelectorAll('#adminDashboardView .ha-admin-only').forEach(el => el.classList.toggle('hidden', !isHowieAdmin));
   document.getElementById('haDashboardStats')?.classList.toggle('hidden', !isHowieAdmin);
   const description = document.getElementById('haManagementDescription');
-  if (description) description.textContent = 'Backups, account monitoring, library tools and notifications in one place.';
+  if (description) description.textContent = ''; // Reserved for older clients.
   const badge = document.getElementById('haStaffBadge');
   if (badge) badge.innerHTML = isHowieAdmin ? '<i class="fa-solid fa-shield-halved"></i> HOWIE (ADMIN)' : '';
   if (!isHowieAdmin) {
@@ -7661,7 +7971,7 @@ function adminApplyAccess() {
     document.getElementById('haEditorModal')?.classList.add('hidden');
     document.getElementById('haOrderModal')?.classList.add('hidden');
     haSelected.clear();
-    if (['adminDashboard','adminStudio','adminMonitor'].includes(currentViewName)) switchView('home', {replaceHistory:true});
+    if (['adminDashboard','adminStudio','adminMonitor','adminVideos'].includes(currentViewName)) switchView('home', {replaceHistory:true});
   }
 }
 function adminScrollDashboard() {
@@ -7684,7 +7994,8 @@ function adminRenderDashboard() {
   const values = [
     ['fa-music', 'ha-icon-songs', songs.length.toLocaleString('en-US'),'SONGS'],
     ['fa-compact-disc', 'ha-icon-albums', haAlbums.length.toLocaleString('en-US'),'ALBUMS'],
-    ['fa-microphone-lines', 'ha-icon-artists', art.toLocaleString('en-US'),'ARTISTS']
+    ['fa-microphone-lines', 'ha-icon-artists', art.toLocaleString('en-US'),'ARTISTS'],
+    ['fa-film', 'ha-icon-videos', (h0w1eVideos || []).length.toLocaleString('en-US'),'VIDEOS']
   ];
   document.getElementById('haMetrics').innerHTML=values.map(([icon,iconClass,value,label])=>
     `<div class="ha-card ha-metric"><i class="fa-solid ${icon} ha-icon ${iconClass}"></i><small>${label}</small><strong>${value}</strong></div>`).join('');
@@ -7692,6 +8003,48 @@ function adminRenderDashboard() {
     `<div class="ha-recent"><img class="ha-cover" src="${haEscape(song.cover || '')}" alt="" loading="lazy"><div class="ha-grow"><div class="ha-songtitle">${haEscape(song.title)}</div><div class="ha-songsub">${haEscape(song.mainartist)} · ${haEscape(song.album)}</div></div><span class="ha-bubble">ID ${song.id}</span><button class="ha-btn" type="button" onclick="adminOpenEdit(${Number(song.id)})" aria-label="Edit song ${Number(song.id)}">EDIT</button></div>`).join('');
 }
 function adminOpenStudio(tab) { if (!musicCanEdit()) return; switchView('adminStudio'); adminSwitchTab(tab || 'songs'); }
+function adminOpenVideos() {
+  if (!musicCanEdit()) return;
+  switchView('adminVideos');
+  if (!h0w1eVideoLoadAttempted && !h0w1eVideoLoading) loadH0w1eVideos();
+  else adminRenderVideos();
+}
+function adminOpenSupabaseVideos() {
+  const projectRef = String(SUPABASE_URL || '').match(/^https:\/\/([a-z0-9-]+)\.supabase\.co/i)?.[1];
+  if (projectRef) window.open(`https://supabase.com/dashboard/project/${projectRef}/editor`, '_blank', 'noopener,noreferrer');
+}
+function adminPreviewVideo(id) {
+  switchView('videos');
+  requestAnimationFrame(() => openH0wieVideo(id));
+}
+function adminRenderVideos() {
+  if (!musicCanEdit()) return;
+  const holder = document.getElementById('haVideoRows');
+  const count = document.getElementById('haVideoCount');
+  const status = document.getElementById('haVideosStatus');
+  if (!holder) return;
+  if (count) count.textContent = `${h0w1eVideos.length} VIDEOS`;
+  if (!h0w1eVideoLoadAttempted && !h0w1eVideoLoading) {
+    holder.innerHTML = '<p class="ha-empty">Loading video catalogue…</p>';
+    loadH0w1eVideos();
+    return;
+  }
+  if (h0w1eVideoLoading) {
+    holder.innerHTML = '<p class="ha-empty">Loading video catalogue…</p>';
+    return;
+  }
+  if (!h0w1eVideoTableReady) {
+    holder.innerHTML = '<p class="ha-empty">Video catalogue is unavailable. Check the media_videos table and read policy, then select Refresh to retry.</p>';
+    if (status) status.textContent = 'Could not load videos.';
+    return;
+  }
+  holder.innerHTML = h0w1eVideos.length ? h0w1eVideos.map(video => {
+    const date = video.created_at ? new Date(video.created_at).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}) : '—';
+    const thumbnail = video.thumbnail_url ? `<img src="${haEscape(video.thumbnail_url)}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<span class="ha-video-placeholder"><i class="fa-solid fa-film"></i></span>';
+    return `<div class="ha-video-row">${thumbnail}<div class="ha-grow"><strong>${haEscape(video.title)}</strong><small>${haEscape(date)}</small></div><button type="button" class="ha-btn" onclick="adminPreviewVideo('${haEscape(String(video.id))}')">PREVIEW</button></div>`;
+  }).join('') : '<p class="ha-empty">NO VIDEOS IN THE CATALOG.</p>';
+  if (status) status.textContent = '';
+}
 function adminSwitchTab(tab) {
   if (!musicCanEdit()) return;
   haTab = tab === 'albums' ? 'albums' : 'songs';
@@ -8938,17 +9291,6 @@ async function chatShareSong(id){
   .h0w1e-video-library-heading p{margin-top:3px;color:var(--tx-3,#9ca3af);font-size:10px;text-transform:none}
   .h0w1e-video-library-heading>#videoLibraryStatus{font-size:9px;text-align:right}
   body.h0w1e-videos-mode #playerFooter{display:none!important}
-  @media(min-width:1024px){
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar{width:4.75rem!important;min-width:4.75rem!important;flex-basis:4.75rem!important;visibility:visible!important;opacity:1!important;border-right-color:rgba(75,85,99,.35)!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar>*{width:4.74rem!important;min-width:4.74rem!important;opacity:1!important;transform:none!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .sidebar-scroll{overflow-x:hidden;overflow-y:auto;padding-left:0!important;padding-right:0!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar nav{padding-left:.45rem!important;padding-right:.45rem!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .nav-item{display:flex!important;justify-content:center!important;align-items:center!important;gap:0!important;width:3.2rem;margin:0 auto;padding:.88rem 0!important;border-left-width:0!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .nav-item span,body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .library-nav-label,body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar nav>hr{display:none!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .nav-item i{width:auto!important;margin:0!important;font-size:19px!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .howie-mode-switch{display:none!important}
-    body.h0w1e-videos-mode:not(.videos-sidebar-expanded) #mainSidebar .howie-home-nav{display:block!important}
-  }
   @media(max-width:1023px){.h0w1e-watch-layout{grid-template-columns:minmax(0,1fr);padding:10px;gap:12px}.h0w1e-watch-upnext{padding:10px}.h0w1e-watch-upnext-list{max-height:320px}.h0w1e-upnext-item{grid-template-columns:96px minmax(0,1fr) 16px}.h0w1e-upnext-item>img,.h0w1e-upnext-placeholder{width:96px}}
   @media(max-width:560px){.h0w1e-watch-controls{padding:24px 8px 8px}.h0w1e-watch-control-row,.h0w1e-watch-control-group{gap:3px}.h0w1e-watch-control{width:27px;height:27px;font-size:11px}.h0w1e-video-volume{width:48px}.h0w1e-video-time{font-size:8px}.h0w1e-watch-center{width:54px;height:54px}.h0w1e-video-library-heading{align-items:flex-start;flex-direction:column}.h0w1e-video-library-heading>#videoLibraryStatus{text-align:left}}
   @media(hover:none){.h0w1e-watch-stage.is-playing .h0w1e-watch-controls{opacity:.96}}
@@ -8982,6 +9324,135 @@ async function chatShareSong(id){
   html[data-theme="light"] .h0w1e-media-rail::-webkit-scrollbar-track{background:#e9edf6}
   html[data-theme="light"] .h0w1e-media-rail::-webkit-scrollbar-thumb{background:#98a3ba;border-color:#e9edf6}
   @media(prefers-reduced-motion:reduce){.h0w1e-2048-tile,.h0w1e-wordle-cell,.h0w1e-game-panel:not(.hidden){animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="h0w1e-rev2-styles">
+  /* The sidebar stays full by default on every page. The menu button folds it to an icon rail. */
+  @media(min-width:1024px){
+    body.sidebar-collapsed #mainSidebar{width:4.75rem!important;min-width:4.75rem!important;max-width:4.75rem!important;flex:0 0 4.75rem!important;visibility:visible!important;border-right-color:rgba(75,85,99,.35)!important}
+    body.sidebar-collapsed #mainSidebar>*{width:4.74rem!important;min-width:4.74rem!important;max-width:4.74rem!important;opacity:1!important;transform:none!important}
+    body.sidebar-collapsed #mainSidebar .sidebar-scroll{overflow-x:hidden!important;overflow-y:auto!important;padding-left:0!important;padding-right:0!important}
+    body.sidebar-collapsed #mainSidebar nav{padding-left:.45rem!important;padding-right:.45rem!important}
+    body.sidebar-collapsed #mainSidebar .nav-item{display:flex!important;justify-content:center!important;align-items:center!important;gap:0!important;width:3.2rem!important;margin:0 auto!important;padding:.88rem 0!important;border-left-width:0!important}
+    body.sidebar-collapsed #mainSidebar .nav-item span,body.sidebar-collapsed #mainSidebar .library-nav-label,body.sidebar-collapsed #mainSidebar nav>hr{display:none!important}
+    body.sidebar-collapsed #mainSidebar .nav-item i{width:auto!important;margin:0!important;font-size:19px!important}
+    body.sidebar-collapsed #mainSidebar .howie-mode-switch{display:none!important}
+    body.sidebar-collapsed #mainSidebar .howie-home-nav{display:block!important}
+    body.sidebar-collapsed #mainSidebar .howie-home-nav>a{justify-content:center!important;padding-left:0!important;padding-right:0!important}
+    body.sidebar-collapsed #mainSidebar .howie-home-nav>a span{display:none!important}
+  }
+  body.h0w1e-videos-mode #playerFooter{display:none!important}
+
+  /* Equal Quick Access cards with balanced outer margins. */
+  .h0w1e-quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px;width:100%;}
+  .h0w1e-quick-grid>.h0w1e-quick-card{width:100%;min-width:0;align-items:center;text-align:center;}
+
+  /* One consistent Music back-button footprint and motion. */
+  button.h0w1e-back-button,#groupDetailBackBtn,#playlistDetailBackBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto;min-width:94px;height:38px;min-height:38px;padding:0 13px!important;flex:0 0 auto;border:1px solid var(--line,rgba(255,255,255,.12))!important;border-radius:10px!important;background:var(--surface,rgba(255,255,255,.04))!important;color:var(--tx-2,#cbd5e1)!important;font-size:10px!important;font-weight:850!important;letter-spacing:.06em;line-height:1;text-transform:uppercase;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important;cursor:pointer}
+  button.h0w1e-back-button:hover,#groupDetailBackBtn:hover,#playlistDetailBackBtn:hover{background:rgba(59,130,246,.14)!important;border-color:rgba(96,165,250,.42)!important;color:#bfdbfe!important;transform:translateX(-2px)!important}
+  button.h0w1e-back-button:active,#groupDetailBackBtn:active,#playlistDetailBackBtn:active{transform:translateX(-1px) scale(.98)!important}
+  #groupDetailBackBtn,#playlistDetailBackBtn{margin-bottom:18px!important}
+
+  /* Remove explanatory subtitles under page/game titles as requested. */
+  #musicView .h0w1e-page-title+p,#gamesView .h0w1e-page-title+p,#homeWelcomeSubtitle,
+  .h0w1e-game-title-row p,.ha-management-heading>.ha-desc,.ha-management-heading .ha-desc,
+  #adminMonitorView>.ha-desc,#adminStudioView .ha-management-heading .ha-desc,
+  .ha-management-tile small{display:none!important}
+
+  /* Video library and dedicated viewing mode. */
+  .h0w1e-video-library-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+  .h0w1e-video-library-heading h1{margin:0}
+  .h0w1e-video-library-heading>#videoLibraryStatus{font-size:10px;color:var(--tx-3,#9ca3af);text-align:right}
+  .h0w1e-video-player-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+  .h0w1e-video-player-head h1{margin:0;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .h0w1e-video-card-body{padding:12px}
+  .h0w1e-video-card p{display:none!important}
+  .h0w1e-watch-layout{grid-template-columns:minmax(0,1fr) minmax(260px,330px);align-items:start}
+  .h0w1e-watch-layout.is-theater{grid-template-columns:minmax(0,1fr)}
+  .h0w1e-watch-layout.is-theater .h0w1e-watch-upnext{margin-top:14px}
+  .h0w1e-watch-layout.is-mini{position:fixed!important;right:18px!important;bottom:18px!important;z-index:120!important;width:min(420px,calc(100vw - 36px))!important;display:block!important;padding:9px!important;border-radius:16px!important;box-shadow:0 24px 80px rgba(0,0,0,.62)!important;background:#10121b!important}
+  .h0w1e-watch-layout.is-mini .h0w1e-watch-upnext{display:none!important}
+  .h0w1e-watch-layout.is-mini .h0w1e-watch-stage{min-height:0!important;border-radius:10px!important}
+  .h0w1e-watch-layout.is-mini .h0w1e-video-element{max-height:none!important}
+  .h0w1e-watch-layout.is-mini .h0w1e-watch-controls{padding:24px 8px 8px!important}
+  .h0w1e-watch-stage.controls-idle .h0w1e-watch-controls{opacity:0!important;pointer-events:none!important;transform:translateY(8px);}
+  .h0w1e-watch-controls{transition:opacity .22s ease,transform .22s ease!important}
+  .h0w1e-video-seek,.h0w1e-video-volume{--video-progress:0%;--video-volume:100%;accent-color:#60a5fa;}
+  .h0w1e-video-seek{height:5px!important;border-radius:99px!important;background:linear-gradient(to right,#60a5fa 0%,#60a5fa var(--video-progress),rgba(255,255,255,.30) var(--video-progress),rgba(255,255,255,.30) 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.08);}
+  .h0w1e-video-seek::-webkit-slider-thumb{width:12px!important;height:12px!important;}
+  .h0w1e-video-volume{width:76px;height:5px;border-radius:99px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,#60a5fa 0%,#60a5fa var(--video-volume),rgba(255,255,255,.35) var(--video-volume),rgba(255,255,255,.35) 100%);cursor:pointer;}
+  .h0w1e-video-volume::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+  .h0w1e-video-volume::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:50%;background:#fff}
+  .h0w1e-watch-control.is-active{background:rgba(96,165,250,.24);color:#bfdbfe;}
+  .h0w1e-watch-control:disabled{opacity:.35;cursor:not-allowed}
+  .h0w1e-watch-control-row{gap:10px;flex-wrap:wrap}
+  .h0w1e-watch-left-controls,.h0w1e-watch-right-controls{flex-wrap:wrap;}
+  .h0w1e-video-settings{display:flex;align-items:end;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:11px;padding:10px 11px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(10,12,18,.92);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+  .h0w1e-video-settings label{display:flex;flex-direction:column;gap:5px;color:#aab4c7;font-size:8px;font-weight:900;letter-spacing:.1em}
+  .h0w1e-video-settings select{min-width:104px;padding:7px 9px;border:1px solid rgba(255,255,255,.16);border-radius:7px;background:#202433;color:#fff;font-size:10px;font-weight:750;outline:none}
+  .h0w1e-video-captions{height:31px;padding:0 10px;border:1px solid rgba(255,255,255,.16);border-radius:8px;color:#e5e7eb;font-size:9px;font-weight:850}
+  .h0w1e-video-captions.is-active{background:rgba(96,165,250,.22);border-color:#60a5fa;color:#bfdbfe}
+  .h0w1e-video-captions:disabled{opacity:.35;cursor:not-allowed}
+  .h0w1e-video-shortcuts{color:#8d96aa;font-size:8px;letter-spacing:.02em}
+  .h0w1e-video-status{position:absolute;left:12px;right:12px;top:12px;z-index:5;padding:9px 12px;border:1px solid rgba(248,113,113,.3);border-radius:9px;background:rgba(30,10,15,.88);color:#fecaca;font-size:10px;line-height:1.45}
+  .h0w1e-watch-upnext-head{justify-content:space-between}
+  .h0w1e-watch-upnext-head h3{margin:0!important}
+  .h0w1e-upnext-item.is-current{background:rgba(96,165,250,.13);border:1px solid rgba(96,165,250,.30);cursor:default;}
+  .h0w1e-upnext-item.is-current .h0w1e-upnext-play{color:#60a5fa}
+  .h0w1e-upnext-item:disabled{opacity:1}
+  .h0w1e-upnext-item small{font-size:8px;color:#93c5fd;letter-spacing:.07em}
+
+  /* Admin's common Manage area includes a read-only video catalogue; changes remain in Supabase Dashboard. */
+  .ha-management-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
+  .ha-video-rows{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .ha-video-row{display:flex;align-items:center;gap:12px;min-width:0;padding:10px;border:1px solid var(--line,rgba(255,255,255,.08));border-radius:11px;background:var(--surface-2,rgba(255,255,255,.025))}
+  .ha-video-row>img,.ha-video-placeholder{width:104px;height:58px;flex:0 0 104px;object-fit:cover;border-radius:7px;background:#242635}
+  .ha-video-placeholder{display:flex;align-items:center;justify-content:center;color:#fb7185}
+  .ha-video-row .ha-grow{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .ha-video-row strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx,#fff);font-size:12px}
+  .ha-video-row small{color:var(--tx-3,#9ca3af);font-size:9px}
+
+  @media(max-width:1023px){
+    .h0w1e-watch-layout{grid-template-columns:minmax(0,1fr);padding:10px;gap:12px}
+    .h0w1e-watch-layout.is-theater{grid-template-columns:minmax(0,1fr)}
+    .h0w1e-watch-upnext{padding:10px}
+    .h0w1e-watch-upnext-list{max-height:300px}
+  }
+  @media(max-width:640px){
+    .h0w1e-video-player-head{align-items:flex-start;gap:10px}
+    .h0w1e-video-player-head h1{font-size:22px}
+    .h0w1e-watch-controls{padding:25px 8px 8px}
+    .h0w1e-watch-control-row{align-items:flex-start;flex-direction:column}
+    .h0w1e-watch-control-group{gap:3px}
+    .h0w1e-watch-control{width:27px;height:27px;font-size:11px}
+    .h0w1e-video-volume{width:52px}
+    .h0w1e-video-time{font-size:8px}
+    .h0w1e-video-settings{justify-content:flex-start}
+    .h0w1e-watch-layout.is-mini{right:8px!important;bottom:8px!important;width:calc(100vw - 16px)!important}
+    .h0w1e-video-library-heading{align-items:flex-start}
+    .ha-video-row>img,.ha-video-placeholder{width:76px;height:43px;flex-basis:76px}
+  }
+
+  /* Revision 2 refinements: balanced Quick Access, unified Back controls, clean headings. */
+  .h0w1e-quick-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;gap:12px!important;padding-inline:4px!important}
+  .h0w1e-quick-grid>.h0w1e-quick-card{flex:1 1 155px!important;max-width:240px!important;min-height:86px!important;box-sizing:border-box!important}
+  button.h0w1e-back-button,#groupDetailBackBtn,#playlistDetailBackBtn{box-sizing:border-box!important;width:104px!important;min-width:104px!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0 12px!important;white-space:nowrap!important}
+  #videoPlayerPanel .h0w1e-video-player-head{align-items:center!important;min-height:40px!important}
+  #videoPlayerPanel .h0w1e-back-button{width:148px!important;min-width:148px!important}
+  #discoverView>div:first-child,#albumsView>div:first-child,#artistsView>div:first-child{min-height:42px!important;align-items:center!important}
+  #groupDetailBackBtn,#playlistDetailBackBtn{margin-bottom:18px!important}
+  #groupDetailType,#groupDetailCount,#playlistDetailType,#playlistDetailCount,#homeWelcomeSubtitle,
+  #videoLibrarySubtitle,.h0w1e-page-title+p,.ha-management-heading .ha-desc,.ha-management-heading small,
+  #adminMonitorView>.ha-desc,#adminStudioView .ha-management-heading .ha-desc{display:none!important}
+  .h0w1e-watch-controls input[type=range]{outline:none!important}
+  .h0w1e-video-seek:focus-visible,.h0w1e-video-volume:focus-visible{box-shadow:0 0 0 3px rgba(96,165,250,.25)!important}
+  @media(max-width:640px){
+    .h0w1e-quick-grid>.h0w1e-quick-card{flex-basis:calc(50% - 8px)!important;max-width:240px!important}
+    button.h0w1e-back-button,#groupDetailBackBtn,#playlistDetailBackBtn{width:96px!important;min-width:96px!important}
+    #videoPlayerPanel .h0w1e-back-button{width:148px!important;min-width:148px!important}
+  }
+
 </style>
 
 </body>
