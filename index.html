@@ -1831,10 +1831,10 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
               <i class="fa-solid fa-right-left" aria-hidden="true"></i>
             </button>
           </div>
-          <a href="#" onclick="switchView('chat'); return false;" id="nav-chat" title="Chats" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase"><i class="fa-solid fa-comments text-lg w-5 text-center text-purple-400"></i><span>CHATS</span><span id="chatSidebarBadge" class="hidden ml-auto rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white" style="background:#7563e8">0</span></a>
+          <a href="#" onclick="switchView('chat'); return false;" id="nav-chat" title="Chats" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase"><i class="fa-solid fa-comments text-lg w-5 text-center text-amber-400"></i><span>CHATS</span><span id="chatSidebarBadge" class="hidden ml-auto rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white" style="background:#7563e8">0</span></a>
           <hr class="border-gray-800/80 my-3 mx-1">
           <div class="library-nav-label">LIBRARY</div>
-          <a href="#" onclick="switchView('music'); return false;" id="nav-music" title="Music" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-music text-lg w-5 text-center text-blue-400"></i><span>MUSIC</span></a>
+          <a href="#" onclick="switchView('music'); return false;" id="nav-music" title="Music" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-music text-lg w-5 text-center text-cyan-400"></i><span>MUSIC</span></a>
           <a href="#" onclick="switchView('videos'); return false;" id="nav-videos" title="Videos" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-film text-lg w-5 text-center text-rose-400"></i><span>VIDEOS</span></a>
           <a href="#" onclick="switchView('games'); return false;" id="nav-games" title="Games" class="nav-item flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition uppercase"><i class="fa-solid fa-gamepad text-lg w-5 text-center text-emerald-400"></i><span>GAMES</span></a>
         </nav>
@@ -1882,10 +1882,10 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           <section class="mb-9" aria-label="Quick access">
             <div class="flex items-center justify-between mb-3"><h2 class="text-sm font-extrabold text-gray-300 uppercase tracking-wider">QUICK ACCESS</h2></div>
             <div class="h0w1e-quick-grid">
-              <button type="button" onclick="switchView('music')" class="h0w1e-quick-card"><i class="fa-solid fa-music text-blue-400"></i><span>MUSIC</span></button>
+              <button type="button" onclick="switchView('music')" class="h0w1e-quick-card"><i class="fa-solid fa-music text-cyan-400"></i><span>MUSIC</span></button>
               <button type="button" onclick="switchView('videos')" class="h0w1e-quick-card"><i class="fa-solid fa-film text-rose-400"></i><span>VIDEOS</span></button>
               <button type="button" onclick="switchView('games')" class="h0w1e-quick-card"><i class="fa-solid fa-gamepad text-emerald-400"></i><span>GAMES</span></button>
-              <button id="homeQuickChats" type="button" onclick="switchView('chat')" class="h0w1e-quick-card hidden"><i class="fa-solid fa-comments text-violet-400"></i><span>CHATS</span></button>
+              <button id="homeQuickChats" type="button" onclick="switchView('chat')" class="h0w1e-quick-card hidden"><i class="fa-solid fa-comments text-amber-400"></i><span>CHATS</span></button>
             </div>
           </section>
 
@@ -1941,23 +1941,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
                 <button id="videoAddToggleButton" type="button" class="h0w1e-primary-button ha-admin-only hidden" onclick="h0w1eToggleVideoAddForm()"><i class="fa-solid fa-plus"></i> ADD VIDEO</button>
               </div>
             </div>
-            <section id="videoAddPanel" class="h0w1e-video-add-panel hidden" aria-label="Add a video">
-              <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)">
-                <div class="h0w1e-video-add-heading"><strong>ADD VIDEO</strong><button type="button" class="h0w1e-icon-button" onclick="h0w1eToggleVideoAddForm(false)" aria-label="Close add video form"><i class="fa-solid fa-xmark"></i></button></div>
-                <div class="h0w1e-video-add-grid">
-                  <label class="h0w1e-video-form-field">TITLE<input id="h0w1eVideoAddTitle" class="h0w1e-video-form-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video title"></label>
-                  <label class="h0w1e-video-form-field">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="h0w1e-video-form-input" rows="2" maxlength="1000" placeholder="Optional description"></textarea></label>
-                  <label class="h0w1e-video-form-field h0w1e-video-form-wide">VIDEO URL<input id="h0w1eVideoAddUrl" class="h0w1e-video-form-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
-                  <label class="h0w1e-video-form-field h0w1e-video-form-wide">THUMBNAIL URL<input id="h0w1eVideoAddThumbnail" class="h0w1e-video-form-input" type="url" required inputmode="url" placeholder="https://.../videos/thumbnails/example.jpg"></label>
-                  <label class="h0w1e-video-form-field">1080P URL (OPTIONAL)<input id="h0w1eVideoAdd1080" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
-                  <label class="h0w1e-video-form-field">720P URL (OPTIONAL)<input id="h0w1eVideoAdd720" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
-                  <label class="h0w1e-video-form-field">480P URL (OPTIONAL)<input id="h0w1eVideoAdd480" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://..."></label>
-                  <label class="h0w1e-video-form-field">SUBTITLE WEBVTT URL (OPTIONAL)<input id="h0w1eVideoAddCaptions" class="h0w1e-video-form-input" type="url" inputmode="url" placeholder="https://.../captions.vtt"></label>
-                  <label class="h0w1e-video-form-field">SUBTITLE LANGUAGE<input id="h0w1eVideoAddCaptionsLang" class="h0w1e-video-form-input" type="text" maxlength="12" value="en" placeholder="en"></label>
-                </div>
-                <div class="h0w1e-video-add-footer"><p id="h0w1eVideoAddStatus" role="status" aria-live="polite"></p><div><button type="button" class="h0w1e-secondary-button" onclick="h0w1eToggleVideoAddForm(false)">CANCEL</button><button id="h0w1eVideoAddSubmit" type="submit" class="h0w1e-primary-button"><i class="fa-solid fa-plus"></i> ADD VIDEO</button></div></div>
-              </form>
-            </section>
             <div id="videoGrid" class="h0w1e-video-grid"></div>
           </div>
 
@@ -2452,55 +2435,41 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     </button>
   </div>
 
-<!-- Unified Privacy settings: activity, online accounts, and chat preferences -->
+<!-- Privacy: minimal, auto-saving controls -->
 <div id="privacyHubModal" class="howie-live-modal hidden" role="dialog" aria-modal="true" aria-labelledby="privacyHubTitle">
   <div class="howie-live-dialog privacy-hub-dialog">
     <div class="privacy-hub-header">
-      <div><span class="privacy-hub-eyebrow"><i class="fa-solid fa-shield-halved"></i> ACCOUNT SETTINGS</span><h2 id="privacyHubTitle">PRIVACY</h2></div>
+      <h2 id="privacyHubTitle">PRIVACY</h2>
       <button type="button" class="howie-live-button" onclick="howieClosePrivacy()" aria-label="Close Privacy">✕</button>
     </div>
-    <p>Manage your visibility, see who's online, and control chat notifications in one place.</p>
 
-    <section id="howiePrivacyModal" class="privacy-hub-section" aria-labelledby="howiePrivacyTitle">
-      <h3 id="howiePrivacyTitle"><i class="fa-solid fa-user-shield"></i> PRIVACY &amp; ACTIVITY</h3>
-      <p>Choose what other listeners can see. Listening activity is also available to the site administrator.</p>
-      <div class="howie-live-field"><label><span>SHOW ME AS ONLINE</span><input type="checkbox" id="howiePrivacyOnline" checked></label><small>Show or hide your online indicator from other listeners.</small></div>
-      <div class="howie-live-field"><label for="howiePrivacyAudience"><span>WHO CAN SEE MY CURRENT SONG?</span><select id="howiePrivacyAudience"><option value="nobody">NOBODY</option><option value="everyone">EVERYONE</option><option value="friends">FRIENDS ONLY</option></select></label><small>Friends Only is not available until the friends feature is implemented.</small></div>
-      <p id="howiePrivacyStatus" aria-live="polite" style="margin-top:12px"></p>
-      <div class="howie-live-buttons"><button type="button" class="howie-live-button main" onclick="howieSavePrivacy()">SAVE PRIVACY</button></div>
+    <section id="howiePrivacyModal" class="privacy-hub-section" aria-label="Activity">
+      <div class="howie-live-field"><label><span>SHOW ME AS ONLINE</span><input type="checkbox" id="howiePrivacyOnline" checked onchange="howieSavePrivacy()"></label></div>
+      <div class="howie-live-field"><label for="howiePrivacyAudience"><span>WHO CAN SEE MY CURRENT SONG</span><select id="howiePrivacyAudience" onchange="howieSavePrivacy()"><option value="nobody">NOBODY</option><option value="everyone">EVERYONE</option><option value="friends">FRIENDS ONLY</option></select></label></div>
+      <p id="howiePrivacyStatus" aria-live="polite"></p>
     </section>
 
     <section id="howieOnlineModal" class="privacy-hub-section" aria-labelledby="howieOnlineTitle">
-      <h3 id="howieOnlineTitle"><i class="fa-solid fa-users"></i> WHO'S ONLINE <small id="howieOnlineCount" style="opacity:.7"></small></h3>
-      <p>Accounts currently sharing their online status.</p>
+      <h3 id="howieOnlineTitle">ONLINE <small id="howieOnlineCount"></small></h3>
       <div id="howieOnlineRows" aria-live="polite"></div>
-      <div class="howie-live-buttons"><button class="howie-live-button" type="button" onclick="howieRefreshOnline(true)">REFRESH</button></div>
     </section>
 
     <section id="chatSoundModal" class="privacy-hub-section" aria-labelledby="chatSoundTitle">
-      <div class="chat-sound-head"><h3 id="chatSoundTitle"><i class="fa-solid fa-comments"></i> CHAT SETTINGS</h3></div>
-      <p>Manage incoming message sounds and read receipts for your account.</p>
+      <div class="chat-sound-head"><h3 id="chatSoundTitle">CHAT</h3></div>
       <fieldset class="chat-sound-options" aria-label="Incoming message sound">
-        <legend class="chat-sound-label">INCOMING MESSAGE SOUND</legend>
-        <label class="chat-sound-option"><input type="radio" name="chatSoundMode" value="always" checked><span><strong>ALWAYS ON</strong><small>Play a notification sound even while music is playing.</small></span></label>
-        <label class="chat-sound-option"><input type="radio" name="chatSoundMode" value="off"><span><strong>OFF</strong><small>Chat notifications remain visual only.</small></span></label>
+        <label class="chat-sound-option"><input type="radio" name="chatSoundMode" value="always" checked onchange="chatSoundSaveSettings()"><span><strong>SOUND ON</strong></span></label>
+        <label class="chat-sound-option"><input type="radio" name="chatSoundMode" value="off" onchange="chatSoundSaveSettings()"><span><strong>SOUND OFF</strong></span></label>
       </fieldset>
       <div class="chat-sound-volume">
-        <label for="chatSoundVolume">NOTIFICATION VOLUME <output id="chatSoundVolumeLabel" for="chatSoundVolume">100%</output></label>
-        <input type="range" id="chatSoundVolume" min="1" max="100" step="1" value="100" oninput="chatSoundVolumeChanged()">
-        <small>Separate from the music player's volume.</small>
+        <label for="chatSoundVolume">VOLUME <output id="chatSoundVolumeLabel" for="chatSoundVolume">100%</output></label>
+        <input type="range" id="chatSoundVolume" min="1" max="100" step="1" value="100" oninput="chatSoundVolumeChanged()" onchange="chatSoundSaveSettings()">
       </div>
       <label class="chat-receipts-setting" for="chatReadReceiptsEnabled">
-        <span><strong>READ RECEIPTS — SENT / SEEN</strong><small>Allow people you chat with to see when you have read their messages. Turning this off hides your Seen confirmations. You also won't see other people's Seen confirmations.</small></span>
-        <input type="checkbox" id="chatReadReceiptsEnabled" checked aria-label="Enable read receipts">
+        <span><strong>READ RECEIPTS</strong></span>
+        <input type="checkbox" id="chatReadReceiptsEnabled" checked aria-label="Enable read receipts" onchange="chatSoundSaveSettings()">
       </label>
       <p id="chatSoundSettingsStatus" role="status" aria-live="polite" class="chat-sound-status"></p>
-      <div class="howie-live-buttons">
-        <button type="button" class="howie-live-button" onclick="chatSoundPreview()"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> PREVIEW</button>
-        <button type="button" class="howie-live-button main" id="chatSoundSaveBtn" onclick="chatSoundSaveSettings()">SAVE CHAT SETTINGS</button>
-      </div>
     </section>
-    <div class="howie-live-buttons privacy-hub-footer"><button type="button" class="howie-live-button" onclick="howieClosePrivacy()">DONE</button></div>
   </div>
 </div>
   <!-- Admin-only music importer. Existing player layout is unchanged. -->
@@ -2536,6 +2505,33 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
   </div>
 
 
+  <!-- Admin-only video catalogue entry: same window, fonts and fields style as Upload Music. -->
+  <div id="videoAddPanel" class="fixed inset-0 bg-black/80 z-[95] flex items-center justify-center hidden backdrop-blur-sm p-3" role="dialog" aria-modal="true" aria-label="Add a video">
+    <div class="bg-[#181922] border border-gray-700 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-5 sm:p-7 normal-case">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-extrabold text-white uppercase"><i class="fa-solid fa-film text-rose-400 mr-2"></i>ADD VIDEO</h2>
+        <button type="button" onclick="h0w1eToggleVideoAddForm(false)" class="text-gray-400 hover:text-white" aria-label="Close add video"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs text-gray-400 sm:col-span-2">TITLE<input id="h0w1eVideoAddTitle" class="music-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video Title"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="music-input" rows="2" maxlength="1000" placeholder="Optional description"></textarea></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">THUMBNAIL URL<input id="h0w1eVideoAddThumbnail" class="music-input" type="url" required inputmode="url" placeholder="https://.../videos/thumbnails/example.jpg"></label>
+          <label class="text-xs text-gray-400">1080P URL (OPTIONAL)<input id="h0w1eVideoAdd1080" class="music-input" type="url" inputmode="url" placeholder="https://..."></label>
+          <label class="text-xs text-gray-400">720P URL (OPTIONAL)<input id="h0w1eVideoAdd720" class="music-input" type="url" inputmode="url" placeholder="https://..."></label>
+          <label class="text-xs text-gray-400">480P URL (OPTIONAL)<input id="h0w1eVideoAdd480" class="music-input" type="url" inputmode="url" placeholder="https://..."></label>
+          <label class="text-xs text-gray-400">SUBTITLE WEBVTT URL (OPTIONAL)<input id="h0w1eVideoAddCaptions" class="music-input" type="url" inputmode="url" placeholder="https://.../captions.vtt"></label>
+          <label class="text-xs text-gray-400">SUBTITLE LANGUAGE<input id="h0w1eVideoAddCaptionsLang" class="music-input" type="text" maxlength="12" value="en" placeholder="en"></label>
+        </div>
+        <p id="h0w1eVideoAddStatus" role="status" aria-live="polite" class="text-xs text-rose-400 normal-case"></p>
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button type="button" onclick="h0w1eToggleVideoAddForm(false)" class="px-5 py-2.5 bg-gray-800 hover:bg-gray-700 text-xs rounded-xl font-bold uppercase">CANCEL</button>
+          <button id="h0w1eVideoAddSubmit" type="submit" class="px-5 py-2.5 bg-rose-600 hover:bg-rose-500 text-xs rounded-xl font-bold uppercase disabled:opacity-50">ADD VIDEO</button>
+        </div>
+      </form>
+    </div>
+  </div>
   <!-- Manual video catalog entry: upload the large video object directly to R2 first. -->
   <!-- PHASE 3 CHAT DIALOGS — intentionally do not close by outside clicks -->
 <div id="chatComposeModal" class="hm-chat-modal hidden" role="dialog" aria-modal="true" aria-label="Create chat">
@@ -3755,10 +3751,16 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const panel = document.getElementById('videoAddPanel');
       if (!panel) return;
       const shouldOpen = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      if (!shouldOpen && document.getElementById('h0w1eVideoAddForm')?.dataset.saving === '1') return;
       panel.classList.toggle('hidden', !shouldOpen);
+      const addStatus = document.getElementById('h0w1eVideoAddStatus');
       if (shouldOpen) {
-        panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+        if (addStatus) addStatus.textContent = '';
         setTimeout(() => document.getElementById('h0w1eVideoAddTitle')?.focus(), 80);
+      } else {
+        document.getElementById('h0w1eVideoAddForm')?.reset();
+        const lang = document.getElementById('h0w1eVideoAddCaptionsLang');
+        if (lang) lang.value = 'en';
       }
     }
     function h0w1eOpenVideoAddForm() {
@@ -4836,8 +4838,9 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       updateSortSelect('albums');
     }
 
-    function formatCount(count, singular, plural = `${singular}s`) {
-      return `${count} ${Number(count) > 1 ? plural : singular}`;
+    function formatCount(count, singular, plural) {
+      if (plural == null) plural = singular + (singular === String(singular).toUpperCase() ? 'S' : 's');
+      return `${count} ${Number(count) === 1 ? singular : plural}`;
     }
 
     function formatReleaseTypeCount(count, type) {
@@ -9540,7 +9543,7 @@ async function chatShareSong(id){
   #videoPlayerPanel .h0w1e-back-button{width:148px!important;min-width:148px!important}
   #discoverView>div:first-child,#albumsView>div:first-child,#artistsView>div:first-child{min-height:42px!important;align-items:center!important}
   #groupDetailBackBtn,#playlistDetailBackBtn{margin-bottom:18px!important}
-  #groupDetailType,#groupDetailCount,#playlistDetailType,#playlistDetailCount,#homeWelcomeSubtitle,
+  #playlistDetailType,#playlistDetailCount,#homeWelcomeSubtitle,
   #videoLibrarySubtitle,.h0w1e-page-title+p,.ha-management-heading .ha-desc,.ha-management-heading small,
   #adminMonitorView>.ha-desc,#adminStudioView .ha-management-heading .ha-desc{display:none!important}
   .h0w1e-watch-controls input[type=range]{outline:none!important}
@@ -9715,6 +9718,174 @@ async function chatShareSong(id){
     #haMetrics .ha-metric strong{font-size:16px!important}
   }
 </style>
+
+
+<style id="h0w1e-rev4-styles">
+  /* ===== Section accents: Home blue · Music cyan · Videos rose · Games emerald · Chats amber · Manage purple ===== */
+  body{--acc:#60a5fa;--acc-rgb:96,165,250;--acc-hi:#bfdbfe;--acc-solid:#2563eb;--acc-solid-hi:#3b82f6}
+  body:has(#musicView:not(.hidden)),body:has(#discoverView:not(.hidden)),body:has(#albumsView:not(.hidden)),body:has(#artistsView:not(.hidden)),
+  body:has(#groupDetailView:not(.hidden)),body:has(#playlistDetailView:not(.hidden)),body:has(#searchView:not(.hidden)){--acc:#22d3ee;--acc-rgb:34,211,238;--acc-hi:#a5f3fc;--acc-solid:#0891b2;--acc-solid-hi:#06b6d4}
+  body:has(#videosView:not(.hidden)){--acc:#fb7185;--acc-rgb:251,113,133;--acc-hi:#fecdd3;--acc-solid:#e11d48;--acc-solid-hi:#f43f5e}
+  body:has(#gamesView:not(.hidden)){--acc:#34d399;--acc-rgb:52,211,153;--acc-hi:#a7f3d0;--acc-solid:#059669;--acc-solid-hi:#10b981}
+  body:has(#chatView:not(.hidden)){--acc:#fbbf24;--acc-rgb:251,191,36;--acc-hi:#fde68a;--acc-solid:#d97706;--acc-solid-hi:#f59e0b}
+  body:has(#adminDashboardView:not(.hidden)),body:has(#adminStudioView:not(.hidden)),body:has(#adminMonitorView:not(.hidden)),body:has(#adminVideosView:not(.hidden)){--acc:#a78bfa;--acc-rgb:167,139,250;--acc-hi:#ddd6fe;--acc-solid:#7c3aed;--acc-solid-hi:#8b5cf6}
+  html[data-theme="light"] body{--acc-hi:var(--acc)}
+
+  /* Sidebar: each item has its own colour for icon, text, hover and active states. */
+  #nav-home{--na:96,165,250}#nav-music{--na:34,211,238}#nav-videos{--na:251,113,133}#nav-games{--na:52,211,153}#nav-chat{--na:251,191,36}
+  #nav-music i{color:#22d3ee!important}#nav-videos i{color:#fb7185!important}#nav-games i{color:#34d399!important}#nav-chat i{color:#fbbf24!important}
+  #mainSidebar .nav-item{transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+  #mainSidebar .nav-item:hover{background:rgba(var(--na),.13);color:rgb(var(--na))!important;box-shadow:inset 3px 0 0 rgba(var(--na),.85)}
+  #nav-music.active-nav{background:linear-gradient(90deg,rgba(34,211,238,.24),rgba(34,211,238,.04));border-left:4px solid #22d3ee;color:#22d3ee!important}
+  #nav-videos.active-nav{color:#fb7185!important}#nav-games.active-nav{color:#34d399!important}
+  #nav-chat.active-nav{background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(251,191,36,.04));border-left:4px solid #fbbf24;color:#fbbf24!important}
+  #nav-home.active-nav:not(.howie-management-selected){color:#60a5fa!important}
+  #nav-home.howie-management-selected{color:#c4b5fd!important}
+  #chatSidebarBadge{background:#f59e0b!important;color:#1f1300!important}
+  html[data-theme="light"] #nav-music i,html[data-theme="light"] #nav-music.active-nav{color:#0891b2!important}
+  html[data-theme="light"] #nav-videos i,html[data-theme="light"] #nav-videos.active-nav{color:#e11d48!important}
+  html[data-theme="light"] #nav-games i,html[data-theme="light"] #nav-games.active-nav{color:#059669!important}
+  html[data-theme="light"] #nav-chat i,html[data-theme="light"] #nav-chat.active-nav{color:#d97706!important}
+  .h0w1e-quick-card:nth-child(1):hover{border-color:rgba(34,211,238,.55)!important;background:rgba(34,211,238,.10)!important}
+  .h0w1e-quick-card:nth-child(2):hover{border-color:rgba(251,113,133,.55)!important;background:rgba(251,113,133,.10)!important}
+  .h0w1e-quick-card:nth-child(3):hover{border-color:rgba(52,211,153,.55)!important;background:rgba(52,211,153,.10)!important}
+  .h0w1e-quick-card:nth-child(4):hover{border-color:rgba(251,191,36,.55)!important;background:rgba(251,191,36,.10)!important}
+  .h0w1e-hero-actions button:nth-child(1){--hb:34,211,238}.h0w1e-hero-actions button:nth-child(2){--hb:251,113,133}.h0w1e-hero-actions button:nth-child(3){--hb:52,211,153}
+  .h0w1e-hero-actions button{border-color:rgba(var(--hb,96,165,250),.32)!important;background:rgba(var(--hb,96,165,250),.14)!important;color:rgb(var(--hb,96,165,250))!important}
+  .h0w1e-hero-actions button:hover{background:rgba(var(--hb,96,165,250),.26)!important}
+
+  /* Page content follows the section accent (Back, kickers, cards, buttons, selects, tabs). */
+  main .h0w1e-kicker,.h0w1e-video-library-title .h0w1e-kicker{color:var(--acc)!important}
+  button.h0w1e-back-button,#groupDetailBackBtn,#playlistDetailBackBtn{color:var(--acc)!important;border-color:rgba(var(--acc-rgb),.38)!important}
+  button.h0w1e-back-button:hover,#groupDetailBackBtn:hover,#playlistDetailBackBtn:hover{border-color:var(--acc)!important;background:rgba(var(--acc-rgb),.14)!important;color:var(--acc-hi)!important;box-shadow:0 0 14px rgba(var(--acc-rgb),.22)!important}
+  main .h0w1e-section-head button{color:var(--acc)!important}main .h0w1e-section-head button:hover{color:var(--acc-hi)!important;text-shadow:0 0 10px rgba(var(--acc-rgb),.5)}
+  main .h0w1e-section-head h2:hover{color:var(--acc)}
+  main .h0w1e-media-card:hover,main .h0w1e-playlist-card:hover,main .h0w1e-video-card:hover{border-color:rgba(var(--acc-rgb),.6)!important;background:rgba(var(--acc-rgb),.10)!important;box-shadow:0 8px 22px rgba(var(--acc-rgb),.14)}
+  main .h0w1e-primary-button{border-color:rgba(var(--acc-rgb),.34)!important;background:rgba(var(--acc-rgb),.15)!important;color:var(--acc-hi)!important}
+  main .h0w1e-primary-button:hover{background:rgba(var(--acc-rgb),.28)!important;box-shadow:0 0 14px rgba(var(--acc-rgb),.25)}
+  main .h0w1e-icon-button:hover,main .h0w1e-secondary-button:hover{border-color:var(--acc)!important;background:rgba(var(--acc-rgb),.13)!important;color:var(--acc-hi)!important}
+  main .h0w1e-game-tabs button:hover{border-color:rgba(var(--acc-rgb),.6);color:var(--acc-hi)}
+  main .h0w1e-game-tabs button.active{background:rgba(var(--acc-rgb),.18)!important;border-color:var(--acc)!important;color:var(--acc-hi)!important}
+  main .text-blue-400,main .text-blue-500{color:var(--acc)!important}
+  main .hover\:text-blue-400:hover,main .hover\:text-blue-300:hover{color:var(--acc-hi)!important}
+  main .bg-blue-600,main .bg-blue-600\/90{background-color:var(--acc-solid)!important}
+  main .bg-blue-600:hover,main .bg-blue-600\/90:hover,main .hover\:bg-blue-500:hover{background-color:var(--acc-solid-hi)!important}
+  main .focus\:border-blue-500:focus,main select:hover,main select:focus{border-color:var(--acc)!important}
+  main .glass-card:hover{border-color:rgba(var(--acc-rgb),.55)!important;box-shadow:0 12px 26px -10px rgba(var(--acc-rgb),.3)!important}
+  main .h0w1e-score-wrap span{padding:5px 12px;border-radius:999px;background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.3);color:var(--acc-hi)}
+  main .h0w1e-score-wrap b{color:var(--tx,#fff)}
+  main .h0w1e-game-new:hover,main .h0w1e-game-controls>button:hover,main .h0w1e-direction-pad button:hover{border-color:var(--acc)!important;background:rgba(var(--acc-rgb),.14)!important;color:var(--acc-hi)!important}
+
+  /* Video accents */
+  body:has(#videosView:not(.hidden)) .h0w1e-video-seek,body:has(#videosView:not(.hidden)) .h0w1e-video-volume{accent-color:#fb7185}
+  .h0w1e-watch-control.is-active,.h0w1e-video-captions.is-active,.h0w1e-video-setting-toggle.is-active,.h0w1e-video-setting-action.is-active{background:rgba(251,113,133,.22)!important;border-color:#fb7185!important;color:#fecdd3!important}
+  .h0w1e-watch-control:hover,.h0w1e-video-captions:hover:not(:disabled),.h0w1e-video-setting-action:hover{background:rgba(251,113,133,.2)!important;border-color:rgba(251,113,133,.65)!important}
+  .h0w1e-upnext-item.is-current{background:rgba(251,113,133,.13)!important;border-color:rgba(251,113,133,.32)!important}
+  .h0w1e-upnext-item.is-current .h0w1e-upnext-play{color:#fb7185!important}.h0w1e-upnext-item small{color:#fda4af!important}
+  .h0w1e-video-setting-toggle.is-active .h0w1e-video-setting-switch{background:#e11d48!important}
+  .h0w1e-video-seek{background:linear-gradient(to right,#fb7185 0%,#fb7185 var(--video-progress,0%),rgba(255,255,255,.30) var(--video-progress,0%),rgba(255,255,255,.30) 100%)!important}
+  .h0w1e-video-volume{background:linear-gradient(to right,#fb7185 0%,#fb7185 var(--video-volume,100%),rgba(255,255,255,.35) var(--video-volume,100%),rgba(255,255,255,.35) 100%)!important}
+  .h0w1e-video-status{transition:opacity .8s ease,transform .8s ease}
+  .h0w1e-video-status.is-fading{opacity:0;transform:translateY(-6px);pointer-events:none}
+
+  /* Add Video window = Upload Music window */
+  #videoAddPanel.hidden{display:none!important}
+  #videoAddPanel>div{background:var(--surface-2);color:var(--tx)}
+  #videoAddPanel textarea.music-input{resize:vertical;min-height:64px}
+  #videoAddPanel .music-input:focus{border-color:#fb7185}
+
+  /* Album & Artist cards show full details again. */
+  #musicAlbumRail .h0w1e-media-card p,#musicArtistRail .h0w1e-media-card p{margin-top:3px!important}
+  #musicArtistRail .h0w1e-media-card p.h0w1e-card-kicker{margin:8px 0 2px!important;color:var(--acc)!important;font-size:9px!important;font-weight:850!important;letter-spacing:.14em!important}
+  #musicAlbumRail .h0w1e-media-card p.h0w1e-card-sub{color:var(--acc)!important;opacity:.85}
+  #groupDetailType,#groupDetailCount{display:block!important}
+  #groupDetailType{color:var(--acc)!important}
+
+  /* Games: natural height (no clipping), centred card, responsive boards. */
+  #gamesView:not(.hidden){display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  #gamesView>.mb-6,#gamesView .h0w1e-game-tabs{width:min(100%,920px);margin-left:auto!important;margin-right:auto!important}
+  #gamesView>.mb-6{margin-bottom:12px!important}
+  #gamesView .h0w1e-game-tabs{margin-bottom:14px!important}
+  #gamesView .h0w1e-game-panel:not(.hidden){display:flex!important;flex-direction:column!important;gap:clamp(12px,2vh,20px)!important;width:min(100%,920px)!important;max-width:920px!important;height:auto!important;min-height:0!important;margin:0 auto 24px!important;padding:clamp(14px,2.4vw,26px)!important;overflow:visible!important;border:1px solid rgba(var(--acc-rgb),.22)!important;border-radius:20px!important;background:linear-gradient(160deg,rgba(var(--acc-rgb),.07),rgba(255,255,255,.02) 55%)!important;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+  #gamesView .h0w1e-game-title-row h2{font-size:clamp(18px,2.4vw,24px)!important;letter-spacing:.04em}
+  .h0w1e-game-2048-layout{grid-template-columns:minmax(0,1fr) minmax(190px,240px)!important;align-items:center!important;gap:clamp(16px,3.5vw,44px)!important}
+  .h0w1e-game-2048-panel .h0w1e-2048-board-wrap{width:min(100%,clamp(260px,56vh,460px))!important;margin:0 auto!important}
+  .h0w1e-game-side-controls .h0w1e-game-controls{align-items:center!important}
+  .h0w1e-game-side-controls .h0w1e-game-status,.h0w1e-wordle-play-area .h0w1e-game-status{text-align:center!important;font-size:11px;min-height:18px}
+  .h0w1e-game-hint{text-align:center}
+  .h0w1e-wordle-layout{grid-template-columns:minmax(0,auto) minmax(260px,400px)!important;justify-content:center!important;gap:clamp(18px,4vw,48px)!important}
+  .h0w1e-wordle-board{grid-template-columns:repeat(5,clamp(40px,6.2vh,54px))!important;gap:6px!important}
+  .h0w1e-wordle-cell{width:clamp(40px,6.2vh,54px)!important;height:clamp(40px,6.2vh,54px)!important;font-size:clamp(18px,3vh,24px)!important}
+  .h0w1e-wordle-keyboard{max-width:400px!important}
+  .h0w1e-wordle-key{height:clamp(36px,5.4vh,44px)!important;font-size:clamp(9px,1.3vh,11px)!important}
+  @media(max-width:760px){
+    .h0w1e-game-2048-layout,.h0w1e-wordle-layout{grid-template-columns:minmax(0,1fr)!important;justify-items:center}
+    .h0w1e-game-2048-panel .h0w1e-2048-board-wrap{width:min(100%,92vw,420px)!important}
+    .h0w1e-game-side-controls{width:100%;max-width:340px}
+    .h0w1e-wordle-board{grid-template-columns:repeat(5,clamp(40px,12vw,52px))!important}
+    .h0w1e-wordle-cell{width:clamp(40px,12vw,52px)!important;height:clamp(40px,12vw,52px)!important}
+    .h0w1e-wordle-keyboard{width:100%;max-width:440px!important}
+  }
+
+  /* Privacy: minimal */
+  .privacy-hub-dialog{width:min(100%,380px)!important;padding:16px 18px!important}
+  .privacy-hub-header{margin-bottom:0!important}
+  .privacy-hub-header h2{font-size:14px!important;margin:0!important;letter-spacing:.1em!important}
+  .privacy-hub-section{border:0!important;background:none!important;padding:0!important;margin-top:4px!important}
+  .privacy-hub-section>h3,.privacy-hub-section .chat-sound-head h3{font-size:10px!important;letter-spacing:.12em!important;margin:14px 0 4px!important;opacity:.85}
+  .privacy-hub-dialog .howie-live-field{padding:9px 0!important}
+  .privacy-hub-dialog .howie-live-field label span,.privacy-hub-dialog .chat-receipts-setting strong{font-size:11px}
+  #howiePrivacyStatus,#chatSoundSettingsStatus{font-size:10px!important;margin:6px 0 0!important}
+  #howiePrivacyStatus:empty,#chatSoundSettingsStatus:empty{display:none}
+  .privacy-hub-dialog .chat-sound-options{display:flex!important;gap:8px;border:0!important;padding:0!important;margin:4px 0 8px!important}
+  .privacy-hub-dialog .chat-sound-option{flex:1;padding:8px 10px!important}
+  .privacy-hub-dialog .chat-sound-option small,.privacy-hub-dialog .chat-sound-volume small,.privacy-hub-dialog .chat-receipts-setting small{display:none!important}
+</style>
+
+<script id="h0w1e-rev4-script">
+(function () {
+  /* Red video messages fade out after a few seconds. */
+  var el = document.getElementById('videoPlaybackStatus');
+  if (el) {
+    var t1, t2, lastKey = '';
+    var arm = function () {
+      var hidden = el.classList.contains('hidden'), text = el.textContent.trim();
+      var key = (hidden ? 'h' : 'v') + '|' + text;
+      if (key === lastKey) return;
+      lastKey = key;
+      clearTimeout(t1); clearTimeout(t2);
+      el.classList.remove('is-fading');
+      if (hidden || !text) return;
+      t1 = setTimeout(function () {
+        el.classList.add('is-fading');
+        t2 = setTimeout(function () { el.classList.add('hidden'); el.classList.remove('is-fading'); el.textContent = ''; }, 900);
+      }, 4000);
+    };
+    new MutationObserver(arm).observe(el, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
+  }
+})();
+
+/* Album / Artist cards with full details (artist, release date, counts; "ARTIST" label above artist names). */
+function h0w1eAlbumCard(album) {
+  var credits = [album.artist, album.producer].filter(Boolean).join(', ');
+  var date = groupBannerReleaseDate(album.releaseDate);
+  var line1 = [album.type, credits].filter(Boolean).join(' • ');
+  var line2 = [date, formatCount(album.count, 'SONG')].filter(Boolean).join(' • ');
+  return `<button type="button" class="h0w1e-media-card" onclick='openGroupDetail("album", decodeURIComponent(this.dataset.album))' data-album="${encodeDataValue(album.name)}" title="${haEscape(album.name)}">
+    <img class="h0w1e-media-cover" src="${haEscape(album.cover || '')}" alt="" loading="lazy" onerror="this.style.display='none'">
+    <h3>${haEscape(album.name)}</h3><p>${haEscape(line1)}</p><p class="h0w1e-card-sub">${haEscape(line2)}</p>
+  </button>`;
+}
+function h0w1eArtistCard(name, artistSongs) {
+  var summary = getReleaseTypeSummary(artistSongs).text;
+  var line = [summary, formatCount(artistSongs.length, 'SONG')].filter(Boolean).join(' • ');
+  return `<button type="button" class="h0w1e-media-card" onclick='openGroupDetail("artist", decodeURIComponent(this.dataset.artist))' data-artist="${encodeDataValue(name)}" title="${haEscape(name)}">
+    <span class="h0w1e-artist-avatar"><i class="fa-solid fa-microphone-lines"></i></span>
+    <p class="h0w1e-card-kicker">ARTIST</p><h3>${haEscape(name)}</h3><p>${haEscape(line)}</p>
+  </button>`;
+}
+try { if (typeof songs !== 'undefined' && songs.length) renderMusicView(); } catch (e) {}
+</script>
 
 </body>
 </html>
