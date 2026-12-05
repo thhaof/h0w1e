@@ -1890,7 +1890,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           </section>
 
           <section class="mb-10">
-            <div class="h0w1e-section-head"><h2>NEW MUSIC</h2><button type="button" onclick="switchView('music')">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div>
+            <div class="h0w1e-section-head"><h2>NEW POSTED ALBUMS</h2><button type="button" onclick="switchView('albums')">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div>
             <div id="homeNewMusicRail" class="h0w1e-media-rail"></div>
           </section>
 
@@ -2004,29 +2004,55 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
         <!-- GAMES HUB: local browser games, no backend table required. -->
         <div id="gamesView" class="hidden">
-          <div class="mb-6"><p class="h0w1e-kicker">TAKE A BREAK</p><h1 class="h0w1e-page-title">GAMES</h1></div>
-          <div class="h0w1e-game-tabs"><button type="button" id="gameTab2048" class="active" onclick="h0w1eShowGame('2048')"><i class="fa-solid fa-table-cells-large"></i><span><b>2048</b><small>Slide and merge tiles</small></span></button><button type="button" id="gameTabWordle" onclick="h0w1eShowGame('wordle')"><i class="fa-solid fa-spell-check"></i><span><b>WORDLE</b><small>Guess the 5-letter word</small></span></button></div>
-          <section id="game2048Panel" class="h0w1e-game-panel h0w1e-game-2048-panel">
-            <div class="h0w1e-game-title-row"><div><h2>2048</h2></div><div class="h0w1e-score-wrap"><span>SCORE <b id="game2048Score">0</b></span><span>BEST <b id="game2048Best">0</b></span></div></div>
-            <div class="h0w1e-game-2048-layout">
-              <div class="h0w1e-2048-board-wrap"><div id="game2048Board" class="h0w1e-2048-board" role="grid" aria-label="2048 game board"></div></div>
-              <div class="h0w1e-game-side-controls">
-                <div class="h0w1e-game-controls"><button type="button" onclick="h0w1eNew2048()">NEW GAME</button><div class="h0w1e-direction-pad"><button type="button" onclick="h0w1eMove2048('up')" aria-label="Up"><i class="fa-solid fa-chevron-up"></i></button><div><button type="button" onclick="h0w1eMove2048('left')" aria-label="Left"><i class="fa-solid fa-chevron-left"></i></button><button type="button" onclick="h0w1eMove2048('down')" aria-label="Down"><i class="fa-solid fa-chevron-down"></i></button><button type="button" onclick="h0w1eMove2048('right')" aria-label="Right"><i class="fa-solid fa-chevron-right"></i></button></div></div></div>
-                <p id="game2048Status" class="h0w1e-game-status">Use your arrow keys or the buttons to move tiles.</p>
-                <div class="h0w1e-game-hint"><i class="fa-regular fa-keyboard"></i> USE YOUR ARROW KEYS TO MOVE</div>
-              </div>
+          <!-- Hub: games grouped by category, like the Videos library -->
+          <div id="gamesHub">
+            <div class="mb-6"><p class="h0w1e-kicker">TAKE A BREAK</p><h1 class="h0w1e-page-title">GAMES</h1></div>
+            <div id="gamesHubBody"></div>
+          </div>
+          <!-- Play screen: always fits the window (no scrolling) -->
+          <div id="gamesPlay" class="hidden">
+            <div class="gx-bar">
+              <button type="button" class="h0w1e-back-button" onclick="h0w1eShowGame(null)" aria-label="Back to games"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button>
+              <h2 id="gxTitle">2048</h2>
             </div>
-          </section>
-          <section id="wordlePanel" class="h0w1e-game-panel h0w1e-game-wordle-panel hidden">
-            <div class="h0w1e-game-title-row"><div><h2>WORDLE</h2></div><button type="button" class="h0w1e-game-new" onclick="h0w1eResetWordle()">NEW DAY / RESET</button></div>
-            <div class="h0w1e-wordle-layout">
-              <div class="h0w1e-wordle-play-area">
-                <div id="wordleBoard" class="h0w1e-wordle-board" aria-label="Wordle board"></div>
-                <p id="wordleStatus" class="h0w1e-game-status" aria-live="polite">Type a 5-letter word.</p>
-              </div>
-              <div id="wordleKeyboard" class="h0w1e-wordle-keyboard" aria-label="Wordle keyboard"></div>
+            <div id="gxStage">
+              <section id="game2048Panel" class="gx-panel gx-2048">
+                <div class="gx-main">
+                  <div class="gx-head">
+                    <div class="h0w1e-score-wrap"><span>SCORE <b id="game2048Score">0</b></span><span>BEST <b id="game2048Best">0</b></span></div>
+                    <div class="gx-actions"><button type="button" class="gx-btn gx-lb-toggle" onclick="document.getElementById('game2048Panel').classList.add('show-lb')" aria-label="Leaderboard"><i class="fa-solid fa-trophy"></i></button><button type="button" class="gx-btn" onclick="h0w1eNew2048()"><i class="fa-solid fa-rotate-right"></i> NEW GAME</button></div>
+                  </div>
+                  <div class="gx-board-slot"><div class="h0w1e-2048-board-wrap"><div id="game2048Board" class="h0w1e-2048-board" role="grid" aria-label="2048 game board"></div></div></div>
+                  <p id="game2048Status" class="h0w1e-game-status">Use arrow keys, swipe or the direction buttons to move tiles.</p>
+                  <div class="h0w1e-direction-pad"><button type="button" onclick="h0w1eMove2048('up')" aria-label="Up"><i class="fa-solid fa-chevron-up"></i></button><div><button type="button" onclick="h0w1eMove2048('left')" aria-label="Left"><i class="fa-solid fa-chevron-left"></i></button><button type="button" onclick="h0w1eMove2048('down')" aria-label="Down"><i class="fa-solid fa-chevron-down"></i></button><button type="button" onclick="h0w1eMove2048('right')" aria-label="Right"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+                </div>
+                <aside class="gx-side" aria-label="2048 leaderboard">
+                  <h3><i class="fa-solid fa-trophy"></i> LEADERBOARD <button type="button" class="gx-lb-close" onclick="document.getElementById('game2048Panel').classList.remove('show-lb')" aria-label="Close leaderboard">✕</button></h3>
+                  <ol id="game2048LbList" class="gx-lb"></ol>
+                  <p id="game2048LbNote" class="gx-lb-note"></p>
+                </aside>
+              </section>
+              <section id="pikachuPanel" class="gx-panel gx-pika hidden">
+                <div class="gx-main">
+                  <div class="gx-head">
+                    <div class="h0w1e-score-wrap"><span>SCORE <b id="pkScore">0</b></span><span>TIME <b id="pkTime">10:00</b></span><span>SHUFFLES <b id="pkShuffle">3</b></span></div>
+                    <div class="gx-actions"><button type="button" class="gx-btn" onclick="h0w1ePikaHint()"><i class="fa-solid fa-lightbulb"></i> HINT</button><button type="button" class="gx-btn" onclick="h0w1ePikaShuffle()"><i class="fa-solid fa-shuffle"></i> SHUFFLE</button><button type="button" class="gx-btn" onclick="h0w1ePikaNew()"><i class="fa-solid fa-rotate-right"></i> NEW GAME</button></div>
+                  </div>
+                  <div class="pk-timebar"><i id="pkTimeFill"></i></div>
+                  <div class="gx-board-slot"><div id="pkWrap" class="pk-wrap"><div id="pkBoard" class="pk-board"></div><svg id="pkLines" class="pk-lines" aria-hidden="true"></svg><div id="pkOverlay" class="pk-overlay hidden"></div></div></div>
+                  <p id="pikaStatus" class="h0w1e-game-status">Match two identical tiles connected by up to 2 turns.</p>
+                </div>
+              </section>
+              <section id="wordlePanel" class="gx-panel gx-wordle hidden">
+                <div class="gx-main">
+                  <div class="gx-head"><div></div><button type="button" class="gx-btn" onclick="h0w1eResetWordle()"><i class="fa-solid fa-rotate-right"></i> NEW DAY / RESET</button></div>
+                  <div class="gx-board-slot gx-wordle-slot"><div id="wordleBoard" class="h0w1e-wordle-board" aria-label="Wordle board"></div></div>
+                  <p id="wordleStatus" class="h0w1e-game-status" aria-live="polite">Type a 5-letter word.</p>
+                  <div id="wordleKeyboard" class="h0w1e-wordle-keyboard" aria-label="Wordle keyboard"></div>
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
         </div>
 
         <!-- SEARCH VIEW (the search box lives in the top bar) -->
@@ -2520,10 +2546,10 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="text-xs text-gray-400 sm:col-span-2">TITLE<input id="h0w1eVideoAddTitle" class="music-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video Title"></label>
-          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" inputmode="url" placeholder="Optional · https://.../videos/example.mp4"></label>
           <label class="text-xs text-gray-400 sm:col-span-2">THUMBNAIL URL<input id="h0w1eVideoAddThumbnail" class="music-input" type="url" required inputmode="url" placeholder="https://.../videos/thumbnails/example.jpg"></label>
-          <label class="text-xs text-gray-400">UPLOADER<input id="h0w1eVideoAddUploader" class="music-input" type="text" maxlength="80" value="AI Film" autocomplete="off" placeholder="AI Film"></label>
-          <label class="text-xs text-gray-400">CATEGORY<input id="h0w1eVideoAddCategory" class="music-input" type="text" maxlength="60" value="AI Film" list="h0w1eVideoCategoryList" autocomplete="off" placeholder="AI Film"><datalist id="h0w1eVideoCategoryList"><option value="AI Film"></option><option value="Gaming"></option></datalist></label>
+          <label class="text-xs text-gray-400">UPLOADER<input id="h0w1eVideoAddUploader" class="music-input" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Dũng Senpai"></label>
+          <label class="text-xs text-gray-400">CATEGORY<input id="h0w1eVideoAddCategory" class="music-input" type="text" maxlength="60" list="h0w1eVideoCategoryList" autocomplete="off" placeholder="e.g. Gaming"><datalist id="h0w1eVideoCategoryList"><option value="AI Film"></option><option value="Gaming"></option></datalist></label>
           <label class="text-xs text-gray-400 sm:col-span-2">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="music-input" rows="2" maxlength="1000" placeholder="Description"></textarea></label>
         </div>
         <p id="h0w1eVideoAddStatus" role="status" aria-live="polite" class="text-xs text-rose-400 normal-case"></p>
@@ -2720,6 +2746,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         cover: first.cover || '',
         count: list.length,
         releaseDate: getReleaseDate(first),
+        upload: list.reduce((max, song) => Math.max(max, Number(song.id) || 0), 0),
         type: albumType(name)
       };
     }
@@ -3699,13 +3726,33 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const item = publicPlaylistCache.get(String(id));
       if (item) openPublicPlaylistDetail(item);
     }
+    // Artists in the same order as the Artists page (uses the active Artists sort).
+    function h0w1eSortedArtistEntries() {
+      const state = sortStates.artists;
+      const rows = [...artistIndex.entries()].map(([name, list]) => ({
+        entry: [name, list], name, count: list.length,
+        albumCount: new Set(list.map(s => s.album)).size,
+        latest: list.reduce((max, song) => { const t = releaseDateValue(song); return t != null && t > max ? t : max; }, -Infinity),
+        upload: list.reduce((max, song) => Math.max(max, Number(song.id) || 0), 0)
+      }));
+      if (state?.field) rows.sort((a, b) => {
+        const r = state.field === 'songs' ? a.count - b.count
+          : state.field === 'albums' ? a.albumCount - b.albumCount
+          : state.field === 'upload' ? a.upload - b.upload
+          : state.field === 'release' ? (a.latest === b.latest ? 0 : a.latest - b.latest)
+          : compareText(a.name, b.name);
+        return applyDirection(r, state.direction);
+      });
+      return rows.map(r => r.entry);
+    }
+
     function renderMusicView() {
       const songRail = document.getElementById('musicSongRail');
       const albumRail = document.getElementById('musicAlbumRail');
       const artistRail = document.getElementById('musicArtistRail');
-      const songItems = [...songs].sort((a,b) => Number(b.id)-Number(a.id)).slice(0,18);
-      const albumItems = [...albumIndex.keys()].map(getAlbumInfo).reverse().slice(0,18);
-      const artistItems = [...artistIndex.entries()].reverse().slice(0,18);
+      const songItems = sortSongsArray(songs, sortStates.songs).slice(0,18);
+      const albumItems = sortAlbumCollection([...albumIndex.keys()].map(getAlbumInfo), sortStates.albums).slice(0,18);
+      const artistItems = h0w1eSortedArtistEntries().slice(0,18);
       queueContexts.musicShelf = [...songItems];
       if (songRail) songRail.innerHTML = songItems.length ? songItems.map(s => h0w1eSongCard(s, 'musicShelf')).join('') : '<p class="text-xs text-gray-500 py-5">NO SONGS YET</p>';
       if (albumRail) albumRail.innerHTML = albumItems.length ? albumItems.map(h0w1eAlbumCard).join('') : '<p class="text-xs text-gray-500 py-5">NO ALBUMS YET</p>';
@@ -3780,8 +3827,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const videoUrl = read('h0w1eVideoAddUrl');
       const thumbnailUrl = read('h0w1eVideoAddThumbnail');
       const https = value => !value || /^https:\/\//i.test(value);
-      if (!title || !videoUrl || !thumbnailUrl) {
-        if (status) status.textContent = 'TITLE, VIDEO URL AND THUMBNAIL URL ARE REQUIRED.';
+      if (!title || !thumbnailUrl) {
+        if (status) status.textContent = 'TITLE AND THUMBNAIL URL ARE REQUIRED.';
         return;
       }
       if (!https(videoUrl) || !https(thumbnailUrl)) {
@@ -3791,12 +3838,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const payload = {
         title: title.slice(0,160),
         description: read('h0w1eVideoAddDescription').slice(0,1000),
-        video_url: videoUrl,
+        video_url: videoUrl || null,
         thumbnail_url: thumbnailUrl,
-        uploader: (read('h0w1eVideoAddUploader') || 'AI Film').slice(0,80),
-        category: (read('h0w1eVideoAddCategory') || 'AI Film').slice(0,60),
         created_by: currentUser.id
       };
+      // Uploader and category are free text; leave them out when blank so the database default (AI Film) applies.
+      if (read('h0w1eVideoAddUploader')) payload.uploader = read('h0w1eVideoAddUploader').slice(0,80);
+      if (read('h0w1eVideoAddCategory')) payload.category = read('h0w1eVideoAddCategory').slice(0,60);
       form.dataset.saving = '1';
       if (submit) submit.disabled = true;
       if (status) status.textContent = 'ADDING VIDEO…';
@@ -3806,6 +3854,9 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           // The optional uploader/category columns have not been added yet: publish without them.
           const { uploader, category, ...basic } = payload;
           ({ error } = await supabaseClient.from('media_videos').insert(basic));
+        }
+        if (error && /video_url/i.test(error.message || '') && !payload.video_url) {
+          throw new Error('Run the updated H0W1E_MEDIA_VIDEOS_SETUP.sql to allow videos without a Video URL.');
         }
         if (error) throw error;
         form.reset();
@@ -4256,7 +4307,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       queueContexts.homeRecommended = [];
       queueContexts.homeNewMusic = [...latest];
       const rail = document.getElementById('homeNewMusicRail');
-      if (rail) rail.innerHTML = latest.length ? latest.map(s => h0w1eSongCard(s,'homeNewMusic')).join('') : '<p class="text-xs text-gray-500 py-5">NO MUSIC POSTED YET</p>';
+      const newAlbums = [...albumIndex.keys()].map(getAlbumInfo).sort((a, b) => b.upload - a.upload).slice(0, 12);
+      if (rail) rail.innerHTML = newAlbums.length ? newAlbums.map(h0w1eAlbumCard).join('') : '<p class="text-xs text-gray-500 py-5">NO ALBUMS POSTED YET</p>';
       renderHomeVideoRail();
     }
 
@@ -4498,7 +4550,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       Object.keys(sortStates).forEach(kind => {
         const saved = prefs[kind]; if (!saved) return;
         // An empty saved field just means "never picked" -> keep the default (Release Date, newest).
-        if (typeof saved.field === 'string' && saved.field !== '' && ['title', 'artist', 'album', 'release', 'songs', 'albums', 'playlist'].includes(saved.field)) sortStates[kind].field = saved.field;
+        if (typeof saved.field === 'string' && saved.field !== '' && ['title', 'artist', 'album', 'release', 'upload', 'songs', 'albums', 'playlist'].includes(saved.field)) sortStates[kind].field = saved.field;
         if (saved.direction === 'asc' || saved.direction === 'desc') sortStates[kind].direction = saved.direction;
       });
       // ARTIST is not an available sort field inside an Artist's Albums/Songs sections.
@@ -4525,6 +4577,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       }
       if (prefs) applySortPreferences(prefs);
       else SORT_KINDS.forEach(updateSortSelect);
+      try { renderMusicView(); } catch (e) {}
     }
 
     function sortSongsArray(items, state) {
@@ -4537,6 +4590,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         else if (state.field === 'artist') result = compareText(a.artistLine, b.artistLine);
         else if (state.field === 'album') result = compareText(a.album, b.album);
         else if (state.field === 'release') return compareReleaseDate(a, b, state.direction);
+        else if (state.field === 'upload') return applyDirection((Number(a.id) || 0) - (Number(b.id) || 0), state.direction);
         return applyDirection(result, state.direction);
       });
       return copy;
@@ -4553,6 +4607,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         else if (state.field === 'artist') result = compareText(a.artistLine, b.artistLine);
         else if (state.field === 'album') result = compareText(a.album, b.album);
         else if (state.field === 'release') return compareReleaseDate(a, b, state.direction);
+        else if (state.field === 'upload') return applyDirection((Number(a.id) || 0) - (Number(b.id) || 0), state.direction);
         return applyDirection(result, state.direction);
       });
       return copy;
@@ -4563,7 +4618,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       if (!state) return;
       if (state.field !== field) {
         state.field = field;
-        state.direction = field === 'release' ? 'desc' : field === 'playlist' ? 'asc' : 'asc';
+        state.direction = (field === 'release' || field === 'upload') ? 'desc' : 'asc';
       } else {
         state.direction = state.direction === 'asc' ? 'desc' : 'asc';
       }
@@ -4575,6 +4630,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       else if (kind === 'artistAlbums') renderArtistAlbumsOnly();
       else if (kind === 'artists') renderArtistsView();
       else if (kind === 'playlist' || kind === 'publicPlaylist') renderActivePlaylistSongs();
+      try { renderMusicView(); } catch (e) {}
     }
 
     function handleSortSelectChange(kind, select) {
@@ -4640,13 +4696,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       if (!state) return;
 
       const options = {
-        songs: [['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE']],
-        artistSongs: [['title','TITLE'],['album','ALBUM'],['release','RELEASE DATE']],
-        albums: [['title','TITLE'],['artist','ARTIST'],['release','RELEASE DATE']],
-        artistAlbums: [['title','TITLE'],['release','RELEASE DATE']],
-        artists: [['title','TITLE'],['albums','ALBUM COUNT'],['songs','SONG COUNT'],['release','RELEASE DATE']],
-        playlist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE']],
-        publicPlaylist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE']],
+        songs: [['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+        artistSongs: [['title','TITLE'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+        albums: [['title','TITLE'],['artist','ARTIST'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+        artistAlbums: [['title','TITLE'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+        artists: [['title','TITLE'],['albums','ALBUM COUNT'],['songs','SONG COUNT'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+        playlist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+        publicPlaylist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
       }[kind] || [];
 
       label.textContent = sortLabel(state.field, state.direction);
@@ -4684,6 +4740,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       if (field === 'artist') return `ARTIST (${direction === 'asc' ? 'A-Z' : 'Z-A'})`;
       if (field === 'album') return `ALBUM (${direction === 'asc' ? 'A-Z' : 'Z-A'})`;
       if (field === 'release') return `RELEASE DATE (${direction === 'desc' ? 'NEWEST' : 'OLDEST'})`;
+      if (field === 'upload') return `UPLOAD DATE (${direction === 'desc' ? 'NEWEST' : 'OLDEST'})`;
       if (field === 'songs') return `SONG COUNT (${direction === 'desc' ? 'MOST' : 'LEAST'})`;
       if (field === 'albums') return `ALBUM COUNT (${direction === 'desc' ? 'MOST' : 'LEAST'})`;
       return 'SORT BY';
@@ -4701,6 +4758,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         artist: 'ARTIST',
         album: 'ALBUM',
         release: 'RELEASE DATE',
+        upload: 'UPLOAD DATE',
         songs: 'SONG COUNT',
         albums: 'ALBUM COUNT'
       };
@@ -4718,13 +4776,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         if (label) label.textContent = sortLabel(state.field, state.direction);
         if (menu) {
               const options = {
-            songs: [['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE']],
-            artistSongs: [['title','TITLE'],['album','ALBUM'],['release','RELEASE DATE']],
-            albums: [['title','TITLE'],['artist','ARTIST'],['release','RELEASE DATE']],
-            artistAlbums: [['title','TITLE'],['release','RELEASE DATE']],
-                artists: [['title','TITLE'],['albums','ALBUM COUNT'],['songs','SONG COUNT'],['release','RELEASE DATE']],
-            playlist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE']],
-            publicPlaylist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE']],
+            songs: [['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+            artistSongs: [['title','TITLE'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+            albums: [['title','TITLE'],['artist','ARTIST'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+            artistAlbums: [['title','TITLE'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+                artists: [['title','TITLE'],['albums','ALBUM COUNT'],['songs','SONG COUNT'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+            playlist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
+            publicPlaylist: [['playlist','PLAYLIST ORDER'],['title','TITLE'],['artist','ARTIST'],['album','ALBUM'],['release','RELEASE DATE'],['upload','UPLOAD DATE']],
               }[kind] || [];
           menu.innerHTML = '';
           // Keep the original option order; never move the selected item.
@@ -4812,6 +4870,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         if (state.field === 'title') result = compareText(a.name, b.name);
         else if (state.field === 'artist') result = compareText(a.artist, b.artist) || compareText(a.name, b.name);
         else if (state.field === 'release') return compareReleaseDate(a, b, state.direction);
+        else if (state.field === 'upload') return applyDirection((a.upload || 0) - (b.upload || 0), state.direction);
         return applyDirection(result, state.direction);
       });
       return copy;
@@ -4886,13 +4945,15 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         count: artistSongs.length,
         albumCount: new Set(artistSongs.map(s => s.album)).size,
         releaseText: getReleaseTypeSummary(artistSongs).text,
-        latest: artistSongs.reduce((max, song) => { const t = releaseDateValue(song); return t != null && t > max ? t : max; }, -Infinity)
+        latest: artistSongs.reduce((max, song) => { const t = releaseDateValue(song); return t != null && t > max ? t : max; }, -Infinity),
+        upload: artistSongs.reduce((max, song) => Math.max(max, Number(song.id) || 0), 0)
       }));
       const state = sortStates.artists;
       if (state.field) {
         artistValues.sort((a,b) => {
           let result = state.field === 'songs' ? a.count - b.count
             : state.field === 'albums' ? a.albumCount - b.albumCount
+            : state.field === 'upload' ? a.upload - b.upload
             : state.field === 'release' ? (a.latest === b.latest ? 0 : a.latest - b.latest)   // artist's newest release
             : compareText(a.name, b.name);
           return applyDirection(result, state.direction);
@@ -4991,8 +5052,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         const info = isArtist ? null : getAlbumInfo(key);
         const yearMatch = info ? String(groupBannerReleaseDate(info.releaseDate) || '').match(/(\d{4})\s*$/) : null;
         if (!isArtist) {
-          document.getElementById('groupDetailType').textContent = [info.type, yearMatch ? yearMatch[1] : ''].filter(Boolean).join(' • ');
-          document.getElementById('groupDetailCount').textContent = [formatCount(info.count, 'SONG'), albumDate].filter(Boolean).join(' • ');
+          document.getElementById('groupDetailType').textContent = '';
+          document.getElementById('groupDetailCount').textContent = [info.type, formatCount(info.count, 'SONG'), albumDate].filter(Boolean).join(' • ');
         }
         const artistLine = document.getElementById('groupDetailArtistLine');
         if (artistLine) {
@@ -9754,7 +9815,6 @@ async function chatShareSong(id){
   #nav-videos.active-nav{color:#fb7185!important}#nav-games.active-nav{color:#34d399!important}
   #nav-chat.active-nav{background:linear-gradient(90deg,rgba(251,146,60,.22),rgba(251,146,60,.04));border-left:4px solid #fb923c;color:#fb923c!important}
   #nav-home.active-nav:not(.howie-management-selected){color:#60a5fa!important}
-  #nav-home.howie-management-selected{color:#c4b5fd!important}
   #chatSidebarBadge{background:#f97316!important;color:#1f1300!important}
   html[data-theme="light"] #nav-music i,html[data-theme="light"] #nav-music.active-nav{color:#0891b2!important}
   html[data-theme="light"] #nav-videos i,html[data-theme="light"] #nav-videos.active-nav{color:#e11d48!important}
@@ -10071,7 +10131,8 @@ function h0w1eVideoCard(video, compact, progress) {
     ? '<img class="h0w1e-video-thumb" src="' + haEscape(video.thumbnail_url) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;h0w1e-video-thumb&quot;><i class=&quot;fa-solid fa-film&quot;></i></div>\'">'
     : '<div class="h0w1e-video-thumb"><i class="fa-solid fa-film"></i></div>';
   var bar = progress && progress.d ? '<span class="h0w1e-video-progress"><i style="width:' + Math.max(3, Math.min(100, progress.t / progress.d * 100)).toFixed(1) + '%"></i></span>' : '';
-  return '<article class="h0w1e-video-card"><button type="button" class="block w-full text-left" onclick="openH0wieVideo(\'' + haEscape(String(video.id)) + '\')">' + thumbnail +
+  var soon = video.video_url ? '' : '<span class="h0w1e-soon-badge">COMING SOON</span>';
+  return '<article class="h0w1e-video-card' + (video.video_url ? '' : ' is-unavailable') + '">' + soon + '<button type="button" class="block w-full text-left" onclick="openH0wieVideo(\'' + haEscape(String(video.id)) + '\')">' + thumbnail +
     '<div class="h0w1e-video-card-body">' + bar + '<h3>' + haEscape(video.title) + '</h3><p class="h0w1e-video-uploader"><i class="fa-solid fa-circle-user"></i>' + haEscape(meta.uploader) + '</p></div></button></article>';
 }
 var h0w1eVideoCategory = null;
@@ -10129,8 +10190,9 @@ function h0w1eShowResumeToast(t) {
 (function () {
   var baseOpen = window.openH0wieVideo, baseClose = window.closeH0wieVideo;
   window.openH0wieVideo = function (id) {
-    baseOpen.apply(this, arguments);
     var v = h0w1eVideos.find(function (x) { return String(x.id) === String(id); });
+    if (v && !v.video_url) { h0w1eToast('This video is not available yet.'); return; }
+    baseOpen.apply(this, arguments);
     if (!v) return;
     var meta = h0w1eVideoMeta(v), set = function (i, t) { var e = document.getElementById(i); if (e) e.textContent = t; };
     set('videoUploaderName', meta.uploader); set('videoCategoryName', meta.category); set('videoUploaderAvatar', meta.uploader.charAt(0) || 'P');
@@ -10191,12 +10253,14 @@ function h0w1eRandom2048Tile() {
   H2048.ids[pick[0]][pick[1]] = H2048.next++;
 }
 function h0w1eNew2048() {
+  if (typeof h0w1eLbSubmit === 'function') h0w1eLbSubmit();
   h0w1e2048Board = h0w1e2048Zeros(); h0w1e2048Score = 0; h0w1e2048Over = false;
   H2048.ids = h0w1e2048Zeros();
   var f = h0w1e2048Field(); if (f) f.querySelector('.h0w1e-2048-layer').innerHTML = '';
   H2048.tiles.clear();
   h0w1eRandom2048Tile(); h0w1eRandom2048Tile(); h0w1eRender2048();
   var status = document.getElementById('game2048Status'); if (status) status.textContent = 'Use arrow keys, swipe or the direction buttons to move tiles.';
+  h0w1eFitGames();
 }
 function h0w1eRender2048() {
   var f = h0w1e2048Field(); if (!f) return;
@@ -10227,6 +10291,7 @@ function h0w1eRender2048() {
   if (h0w1e2048Score > best) { best = h0w1e2048Score; try { localStorage.setItem(H0W1E_2048_BEST_KEY, String(best)); } catch (_) {} }
   var bestEl = document.getElementById('game2048Best'); if (bestEl) bestEl.textContent = String(best);
   f.querySelector('.h0w1e-2048-over').classList.toggle('show', !!h0w1e2048Over);
+  if (typeof h0w1eLbSchedule === 'function') h0w1eLbSchedule(h0w1e2048Over);
 }
 function h0w1eMove2048(direction) {
   if (!h0w1e2048Board.length || h0w1e2048Over) return;
@@ -10279,8 +10344,6 @@ try {
 
 <style id="h0w1e-rev6-styles">
   /* ===== Manage: text stays purple even when not hovered ===== */
-  #mainSidebar #nav-home.howie-management-selected,#mainSidebar #nav-home.howie-management-selected span{color:#a78bfa!important}
-  #mainSidebar #nav-home.howie-management-selected:hover,#mainSidebar #nav-home.howie-management-selected:hover span{color:#c4b5fd!important}
 
   /* ===== Manage: Send message uses the Manage (purple) accent ===== */
   #adminMsgModal{accent-color:#a78bfa}
@@ -10302,7 +10365,6 @@ try {
   .group-detail-artist-line.hidden{display:none}
   .group-detail-artist-line .keep-case{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .album-artist-dot{width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:grid;place-items:center;background:rgba(34,211,238,.18);color:#22d3ee;font-size:10px}
-  #groupDetailView.group-detail-album-mode #groupDetailTitle{font-size:clamp(22px,2.3vw,28px)!important;line-height:1.15;text-align:center;margin:18px 0 8px!important;text-transform:uppercase}
   #groupDetailView.group-detail-album-mode #groupDetailType{display:block!important;margin:0 0 3px!important;color:var(--tx-2)!important;font-size:13px!important;font-weight:600;letter-spacing:.04em}
   #groupDetailView.group-detail-album-mode #groupDetailCount{display:block!important;margin:0 0 20px!important;color:var(--tx-3);font-size:12px;font-weight:600}
   #groupDetailView.group-detail-album-mode #groupDetailHero .flex.items-center.gap-3{justify-content:center}
@@ -10313,12 +10375,10 @@ try {
   #groupDetailView.group-detail-album-mode #groupAddToPlaylistBtn i{font-size:15px!important}
   #groupDetailView.group-detail-album-mode>div:not(#groupDetailHero){grid-column:2;background:none!important;border:0!important;padding:0!important;backdrop-filter:none!important}
   #groupDetailView.group-detail-album-mode #groupSongsList{gap:2px!important}
-  #groupDetailView.group-detail-album-mode #groupSongsList .song-item-card{padding:14px 12px!important;border-radius:10px!important;background:transparent!important}
   #groupDetailView.group-detail-album-mode #groupSongsList .song-item-card:hover{background:rgba(255,255,255,.05)!important}
   #groupDetailView.group-detail-album-mode #groupSongsList .song-item-card.playing-item{background:rgba(var(--acc-rgb),.12)!important}
   #groupDetailView.group-detail-album-mode #groupSongsList .song-item-card .relative.w-12{display:none!important}
   #groupDetailView.group-detail-album-mode #groupSongsList .song-visible-position{display:inline-block!important;min-width:30px;text-align:center;color:var(--tx-3);font-weight:700}
-  #groupDetailView.group-detail-album-mode #groupSongsList .song-item-card p.text-sm{font-size:15px}
   @media(max-width:900px){
     #groupDetailView.group-detail-album-mode:not(.hidden){grid-template-columns:minmax(0,1fr)}
     #groupDetailView.group-detail-album-mode #groupDetailHero{position:static;margin-bottom:22px!important}
@@ -10385,6 +10445,472 @@ try {
     #gamesView .h0w1e-game-panel:not(.hidden){grid-column:1}
   }
 </style>
+
+
+<style id="h0w1e-rev7-styles">
+  /* ===== Home / Manage button behaves like the other sidebar items ===== */
+  .howie-home-nav #nav-home{gap:16px!important;padding-left:16px!important}
+  .howie-home-nav.howie-has-admin #nav-home{padding-left:12px!important}
+  body:not(.sidebar-collapsed) #mainSidebar .nav-item.active-nav{padding-left:12px!important}
+  .howie-home-nav.howie-has-admin:not(:has(#nav-home.active-nav)):hover{background:rgba(96,165,250,.13);box-shadow:inset 3px 0 0 rgba(96,165,250,.85)}
+  .howie-home-nav.howie-has-admin:has(.howie-management-selected):not(:has(#nav-home.active-nav)):hover{background:rgba(167,139,250,.14);box-shadow:inset 3px 0 0 rgba(167,139,250,.85)}
+  .howie-home-nav.howie-has-admin:hover #nav-home{color:rgb(var(--na))!important}
+  #nav-home.active-nav.howie-management-selected{color:#a78bfa!important}
+
+  /* ===== Toast + unavailable videos ===== */
+  .h0w1e-toast{position:fixed;left:50%;bottom:112px;transform:translate(-50%,10px);z-index:200;padding:10px 18px;border-radius:12px;background:rgba(18,19,28,.94);border:1px solid rgba(251,113,133,.45);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+  .h0w1e-toast.show{opacity:1;transform:translate(-50%,0)}
+  .h0w1e-toast.is-fading{opacity:0;transform:translate(-50%,8px);transition-duration:.7s}
+  .h0w1e-video-card{position:relative}
+  .h0w1e-video-card.is-unavailable .h0w1e-video-thumb{filter:grayscale(.85) brightness(.7)}
+  .h0w1e-soon-badge{position:absolute;left:10px;top:10px;z-index:2;padding:4px 8px;border-radius:7px;background:rgba(15,16,24,.82);border:1px solid rgba(251,113,133,.5);color:#fecdd3;font-size:8px;font-weight:900;letter-spacing:.12em}
+
+  /* ===== Video queue fills the whole box and keeps played videos ===== */
+  .h0w1e-watch-layout{align-items:stretch!important}
+  .h0w1e-watch-upnext{display:flex;flex-direction:column;contain:size;min-height:300px}
+  .h0w1e-watch-upnext-list{position:relative;flex:1 1 0;min-height:0;max-height:none!important;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+  .h0w1e-upnext-item{flex:1 0 78px;max-height:136px;grid-template-columns:clamp(104px,36%,156px) minmax(0,1fr) 18px!important;padding:8px!important}
+  .h0w1e-upnext-item>img,.h0w1e-upnext-placeholder{width:100%!important;height:auto}
+  .h0w1e-upnext-item strong{font-size:12px!important}
+  .h0w1e-upnext-item small{font-size:9px!important}
+  .h0w1e-upnext-item.is-past{opacity:.62}
+  .h0w1e-upnext-item.is-past:hover{opacity:1}
+  .h0w1e-upnext-item.is-unavailable{opacity:.45;cursor:not-allowed}
+  @media(max-width:980px){.h0w1e-watch-layout{grid-template-columns:minmax(0,1fr)!important}.h0w1e-watch-upnext{contain:none;max-height:460px}}
+  .h0w1e-watch-layout.is-theater .h0w1e-watch-upnext{contain:none;max-height:460px}
+
+  /* ===== Album page: wider cover margins, songs shifted right, play button effects ===== */
+  #groupDetailView.group-detail-album-mode:not(.hidden){grid-template-columns:minmax(310px,400px) minmax(0,1fr);column-gap:clamp(28px,5vw,76px)}
+  #groupDetailView.group-detail-album-mode #groupDetailHero{padding:0 clamp(22px,3.2vw,44px)!important}
+  #groupDetailView.group-detail-album-mode>div:not(#groupDetailHero){padding-left:clamp(10px,2.4vw,36px)!important}
+  #groupDetailView.group-detail-album-mode #groupDetailType{display:none!important}
+  #groupDetailView.group-detail-album-mode #groupDetailTitle{font-size:24px!important;font-weight:800;line-height:1.2;margin:18px 0 8px!important}
+  #groupDetailView.group-detail-album-mode #groupDetailCount{margin:0 0 20px!important;font-size:12px!important;font-weight:700;letter-spacing:.05em;color:var(--tx-3)}
+  #groupDetailView.group-detail-album-mode #groupPlayAllBtn{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,background .2s ease}
+  #groupDetailView.group-detail-album-mode #groupPlayAllBtn:hover{transform:scale(1.09);background:var(--acc-solid-hi)!important;box-shadow:0 14px 30px -8px rgba(var(--acc-rgb),.85)!important}
+  #groupDetailView.group-detail-album-mode #groupPlayAllBtn:active{transform:scale(.93)}
+  #groupDetailView.group-detail-album-mode #groupPlayAllBtn.is-playing{animation:albumPulse 2s ease-in-out infinite}
+  #groupDetailView.group-detail-album-mode #groupPlayAllBtn.is-playing i{margin-left:0!important}
+  @keyframes albumPulse{0%,100%{box-shadow:0 10px 24px -8px rgba(var(--acc-rgb),.7),0 0 0 0 rgba(var(--acc-rgb),.45)}50%{box-shadow:0 10px 24px -8px rgba(var(--acc-rgb),.7),0 0 0 12px rgba(var(--acc-rgb),0)}}
+
+  /* ===== Games hub ===== */
+  #gamesView:not(.hidden){display:block!important;width:100%;max-width:1180px;margin:0 auto;height:auto!important;max-height:none!important;overflow:visible!important}
+  .gx-card{flex:0 0 232px;display:flex;flex-direction:column;gap:12px;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.03);transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease,box-shadow .2s ease}
+  .gx-card:hover{transform:translateY(-4px);border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.08);box-shadow:0 14px 28px -12px rgba(52,211,153,.35)}
+  .gx-card:active{transform:translateY(-1px) scale(.98)}
+  .gx-card-art{aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center;font-size:46px;color:rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .gx-card-body b{display:block;font-size:14px;font-weight:850;letter-spacing:.03em;color:var(--tx)}
+  .gx-card-body small{display:block;margin-top:3px;font-size:10px;font-weight:600;color:var(--tx-3);text-transform:none;letter-spacing:.02em}
+  .gx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .gx-grid .gx-card{flex:none}
+
+  /* ===== Play screen: always fits, never scrolls ===== */
+  #gamesPlay:not(.hidden){display:flex;flex-direction:column;height:var(--gx-h,620px);min-height:0}
+  .gx-bar{display:flex;align-items:center;gap:14px;flex:0 0 44px;height:44px;margin-bottom:10px}
+  .gx-bar h2{font-size:20px;font-weight:850;letter-spacing:.04em;color:var(--tx)}
+  #gxStage{flex:1 1 0;min-height:0;position:relative}
+  .gx-panel:not(.hidden){position:relative;display:flex;gap:18px;height:100%;min-height:0;padding:16px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.07);background:radial-gradient(120% 80% at 50% -10%,rgba(52,211,153,.11),transparent 60%),var(--surface-2,#171821);box-shadow:0 22px 50px -26px rgba(0,0,0,.7);overflow:hidden}
+  .gx-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .gx-head{width:100%;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .gx-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .gx-board-slot{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  .gx-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.12);color:#a7f3d0;font-size:10px;font-weight:850;letter-spacing:.1em;transition:background .18s ease,transform .12s ease,box-shadow .18s ease}
+  .gx-btn:hover{background:rgba(52,211,153,.24);box-shadow:0 0 16px -4px rgba(52,211,153,.6)}
+  .gx-btn:active{transform:scale(.95)}
+  #gamesView .h0w1e-score-wrap{display:flex;gap:8px}
+  #gamesView .h0w1e-score-wrap span{display:flex;flex-direction:column;align-items:center;min-width:72px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--tx-3)}
+  #gamesView .h0w1e-score-wrap b{font-size:17px;letter-spacing:0;color:var(--tx)}
+  #gamesView .h0w1e-game-status{flex:0 0 auto;margin:0;text-align:center;font-size:11px;color:var(--tx-2);min-height:16px}
+  .h0w1e-2048-board-wrap{width:var(--gx-board,360px)!important;height:var(--gx-board,360px)!important}
+  #gamesView .h0w1e-direction-pad{display:none}
+  @media (hover:none),(pointer:coarse){#gamesView .h0w1e-direction-pad{display:block;flex:0 0 auto}}
+  .gx-side{flex:0 0 262px;width:262px;min-height:0;display:flex;flex-direction:column;gap:10px;padding-left:18px;border-left:1px solid rgba(255,255,255,.07)}
+  .gx-side h3{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--tx-2)}
+  .gx-side h3 i{color:#fbbf24}
+  .gx-lb{flex:1 1 0;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .gx-lb li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px;border:1px solid transparent}
+  .gx-lb li .rk{font-weight:900;color:var(--tx-3);text-align:center}
+  .gx-lb li:nth-child(1) .rk{color:#fbbf24}.gx-lb li:nth-child(2) .rk{color:#cbd5e1}.gx-lb li:nth-child(3) .rk{color:#d97706}
+  .gx-lb li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;text-transform:none;color:var(--tx)}
+  .gx-lb li b{font-weight:900;color:#a7f3d0}
+  .gx-lb li.is-me{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.45)}
+  .gx-lb-note{font-size:10px;line-height:1.5;color:var(--tx-3);text-transform:none}
+  .gx-lb-close,.gx-lb-toggle{display:none}
+  @media(max-width:900px){
+    .gx-side{position:absolute;inset:0;z-index:8;width:auto;flex:none;padding:18px;border:0;border-radius:22px;background:var(--surface-2,#171821);display:none}
+    .gx-2048.show-lb .gx-side{display:flex}
+    .gx-lb-close{display:inline-block;margin-left:auto;font-size:14px;color:var(--tx-2)}
+    .gx-lb-toggle{display:inline-flex}
+  }
+  /* 2048 board look */
+  #gamesView .h0w1e-2048-board{background:rgba(8,10,16,.55)!important;border:1px solid rgba(255,255,255,.06);border-radius:16px!important}
+  /* Pikachu */
+  .pk-timebar{width:100%;height:6px;flex:0 0 6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+  .pk-timebar i{display:block;height:100%;width:100%;border-radius:6px;background:#34d399;transition:width .25s linear,background .4s ease}
+  .pk-timebar i.warn{background:#facc15}.pk-timebar i.danger{background:#fb7185}
+  .pk-wrap{position:relative;width:calc(var(--pk-ts,48px)*18);height:calc(var(--pk-ts,48px)*11)}
+  .pk-board{display:grid;grid-template-columns:repeat(18,var(--pk-ts,48px));grid-auto-rows:var(--pk-ts,48px)}
+  .pk-cell{display:grid;place-items:center}
+  .pk-tile{width:calc(100% - 4px);height:calc(100% - 4px);border-radius:calc(var(--pk-ts,48px)*.2);display:grid;place-items:center;font-size:calc(var(--pk-ts,48px)*.56);line-height:1;cursor:pointer;background:linear-gradient(160deg,#2b3542,#202733);border:1px solid rgba(255,255,255,.1);box-shadow:0 3px 0 rgba(0,0,0,.4);transition:transform .12s ease,box-shadow .12s ease,background .12s ease,opacity .24s ease,border-color .12s ease;user-select:none}
+  .pk-tile:hover{transform:translateY(-2px);border-color:rgba(52,211,153,.6)}
+  .pk-tile.sel{background:linear-gradient(160deg,#17604a,#0f4a39);border-color:#34d399;box-shadow:0 0 0 2px #34d399,0 0 18px rgba(52,211,153,.55);transform:translateY(-2px) scale(1.05)}
+  .pk-tile.matched{background:linear-gradient(160deg,#1f7a5b,#14543f);border-color:#6ee7b7}
+  .pk-tile.gone{opacity:0;transform:scale(.3);pointer-events:none}
+  .pk-tile.hint{animation:pkHint .5s ease 3}
+  .pk-tile.shake{animation:pkShake .3s ease}
+  @keyframes pkHint{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.4)}50%{box-shadow:0 0 0 3px #facc15,0 0 20px rgba(250,204,21,.7)}}
+  @keyframes pkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .pk-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .pk-lines polyline{fill:none;stroke:#34d399;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(52,211,153,.9))}
+  .pk-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;border-radius:14px;background:rgba(14,16,24,.8);backdrop-filter:blur(3px)}
+  .pk-overlay.hidden{display:none}
+  .pk-overlay b{font-size:clamp(20px,3.4vw,30px);font-weight:900;letter-spacing:.1em;color:#fff}
+  .pk-overlay span{font-size:12px;color:var(--tx-2)}
+  /* Wordle */
+  .gx-wordle .gx-board-slot{align-items:center}
+  #gamesView .h0w1e-wordle-board{grid-template-columns:repeat(5,var(--wd-cell,52px))!important;gap:6px!important;margin:0 auto!important}
+  #gamesView .h0w1e-wordle-cell{width:var(--wd-cell,52px)!important;height:var(--wd-cell,52px)!important;font-size:calc(var(--wd-cell,52px)*.46)!important;border:2px solid rgba(255,255,255,.14)!important;background:rgba(255,255,255,.03);border-radius:10px!important}
+  #gamesView .h0w1e-wordle-cell.filled{border-color:rgba(255,255,255,.4)!important}
+  #gamesView .h0w1e-wordle-cell.correct,#gamesView .h0w1e-wordle-key.correct{background:#2fa37a!important;border-color:#2fa37a!important}
+  #gamesView .h0w1e-wordle-cell.present,#gamesView .h0w1e-wordle-key.present{background:#c9a44c!important;border-color:#c9a44c!important}
+  #gamesView .h0w1e-wordle-cell.absent,#gamesView .h0w1e-wordle-key.absent{background:#353a45!important;border-color:#353a45!important}
+  #gamesView .h0w1e-wordle-keyboard{flex:0 0 auto;width:min(100%,500px);max-width:500px!important}
+  #gamesView .h0w1e-wordle-key{height:var(--wd-key,42px)!important;background:rgba(255,255,255,.1);border-radius:8px!important;transition:background .15s ease,transform .08s ease}
+  #gamesView .h0w1e-wordle-key:hover{background:rgba(52,211,153,.25)}
+  #gamesView .h0w1e-wordle-key:active{transform:scale(.94)}
+  @media(max-width:700px){.gx-panel:not(.hidden){padding:12px}.gx-btn{padding:8px 12px}.gx-btn i+*{}}
+</style>
+
+<script id="h0w1e-rev7-script">
+/* ---------- Toast ---------- */
+function h0w1eToast(msg) {
+  var el = document.getElementById('h0w1eToast');
+  if (!el) { el = document.createElement('div'); el.id = 'h0w1eToast'; el.className = 'h0w1e-toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.remove('is-fading'); el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(function () { el.classList.add('is-fading'); setTimeout(function () { el.classList.remove('show', 'is-fading'); }, 750); }, 3200);
+}
+
+/* ---------- Video queue: whole library kept in order (played ones stay), fills its box ---------- */
+function h0w1eRenderVideoUpNext() {
+  var list = document.getElementById('videoUpNextList'), count = document.getElementById('videoUpNextCount');
+  if (!list) return;
+  var idx = h0w1eVideoIndex(), all = h0w1eVideos.slice();
+  h0w1eVideoQueue = all;
+  if (count) count.textContent = String(all.length);
+  if (!all.length) { list.innerHTML = '<p class="h0w1e-upnext-empty">QUEUE IS EMPTY</p>'; return; }
+  list.innerHTML = all.map(function (video, i) {
+    var image = video.thumbnail_url
+      ? '<img src="' + haEscape(video.thumbnail_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+      : '<span class="h0w1e-upnext-placeholder"><i class="fa-solid fa-film"></i></span>';
+    var current = i === idx, past = idx >= 0 && i < idx, soon = !video.video_url;
+    var label = current ? 'NOW PLAYING' : soon ? 'COMING SOON' : past ? 'PLAYED' : 'UP NEXT · ' + (idx >= 0 ? i - idx : i + 1);
+    var attrs = current ? 'disabled aria-current="true"' : soon ? 'disabled' : 'onclick="openH0wieVideo(\'' + haEscape(String(video.id)) + '\')"';
+    return '<button type="button" class="h0w1e-upnext-item' + (current ? ' is-current' : '') + (past ? ' is-past' : '') + (soon ? ' is-unavailable' : '') + '" ' + attrs + '>' +
+      image + '<span><strong>' + haEscape(video.title) + '</strong><small>' + label + '</small></span><i class="fa-solid ' + (current ? 'fa-volume-high' : 'fa-play') + ' h0w1e-upnext-play"></i></button>';
+  }).join('');
+  var cur = list.querySelector('.is-current');
+  if (cur) list.scrollTop = Math.max(0, cur.offsetTop - list.offsetTop - 8);
+}
+function h0w1ePlayNextVideo() {
+  var idx = h0w1eVideoIndex(), next = null;
+  for (var i = idx + 1; i < h0w1eVideos.length; i++) if (h0w1eVideos[i].video_url) { next = h0w1eVideos[i]; break; }
+  if (next) openH0wieVideo(next.id);
+  else { var st = document.getElementById('videoPlaybackStatus'); if (st) { st.textContent = 'You reached the end of the video queue.'; st.classList.remove('hidden'); } }
+}
+function h0w1ePlayPreviousVideo() {
+  var idx = h0w1eVideoIndex(), prev = null;
+  for (var i = idx - 1; i >= 0; i--) if (h0w1eVideos[i].video_url) { prev = h0w1eVideos[i]; break; }
+  if (prev) openH0wieVideo(prev.id); else h0w1eSkipVideo(-10);
+}
+
+/* ---------- Album page: Play / Pause toggle ---------- */
+function h0w1eAlbumKeyNow() { return document.getElementById('groupDetailHero')?.dataset.albumKey || ''; }
+function h0w1eAlbumIsCurrent() { var k = h0w1eAlbumKeyNow(); var cur = currentQueue[currentSongIndex]; return !!k && !!cur && cur.album === k; }
+function h0w1eSyncAlbumPlayBtn() {
+  var b = document.getElementById('groupPlayAllBtn');
+  if (!b || !document.getElementById('groupDetailView')?.classList.contains('group-detail-album-mode')) return;
+  var playing = h0w1eAlbumIsCurrent() && !audio.paused;
+  var i = b.querySelector('i'); if (i) i.className = 'fa-solid ' + (playing ? 'fa-pause' : 'fa-play');
+  b.classList.toggle('is-playing', playing);
+  b.setAttribute('aria-label', playing ? 'Pause' : 'Play album'); b.title = playing ? 'PAUSE' : 'PLAY ALBUM';
+}
+(function () {
+  var baseOpenGroup = window.openGroupDetail;
+  window.openGroupDetail = function (type, key) {
+    var r = baseOpenGroup.apply(this, arguments);
+    var hero = document.getElementById('groupDetailHero'); if (hero) hero.dataset.albumKey = type === 'album' ? key : '';
+    var btn = document.getElementById('groupPlayAllBtn');
+    if (type === 'album' && btn) {
+      var base = btn.onclick;
+      btn.onclick = function (e) { if (h0w1eAlbumIsCurrent()) togglePlay(); else if (base) base.call(btn, e); };
+    }
+    h0w1eSyncAlbumPlayBtn();
+    return r;
+  };
+  ['play', 'pause', 'ended', 'emptied'].forEach(function (ev) { audio.addEventListener(ev, h0w1eSyncAlbumPlayBtn); });
+})();
+
+/* ---------- Games: hub, categories, play screen ---------- */
+var H_GAMES = [
+  { id: '2048', name: '2048', cat: 'Puzzle', tag: 'Slide and merge tiles', icon: 'fa-table-cells-large', c1: '#10b981', c2: '#0f766e', title: '2048' },
+  { id: 'pikachu', name: 'Pikachu Classic', cat: 'Puzzle', tag: 'Connect matching pairs', icon: 'fa-bolt', c1: '#f59e0b', c2: '#b45309', title: 'PIKACHU CLASSIC' },
+  { id: 'wordle', name: 'Wordle', cat: 'Word', tag: 'Guess the 5-letter word', icon: 'fa-spell-check', c1: '#6366f1', c2: '#4338ca', title: 'WORDLE' }
+];
+var h0w1eGameCat = null;
+function h0w1eGameCard(g) {
+  return '<button type="button" class="gx-card" onclick="h0w1eShowGame(\'' + g.id + '\')"><span class="gx-card-art" style="background:linear-gradient(135deg,' + g.c1 + ',' + g.c2 + ')"><i class="fa-solid ' + g.icon + '"></i></span><span class="gx-card-body"><b>' + g.name + '</b><small>' + g.tag + '</small></span></button>';
+}
+function h0w1eOpenGameCategory(name) { h0w1eGameCat = name || null; h0w1eRenderGamesHub(); }
+function h0w1eRenderGamesHub() {
+  var body = document.getElementById('gamesHubBody'); if (!body) return;
+  var groups = new Map();
+  H_GAMES.forEach(function (g) { if (!groups.has(g.cat)) groups.set(g.cat, []); groups.get(g.cat).push(g); });
+  if (h0w1eGameCat && !groups.has(h0w1eGameCat)) h0w1eGameCat = null;
+  if (h0w1eGameCat) {
+    var list = groups.get(h0w1eGameCat);
+    body.innerHTML = '<div class="h0w1e-video-category-head"><button type="button" class="h0w1e-back-button" onclick="h0w1eOpenGameCategory(null)" aria-label="Back to all games"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button><h2>' + haEscape(h0w1eGameCat.toUpperCase()) + ' <span class="h0w1e-count">' + list.length + '</span></h2></div><div class="gx-grid">' + list.map(h0w1eGameCard).join('') + '</div>';
+    return;
+  }
+  var html = '';
+  groups.forEach(function (list, name) {
+    html += '<section class="mb-9"><div class="h0w1e-section-head"><h2>' + haEscape(name.toUpperCase()) + ' <span class="h0w1e-count">' + list.length + '</span></h2><button type="button" data-cat="' + encodeURIComponent(name) + '" onclick="h0w1eOpenGameCategory(decodeURIComponent(this.dataset.cat))">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div><div class="h0w1e-media-rail">' + list.map(h0w1eGameCard).join('') + '</div></section>';
+  });
+  body.innerHTML = html;
+}
+function h0w1eShowGame(name) {
+  var hub = document.getElementById('gamesHub'), play = document.getElementById('gamesPlay');
+  if (!hub || !play) return;
+  h0w1eActiveGame = name || null;
+  PK.running = name === 'pikachu';
+  if (!name) {
+    if (typeof h0w1eLbSubmit === 'function') h0w1eLbSubmit();
+    play.classList.add('hidden'); hub.classList.remove('hidden'); h0w1eRenderGamesHub();
+    return;
+  }
+  hub.classList.add('hidden'); play.classList.remove('hidden');
+  var panels = { '2048': 'game2048Panel', pikachu: 'pikachuPanel', wordle: 'wordlePanel' };
+  Object.keys(panels).forEach(function (g) { document.getElementById(panels[g])?.classList.toggle('hidden', g !== name); });
+  var meta = H_GAMES.find(function (g) { return g.id === name; });
+  var title = document.getElementById('gxTitle'); if (title && meta) title.textContent = meta.title;
+  document.querySelector('main')?.scrollTo({ top: 0 });
+  if (name === '2048') { if (!h0w1e2048Board.length) h0w1eNew2048(); else h0w1eRender2048(); h0w1eLbLoad(); }
+  if (name === 'wordle') h0w1eInitWordle();
+  if (name === 'pikachu' && !PK.grid) h0w1ePikaNew();
+  requestAnimationFrame(function () { h0w1eFitGames(); setTimeout(h0w1eFitGames, 140); });
+}
+function h0w1eRenderGames() { h0w1eShowGame(null); }
+
+function h0w1eFitGames() {
+  var play = document.getElementById('gamesPlay');
+  if (!play || play.classList.contains('hidden')) return;
+  var main = document.querySelector('main'), footer = document.getElementById('playerFooter');
+  var cs = getComputedStyle(main);
+  var contentTop = main.getBoundingClientRect().top + (parseFloat(cs.paddingTop) || 0);
+  var bottom = footer && footer.offsetParent !== null ? footer.getBoundingClientRect().top : window.innerHeight;
+  var h = Math.max(340, Math.floor(Math.min(bottom, window.innerHeight) - contentTop - (parseFloat(cs.paddingBottom) || 0)));
+  play.style.setProperty('--gx-h', h + 'px');
+  var stage = document.getElementById('gxStage'); if (!stage) return;
+  var sw = stage.clientWidth, sh = stage.clientHeight;
+  var touchPad = window.matchMedia('(hover:none),(pointer:coarse)').matches ? 112 : 0;
+  var lb = sw >= 900 ? 280 : 0;
+  var b = Math.max(200, Math.floor(Math.min(sw - lb - 64, sh - 32 - 56 - 28 - 24 - touchPad)));
+  play.style.setProperty('--gx-board', b + 'px');
+  var ts = Math.floor(Math.min((sw - 40) / 18, (sh - 32 - 56 - 16 - 30 - 30) / 11));
+  play.style.setProperty('--pk-ts', Math.max(24, Math.min(66, ts)) + 'px');
+  var kh = Math.max(32, Math.min(46, Math.floor(sh * 0.07)));
+  var cell = Math.floor((sh - 32 - 52 - 30 - (3 * kh + 12) - 40 - 30) / 6);
+  play.style.setProperty('--wd-cell', Math.max(30, Math.min(58, cell)) + 'px');
+  play.style.setProperty('--wd-key', kh + 'px');
+}
+window.addEventListener('resize', function () { requestAnimationFrame(h0w1eFitGames); });
+try { new ResizeObserver(function () { requestAnimationFrame(h0w1eFitGames); }).observe(document.querySelector('main')); } catch (_) {}
+
+/* ---------- 2048 leaderboard (global when game_scores exists) ---------- */
+var h0w1eLbLast = 0, h0w1eLbTimer = null;
+async function h0w1eLbLoad() {
+  var list = document.getElementById('game2048LbList'), note = document.getElementById('game2048LbNote');
+  if (!list) return;
+  var rows = [], ok = true;
+  try {
+    var res = await supabaseClient.from('game_scores').select('user_id,username,score').eq('game', '2048').order('score', { ascending: false }).limit(10);
+    if (res.error) throw res.error; rows = res.data || [];
+  } catch (e) { ok = false; }
+  var me = String(currentUser?.id || '');
+  list.innerHTML = rows.map(function (r, i) {
+    return '<li class="' + (String(r.user_id) === me ? 'is-me' : '') + '"><span class="rk">' + (i + 1) + '</span><span class="nm">' + haEscape(r.username || 'Player') + '</span><b>' + Number(r.score).toLocaleString() + '</b></li>';
+  }).join('');
+  var best = 0; try { best = Number(localStorage.getItem(H0W1E_2048_BEST_KEY) || 0); } catch (_) {}
+  if (!ok) note.textContent = 'Global leaderboard is not set up yet. Your best: ' + best.toLocaleString();
+  else if (!rows.length) note.textContent = 'No scores yet — be the first!';
+  else note.textContent = currentUser ? 'Your best: ' + best.toLocaleString() : 'Log in to post your score.';
+}
+async function h0w1eLbSubmit() {
+  if (!currentUser?.id) return;
+  var best = 0; try { best = Number(localStorage.getItem(H0W1E_2048_BEST_KEY) || 0); } catch (_) {}
+  best = Math.max(best, h0w1e2048Score || 0);
+  if (best <= 0 || best <= h0w1eLbLast) return;
+  h0w1eLbLast = best;
+  try {
+    var cur = await supabaseClient.from('game_scores').select('score').eq('user_id', currentUser.id).eq('game', '2048').maybeSingle();
+    if (cur.error) throw cur.error;
+    if (cur.data && Number(cur.data.score) >= best) return;
+    var up = await supabaseClient.from('game_scores').upsert({ user_id: currentUser.id, game: '2048', username: String(currentUsername || 'Player').slice(0, 40), score: best, updated_at: new Date().toISOString() }, { onConflict: 'user_id,game' });
+    if (up.error) throw up.error;
+    if (h0w1eActiveGame === '2048') h0w1eLbLoad();
+  } catch (e) { h0w1eLbLast = 0; console.warn('Leaderboard save skipped:', e && e.message); }
+}
+function h0w1eLbSchedule(immediate) {
+  var best = 0; try { best = Number(localStorage.getItem(H0W1E_2048_BEST_KEY) || 0); } catch (_) {}
+  if (best <= h0w1eLbLast) return;
+  clearTimeout(h0w1eLbTimer);
+  h0w1eLbTimer = setTimeout(h0w1eLbSubmit, immediate ? 200 : 5000);
+}
+window.addEventListener('pagehide', function () { h0w1eLbSubmit(); });
+
+/* ---------- Pikachu Classic ---------- */
+var PK_EMOJI = ['🍎','🍊','🍋','🍉','🍇','🍓','🍒','🍑','🥝','🍍','🥥','🍅','🥕','🌽','🍄','🌸','🌻','🍀','⭐','🌙','⚡','🔥','💧','❄️','🐶','🐱','🐭','🐰','🦊','🐻','🐼','🐸','🐵','🐔','🐧','🦄'];
+var PK = { rows: 9, cols: 16, grid: null, sel: null, score: 0, shuffles: 3, total: 600, left: 600, timer: null, over: false, last: 0, combo: 0, running: false };
+function pkShuffleArr(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pkEmptyGrid() { var R = PK.rows + 2, C = PK.cols + 2; return Array.from({ length: R }, function () { return Array(C).fill(-1); }); }
+function pkTile(r, c) { return document.querySelector('#pkBoard .pk-cell[data-r="' + r + '"][data-c="' + c + '"] .pk-tile'); }
+function pkRemaining() { var n = 0; PK.grid.forEach(function (row) { row.forEach(function (v) { if (v !== -1) n++; }); }); return n; }
+function pkPath(a, b) {
+  var G = PK.grid, R = G.length, C = G[0].length, dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  var best = Array.from({ length: R }, function () { return Array.from({ length: C }, function () { return [9, 9, 9, 9]; }); });
+  var parent = new Map(), q = [[a.r, a.c, -1, 0]], key = function (r, c, d) { return (r * C + c) * 5 + (d + 1); };
+  while (q.length) {
+    var cur = q.shift(), r = cur[0], c = cur[1], d = cur[2], t = cur[3];
+    for (var nd = 0; nd < 4; nd++) {
+      var nr = r + dirs[nd][0], nc = c + dirs[nd][1];
+      if (nr < 0 || nc < 0 || nr >= R || nc >= C) continue;
+      var nt = (d === -1 || d === nd) ? t : t + 1; if (nt > 2) continue;
+      var target = nr === b.r && nc === b.c;
+      if (!target && G[nr][nc] !== -1) continue;
+      if (best[nr][nc][nd] <= nt) continue;
+      best[nr][nc][nd] = nt; parent.set(key(nr, nc, nd), key(r, c, d));
+      if (target) {
+        var pts = [], k = key(nr, nc, nd);
+        while (k !== undefined) { var cell = Math.floor(k / 5); pts.push([Math.floor(cell / C), cell % C]); k = parent.get(k); }
+        return pts.reverse();
+      }
+      q.push([nr, nc, nd, nt]);
+    }
+  }
+  return null;
+}
+function pkFindMove() {
+  var byType = new Map();
+  for (var r = 1; r <= PK.rows; r++) for (var c = 1; c <= PK.cols; c++) { var v = PK.grid[r][c]; if (v === -1) continue; if (!byType.has(v)) byType.set(v, []); byType.get(v).push({ r: r, c: c }); }
+  var found = null;
+  byType.forEach(function (cells) {
+    if (found) return;
+    for (var i = 0; i < cells.length && !found; i++) for (var j = i + 1; j < cells.length; j++) if (pkPath(cells[i], cells[j])) { found = [cells[i], cells[j]]; break; }
+  });
+  return found;
+}
+function pkRender() {
+  var board = document.getElementById('pkBoard'); if (!board) return;
+  var R = PK.rows + 2, C = PK.cols + 2, html = '';
+  board.style.gridTemplateColumns = 'repeat(' + C + ',var(--pk-ts,48px))';
+  document.getElementById('pkWrap').style.width = 'calc(var(--pk-ts,48px)*' + C + ')';
+  document.getElementById('pkWrap').style.height = 'calc(var(--pk-ts,48px)*' + R + ')';
+  for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+    var v = PK.grid[r][c];
+    html += '<div class="pk-cell" data-r="' + r + '" data-c="' + c + '">' + (v === -1 ? '' : '<div class="pk-tile" data-type="' + v + '">' + PK_EMOJI[v] + '</div>') + '</div>';
+  }
+  board.innerHTML = html;
+}
+function pkHud() {
+  var s = function (id, t) { var e = document.getElementById(id); if (e) e.textContent = t; };
+  s('pkScore', String(PK.score)); s('pkShuffle', String(PK.shuffles));
+  var m = Math.max(0, Math.ceil(PK.left)); s('pkTime', Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'));
+  var f = document.getElementById('pkTimeFill');
+  if (f) { var p = Math.max(0, PK.left / PK.total * 100); f.style.width = p + '%'; f.className = p < 15 ? 'danger' : p < 35 ? 'warn' : ''; }
+}
+function pkStatus(t) { var e = document.getElementById('pikaStatus'); if (e) e.textContent = t; }
+function pkOverlay(html) { var o = document.getElementById('pkOverlay'); if (!o) return; if (!html) { o.classList.add('hidden'); o.innerHTML = ''; return; } o.innerHTML = html; o.classList.remove('hidden'); }
+function pkTick() {
+  if (!PK.running || PK.over || !PK.grid) return;
+  PK.left -= 0.25;
+  if (PK.left <= 0) { PK.left = 0; PK.over = true; pkHud(); pkOverlay('<b>TIME\'S UP</b><span>Score ' + PK.score + '</span><button type="button" class="gx-btn" onclick="h0w1ePikaNew()">TRY AGAIN</button>'); return; }
+  pkHud();
+}
+function h0w1ePikaNew() {
+  PK.score = 0; PK.shuffles = 3; PK.left = PK.total; PK.over = false; PK.sel = null; PK.combo = 0; PK.last = 0;
+  var types = []; for (var t = 0; t < 36; t++) for (var k = 0; k < 4; k++) types.push(t);
+  var tries = 0;
+  do {
+    pkShuffleArr(types); PK.grid = pkEmptyGrid(); var i = 0;
+    for (var r = 1; r <= PK.rows; r++) for (var c = 1; c <= PK.cols; c++) PK.grid[r][c] = types[i++];
+    tries++;
+  } while (!pkFindMove() && tries < 60);
+  pkOverlay(''); pkRender(); pkHud(); pkStatus('Match two identical tiles connected by up to 2 turns.');
+  clearInterval(PK.timer); PK.timer = setInterval(pkTick, 250);
+  requestAnimationFrame(h0w1eFitGames);
+}
+function pkDrawLine(path) {
+  var board = document.getElementById('pkBoard'), svg = document.getElementById('pkLines');
+  var first = board.firstElementChild; if (!first || !svg) return;
+  var ts = first.offsetWidth, R = PK.rows + 2, C = PK.cols + 2;
+  svg.setAttribute('viewBox', '0 0 ' + (C * ts) + ' ' + (R * ts));
+  svg.innerHTML = '<polyline points="' + path.map(function (p) { return ((p[1] + .5) * ts) + ',' + ((p[0] + .5) * ts); }).join(' ') + '"/>';
+}
+function pkReshuffle(auto) {
+  var vals = []; PK.grid.forEach(function (row) { row.forEach(function (v) { if (v !== -1) vals.push(v); }); });
+  var tries = 0;
+  do {
+    pkShuffleArr(vals); var i = 0;
+    for (var r = 1; r <= PK.rows; r++) for (var c = 1; c <= PK.cols; c++) if (PK.grid[r][c] !== -1) PK.grid[r][c] = vals[i++];
+    tries++;
+  } while (!pkFindMove() && tries < 60);
+  PK.sel = null; pkRender();
+  pkStatus(auto ? 'No moves left — tiles were shuffled.' : 'Tiles shuffled.');
+}
+function h0w1ePikaShuffle() {
+  if (PK.over || !PK.grid) return;
+  if (PK.shuffles <= 0) { pkStatus('No shuffles left.'); return; }
+  PK.shuffles--; pkReshuffle(false); pkHud();
+}
+function h0w1ePikaHint() {
+  if (PK.over || !PK.grid) return;
+  var m = pkFindMove(); if (!m) return;
+  m.forEach(function (p) { var t = pkTile(p.r, p.c); if (t) { t.classList.remove('hint'); void t.offsetWidth; t.classList.add('hint'); setTimeout(function () { t.classList.remove('hint'); }, 1700); } });
+}
+function pkMatch(a, b, path) {
+  PK.sel = null;
+  var ta = pkTile(a.r, a.c), tb = pkTile(b.r, b.c); ta.classList.add('matched'); tb.classList.add('matched');
+  pkDrawLine(path);
+  var now = Date.now(); PK.combo = (now - PK.last < 4000) ? PK.combo + 1 : 0; PK.last = now;
+  PK.score += 10 + Math.min(PK.combo, 5) * 5;
+  PK.grid[a.r][a.c] = -1; PK.grid[b.r][b.c] = -1;
+  var pa = ta.parentNode, pb = tb.parentNode;
+  setTimeout(function () {
+    ta.classList.add('gone'); tb.classList.add('gone');
+    document.getElementById('pkLines').innerHTML = '';
+    setTimeout(function () { pa.innerHTML = ''; pb.innerHTML = ''; }, 240);
+  }, 260);
+  pkHud();
+  if (pkRemaining() === 0) {
+    PK.over = true; PK.score += Math.floor(PK.left) * 2; pkHud();
+    setTimeout(function () { pkOverlay('<b>YOU WIN!</b><span>Score ' + PK.score + '</span><button type="button" class="gx-btn" onclick="h0w1ePikaNew()">PLAY AGAIN</button>'); }, 500);
+  } else if (!pkFindMove()) {
+    setTimeout(function () { pkReshuffle(true); }, 450);
+  } else if (PK.combo > 0) pkStatus('Combo x' + (PK.combo + 1) + '!');
+  else pkStatus('Nice match!');
+}
+document.getElementById('pkBoard')?.addEventListener('click', function (e) {
+  var tile = e.target.closest('.pk-tile'); if (!tile || PK.over) return;
+  var cell = tile.parentNode, r = Number(cell.dataset.r), c = Number(cell.dataset.c);
+  if (!PK.sel) { PK.sel = { r: r, c: c }; tile.classList.add('sel'); return; }
+  if (PK.sel.r === r && PK.sel.c === c) { tile.classList.remove('sel'); PK.sel = null; return; }
+  var a = PK.sel, b = { r: r, c: c }, prev = pkTile(a.r, a.c);
+  if (prev) prev.classList.remove('sel');
+  if (PK.grid[a.r][a.c] === PK.grid[r][c]) { var path = pkPath(a, b); if (path) { pkMatch(a, b, path); return; } }
+  tile.classList.add('shake'); setTimeout(function () { tile.classList.remove('shake'); }, 320);
+  PK.sel = { r: r, c: c }; tile.classList.add('sel'); pkStatus('Those two cannot be connected.');
+});
+</script>
 
 </body>
 </html>
