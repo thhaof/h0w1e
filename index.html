@@ -1409,13 +1409,10 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     <div
       class="bg-[#181922] p-8 rounded-2xl w-96 border border-gray-800 shadow-2xl view-transition"
     >
-      <h2 class="text-xl font-extrabold mb-1 text-center bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
-       H0W1E
-      </h2>
-
-      <p class="text-xs text-gray-400 text-center mb-6 tracking-wide uppercase font-medium">
-        LOGIN TO CONTINUE
-      </p>
+      <div class="flex flex-col items-center justify-center gap-3 mb-7">
+        <img src="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png" alt="H0W1E logo" class="w-16 h-16 object-contain drop-shadow-lg">
+        <h2 class="text-4xl font-black tracking-wider text-center leading-none bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">H0W1E</h2>
+      </div>
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <!-- Username -->
@@ -1540,6 +1537,12 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         id="targetPlaylistTarget"
         class="text-xs text-blue-400 font-semibold mb-4 truncate normal-case"
       ></p>
+
+      <div class="flex gap-2 mb-2">
+        <input id="addNewPlaylistName" type="text" maxlength="60" autocomplete="off" placeholder="New playlist name" onkeydown="if(event.key==='Enter'){event.preventDefault();h0w1eCreatePlaylistAndAdd();}" class="music-input flex-1">
+        <button id="addNewPlaylistBtn" type="button" onclick="h0w1eCreatePlaylistAndAdd()" class="px-3 py-2 bg-cyan-600 hover:bg-cyan-500 text-[10px] rounded-xl font-bold uppercase whitespace-nowrap disabled:opacity-50">+ CREATE &amp; ADD</button>
+      </div>
+      <p id="addNewPlaylistStatus" class="text-[10px] text-cyan-400 mb-3 min-h-[14px] normal-case" role="status"></p>
 
       <div
         id="playlistSelectList"
@@ -2374,6 +2377,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
         <!-- Play / Pause Button -->
         <button
+          id="mainPlayBtn"
           onclick="togglePlay()"
           class="w-11 h-11 rounded-full bg-gradient-to-tr from-cyan-500 to-sky-600 text-white flex items-center justify-center hover:scale-105 transition shadow-lg shadow-cyan-500/30 active:scale-95"
           title="PLAY / PAUSE"
@@ -5058,7 +5062,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         const artistLine = document.getElementById('groupDetailArtistLine');
         if (artistLine) {
           artistLine.classList.toggle('hidden', isArtist || !info?.artist);
-          artistLine.innerHTML = !isArtist && info?.artist ? `<span class="album-artist-dot"><i class="fa-solid fa-microphone-lines"></i></span><span class="keep-case">${escapeHTML([info.artist, info.producer].filter(Boolean).join(', '))}</span>` : '';
+          artistLine.innerHTML = !isArtist && info?.artist ? `<span class="album-artist-dot"><i class="fa-solid fa-microphone-lines"></i></span><span class="keep-case">${h0w1eArtistLinks(info)}</span>` : '';
         }
       }
       const groupCover = document.getElementById('groupDetailCover');
@@ -8962,8 +8966,6 @@ function chatSoundPreview(){
 }
 function chatSoundShouldPlay(roomId){
   if(chatSoundPrefs.mode==='off')return false;
-  // An open conversation doesn't need an audible alert for its own messages.
-  if(chatIsVisible()&&String(chatActiveId)===String(roomId))return false;
   return true;
 }
 function chatSoundNoteIncoming(roomId,senderId,createdAt){
@@ -10694,6 +10696,7 @@ function h0w1eShowGame(name) {
   var meta = H_GAMES.find(function (g) { return g.id === name; });
   var title = document.getElementById('gxTitle'); if (title && meta) title.textContent = meta.title;
   document.querySelector('main')?.scrollTo({ top: 0 });
+  h0w1eSyncBest().then(function () { if (h0w1eActiveGame === '2048' && h0w1e2048Board.length) h0w1eRender2048(); });
   if (name === '2048') { if (!h0w1e2048Board.length) h0w1eNew2048(); else h0w1eRender2048(); h0w1eLbLoad(); }
   if (name === 'wordle') h0w1eInitWordle();
   if (name === 'pikachu') { if (!PK.grid) h0w1ePikaNew(); h0w1eLbLoad('pikachu'); }
@@ -10761,6 +10764,7 @@ async function h0w1eLbSubmit(game) {
   if (game === 'pikachu' && best > cfg.best()) { try { localStorage.setItem('h0w1e-pika-best', String(best)); } catch (_) {} }
   if (best <= 0 || best <= cfg.last) return;
   cfg.last = best;
+  h0w1eSaveBestMeta();
   try {
     var cur = await supabaseClient.from('game_scores').select('score').eq('user_id', currentUser.id).eq('game', game).maybeSingle();
     if (cur.error) throw cur.error;
@@ -11049,7 +11053,7 @@ document.getElementById('pkBoard')?.addEventListener('click', function (e) {
 /* ---------- Artist / album names → "Go to" links ---------- */
 function h0w1eSongLinks(song, withAlbum) {
   var names = (song.artists && song.artists.length) ? song.artists : String(song.artistLine || song.mainartist || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
-  var a = names.map(function (n) { return '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(n) + '">' + haEscape(n) + '</span>'; }).join(', ');
+  var a = names.map(function (n) { return artistIndex.has(n) ? '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(n) + '">' + haEscape(n) + '</span>' : haEscape(n); }).join(', ');
   if (!withAlbum || !song.album) return a;
   return a + ' • <span class="go-link" data-go="album" data-name="' + encodeURIComponent(song.album) + '">' + haEscape(song.album) + '</span>';
 }
@@ -11057,7 +11061,9 @@ document.addEventListener('click', function (e) {
   var el = e.target.closest && e.target.closest('.go-link'); if (!el) return;
   e.preventDefault(); e.stopPropagation();
   var name = decodeURIComponent(el.dataset.name || ''); if (!name) return;
+  var fromBar = !!el.closest('#playerFooter, #queueSidebar');
   try { if (typeof isNowPlayingOpen === 'function' && isNowPlayingOpen()) setNowPlayingOpen(false); } catch (_) {}
+  h0w1eGoFlag = { fromBar: fromBar };
   openGroupDetail(el.dataset.go === 'album' ? 'album' : 'artist', name);
 }, true);
 try { if (currentQueue[currentSongIndex]) { var _s = currentQueue[currentSongIndex]; document.getElementById('currentArtist').innerHTML = h0w1eSongLinks(_s, true); } } catch (_) {}
@@ -11180,6 +11186,158 @@ function h0w1eVideoTabTitle() {
   }, true);
 })();
 try { if (h0w1eVideos.length) { renderVideosView(); } } catch (_) {}
+</script>
+
+
+<style id="h0w1e-rev9-styles">
+  /* Bottom bar Play button: same effects as the album Play button */
+  #mainPlayBtn{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,filter .2s ease}
+  #mainPlayBtn:hover{transform:scale(1.1)!important;filter:brightness(1.1);box-shadow:0 10px 24px -6px rgba(34,211,238,.8)!important}
+  #mainPlayBtn:active{transform:scale(.92)!important}
+  #mainPlayBtn.is-playing{animation:playBarPulse 2s ease-in-out infinite}
+  @keyframes playBarPulse{0%,100%{box-shadow:0 8px 20px -8px rgba(34,211,238,.7),0 0 0 0 rgba(34,211,238,.45)}50%{box-shadow:0 8px 20px -8px rgba(34,211,238,.7),0 0 0 10px rgba(34,211,238,0)}}
+  @media (prefers-reduced-motion:reduce){#mainPlayBtn.is-playing{animation:none}}
+</style>
+
+<script id="h0w1e-rev9-script">
+/* ---------- Artist links above the album cover ---------- */
+function h0w1eArtistLinks(info) {
+  var names = String(info.artist || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+  var out = names.map(function (n) { return artistIndex.has(n) ? '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(n) + '">' + haEscape(n) + '</span>' : haEscape(n); });
+  if (info.producer) out.push(haEscape(info.producer));
+  return out.join(', ');
+}
+
+/* ---------- Back returns to where you left off after a Go to Artist / Album ---------- */
+var h0w1eGoFlag = null, h0w1eGoStack = [], h0w1eRestoring = false;
+(function () {
+  var baseOpen = window.openGroupDetail, baseBack = window.goBackFromGroupDetail;
+  window.openGroupDetail = function (type, key) {
+    var flag = h0w1eGoFlag; h0w1eGoFlag = null;
+    var parent = viewFromVisibleDOM(), lenBefore = viewHistory.length, snap = null;
+    if (flag) {
+      var main = document.querySelector('main'), scroll = main ? main.scrollTop : 0;
+      if (flag.fromBar) snap = { kind: 'view', view: type === 'album' ? 'albums' : 'artists' };      // nothing to go back to: land on the list
+      else if (parent === 'group') snap = { kind: 'group', type: currentGroupDetailType, key: currentGroupKey, scroll: scroll };
+      else if (parent === 'playlist' && currentActivePlaylistId) snap = { kind: 'playlist', id: currentActivePlaylistId, scroll: scroll };
+      else snap = { kind: 'native' };
+    } else if (!h0w1eRestoring) h0w1eGoStack = [];
+    var r = baseOpen.apply(this, arguments);
+    if (snap) { snap.to = { type: type, key: key }; snap.pushed = viewHistory.length > lenBefore; h0w1eGoStack.push(snap); }
+    return r;
+  };
+  window.goBackFromGroupDetail = function () {
+    var top = h0w1eGoStack[h0w1eGoStack.length - 1];
+    if (!top || top.to.type !== currentGroupDetailType || top.to.key !== currentGroupKey) { h0w1eGoStack = []; return baseBack.apply(this, arguments); }
+    h0w1eGoStack.pop();
+    var main = document.querySelector('main');
+    var restoreScroll = function (y) { requestAnimationFrame(function () { requestAnimationFrame(function () { if (main) main.scrollTop = y; }); }); };
+    if (top.kind === 'native') return baseBack.apply(this, arguments);
+    if (top.kind === 'view') {
+      if (top.pushed) viewHistory.pop();
+      currentGroupDetailType = null;
+      switchView(top.view, { fromBack: true, restoreScroll: true });
+      return;
+    }
+    h0w1eRestoring = true;
+    try { if (top.kind === 'group') openGroupDetail(top.type, top.key); else openPlaylistDetail(top.id); }
+    finally { h0w1eRestoring = false; }
+    restoreScroll(top.scroll);
+  };
+})();
+
+/* ---------- Add to playlist: create a new playlist right there ---------- */
+async function h0w1eCreatePlaylistAndAdd() {
+  var input = document.getElementById('addNewPlaylistName'), btn = document.getElementById('addNewPlaylistBtn'), status = document.getElementById('addNewPlaylistStatus');
+  if (!input || !currentUser) { if (status) status.textContent = 'LOG IN TO CREATE A PLAYLIST.'; return; }
+  var name = input.value.trim(); if (!name) { if (status) status.textContent = 'ENTER A PLAYLIST NAME.'; return; }
+  if (!targetSongForPlaylist && !targetAlbumForPlaylist) return;
+  btn.disabled = true; status.textContent = '';
+  var created = await supabaseClient.from('playlists').insert({ user_id: currentUser.id, name: name }).select('id, name, created_at').single();
+  if (created.error) { status.textContent = 'COULD NOT CREATE THE PLAYLIST.'; btn.disabled = false; return; }
+  var entry = { id: created.data.id, name: created.data.name, songIds: [], isPublic: false };
+  playlists.push(entry);
+  var toAdd = targetSongForPlaylist ? [targetSongForPlaylist] : songs.filter(function (s) { return s.album === targetAlbumForPlaylist; });
+  var added = await supabaseClient.from('playlist_songs').insert(toAdd.map(function (s) { return { playlist_id: entry.id, song_id: String(s.id) }; }));
+  if (added.error) status.textContent = 'PLAYLIST CREATED, BUT THE MUSIC COULD NOT BE ADDED.';
+  else { entry.songIds.push.apply(entry.songIds, toAdd.map(function (s) { return s.id; })); status.textContent = 'Created "' + name + '" and added ' + (targetSongForPlaylist ? 'the song' : 'the album') + '.'; }
+  renderSidebarPlaylists();
+  if (targetSongForPlaylist) renderPlaylistSelection('song', targetSongForPlaylist.id); else renderPlaylistSelection('album', toAdd.map(function (s) { return s.id; }));
+  input.value = ''; btn.disabled = false;
+}
+
+/* ---------- Bottom Play button pulses while music plays ---------- */
+(function () {
+  var btn = document.getElementById('mainPlayBtn'); if (!btn) return;
+  var sync = function () { btn.classList.toggle('is-playing', !audio.paused && !audio.ended); };
+  ['play', 'pause', 'ended', 'emptied'].forEach(function (ev) { audio.addEventListener(ev, sync); });
+  sync();
+})();
+
+/* ---------- Game best scores follow the account (survive new deployments / other domains) ---------- */
+var h0w1eMetaWritten = '';
+function h0w1eSaveBestMeta() {
+  try {
+    var a = Number(localStorage.getItem(H0W1E_2048_BEST_KEY) || 0), p = Number(localStorage.getItem('h0w1e-pika-best') || 0);
+    a = Math.max(a, h0w1e2048Score || 0); p = Math.max(p, PK.score || 0);
+    var v = a + '|' + p; if (v === h0w1eMetaWritten) return; h0w1eMetaWritten = v;
+    Promise.resolve(supabaseClient.auth.updateUser({ data: { gameBest: { '2048': a, pikachu: p } } })).catch(function () {});
+  } catch (_) {}
+}
+var h0w1eBestSyncedFor = null;
+async function h0w1eSyncBest() {
+  if (!currentUser?.id || h0w1eBestSyncedFor === currentUser.id) return;
+  h0w1eBestSyncedFor = currentUser.id;
+  var server = { '2048': 0, pikachu: 0 };
+  try {
+    var u = await supabaseClient.auth.getUser(), gb = u?.data?.user?.user_metadata?.gameBest || {};
+    server['2048'] = Number(gb['2048'] || 0); server.pikachu = Number(gb.pikachu || 0);
+  } catch (_) {}
+  try {
+    var r = await supabaseClient.from('game_scores').select('game,score').eq('user_id', currentUser.id);
+    (r.data || []).forEach(function (row) { if (row.game in server) server[row.game] = Math.max(server[row.game], Number(row.score) || 0); });
+  } catch (_) {}
+  [['2048', H0W1E_2048_BEST_KEY], ['pikachu', 'h0w1e-pika-best']].forEach(function (pair) {
+    try {
+      var local = Number(localStorage.getItem(pair[1]) || 0);
+      if (server[pair[0]] > local) localStorage.setItem(pair[1], String(server[pair[0]]));
+      H_LB[pair[0]].last = Math.max(H_LB[pair[0]].last, server[pair[0]]);
+    } catch (_) {}
+  });
+  h0w1eMetaWritten = server['2048'] + '|' + server.pikachu;
+  if (typeof h0w1eSaveBestMeta === 'function') { var a = Number(localStorage.getItem(H0W1E_2048_BEST_KEY) || 0), p = Number(localStorage.getItem('h0w1e-pika-best') || 0); if (a > server['2048'] || p > server.pikachu) { h0w1eMetaWritten = ''; h0w1eSaveBestMeta(); } }
+}
+window.addEventListener('focus', function () { h0w1eBestSyncedFor = null; });
+
+/* ---------- Videos: Back returns to where the video was picked ---------- */
+var h0w1eVideoOrigin = null;
+(function () {
+  var baseOpen = window.openH0wieVideo, baseReturn = window.h0w1eReturnToVideoLibrary;
+  window.openH0wieVideo = function (id) {
+    var panel = document.getElementById('videoPlayerPanel');
+    if (!panel || panel.classList.contains('hidden')) {
+      var main = document.querySelector('main');
+      h0w1eVideoOrigin = { view: viewFromVisibleDOM(), scroll: main ? main.scrollTop : 0, cat: h0w1eVideoCategory };
+    }
+    return baseOpen.apply(this, arguments);
+  };
+  window.h0w1eReturnToVideoLibrary = function () {
+    var o = h0w1eVideoOrigin; h0w1eVideoOrigin = null;
+    var main = document.querySelector('main');
+    if (o && o.view && o.view !== 'videos' && viewHistory.length) {
+      closeH0wieVideo();
+      goBack();                                  // back to Home / Search / … with its scroll position
+      return;
+    }
+    var r = baseReturn.apply(this, arguments);
+    if (o) {
+      h0w1eVideoCategory = o.cat || null;
+      try { renderVideosView(); } catch (_) {}
+      setTimeout(function () { if (main) main.scrollTo({ top: o.scroll, behavior: 'auto' }); }, 30);
+    }
+    return r;
+  };
+})();
 </script>
 
 </body>
