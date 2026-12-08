@@ -2034,28 +2034,50 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
                 </aside>
               </section>
               <section id="pikachuPanel" class="gx-panel gx-pika hidden">
-                <div class="gx-main">
-                  <div class="gx-head">
-                    <div class="h0w1e-score-wrap"><span>LEVEL <b id="pkLevel">1</b></span><span>SCORE <b id="pkScore">0</b></span><span>TIME <b id="pkTime">10:00</b></span></div>
-                    <div class="gx-actions"><button type="button" class="gx-btn gx-lb-toggle" onclick="document.getElementById('pikachuPanel').classList.add('show-lb')" aria-label="Leaderboard"><i class="fa-solid fa-ranking-star"></i></button><button id="pkHintBtn" type="button" class="gx-btn" onclick="h0w1ePikaHint()" title="Hints left for the whole game"><b class="gx-count" id="pkHintCount">3</b> HINTS</button><button id="pkShuffleBtn" type="button" class="gx-btn" onclick="h0w1ePikaShuffle()" title="Shuffles left for the whole game"><b class="gx-count" id="pkShuffleCount">10</b> SHUFFLES</button><button type="button" class="gx-btn" onclick="h0w1ePikaNew()"><i class="fa-solid fa-rotate-right"></i> NEW GAME</button></div>
+                <aside class="gx-left" aria-label="Pikachu controls">
+                  <div class="gx-stats">
+                    <div class="gx-stat"><small>LEVEL</small><b id="pkLevel">1</b></div>
+                    <div class="gx-stat"><small>SCORE</small><b id="pkScore">0</b></div>
+                    <div class="gx-stat"><small>TIME</small><b id="pkTime">10:00</b></div>
                   </div>
+                  <div class="gx-controls">
+                    <button id="pkPauseBtn" type="button" class="gx-btn" onclick="h0w1ePikaTogglePause()"><i class="fa-solid fa-pause"></i> <span>PAUSE</span></button>
+                    <button id="pkHintBtn" type="button" class="gx-btn" onclick="h0w1ePikaHint()" title="Hints left for the whole game"><b class="gx-count" id="pkHintCount">3</b> HINTS</button>
+                    <button id="pkShuffleBtn" type="button" class="gx-btn" onclick="h0w1ePikaShuffle()" title="Shuffles left for the whole game"><b class="gx-count" id="pkShuffleCount">10</b> SHUFFLES</button>
+                    <button type="button" class="gx-btn" onclick="h0w1ePikaNew()"><i class="fa-solid fa-rotate-right"></i> NEW GAME</button>
+                    <button type="button" class="gx-btn gx-lb-toggle" onclick="document.getElementById('pikachuPanel').classList.add('show-lb')" aria-label="Leaderboard"><i class="fa-solid fa-ranking-star"></i></button>
+                  </div>
+                </aside>
+                <div class="gx-main">
                   <div class="pk-timebar"><i id="pkTimeFill"></i></div>
                   <div class="gx-board-slot"><div id="pkWrap" class="pk-wrap"><div id="pkBoard" class="pk-board"></div><svg id="pkLines" class="pk-lines" aria-hidden="true"></svg><div id="pkOverlay" class="pk-overlay hidden"></div></div></div>
                   <p id="pikaStatus" class="h0w1e-game-status">Match two identical tiles connected by up to 2 turns.</p>
                 </div>
-                <aside class="gx-side" aria-label="Pikachu leaderboard">
+                <aside class="gx-side" aria-label="pikachu leaderboard">
                   <h3><i class="fa-solid fa-ranking-star"></i> LEADERBOARD <button type="button" class="gx-lb-close" onclick="document.getElementById('pikachuPanel').classList.remove('show-lb')" aria-label="Close leaderboard">✕</button></h3>
                   <ol id="pikachuLbList" class="gx-lb"></ol>
                   <p id="pikachuLbNote" class="gx-lb-note"></p>
                 </aside>
               </section>
               <section id="wordlePanel" class="gx-panel gx-wordle hidden">
-                <div class="gx-main">
-                  <div class="gx-head"><div></div><button type="button" class="gx-btn" onclick="h0w1eResetWordle()"><i class="fa-solid fa-rotate-right"></i> NEW WORD</button></div>
-                  <div class="gx-board-slot gx-wordle-slot"><div id="wordleBoard" class="h0w1e-wordle-board" aria-label="Wordle board"></div></div>
+                <aside class="gx-left gx-keys" aria-label="Wordle keyboard">
+                  <div class="gx-stats gx-stats-row">
+                    <div class="gx-stat"><small>SCORE</small><b id="wordleScore">0</b></div>
+                    <div class="gx-stat"><small>SOLVED</small><b id="wordleSolved">0</b></div>
+                  </div>
                   <p id="wordleStatus" class="h0w1e-game-status" aria-live="polite">Type a 5-letter word.</p>
                   <div id="wordleKeyboard" class="h0w1e-wordle-keyboard" aria-label="Wordle keyboard"></div>
-                </div>
+                  <div class="gx-controls gx-controls-row">
+                    <button type="button" class="gx-btn" onclick="h0w1eResetWordle()"><i class="fa-solid fa-rotate-right"></i> NEW WORD</button>
+                    <button type="button" class="gx-btn gx-lb-toggle" onclick="document.getElementById('wordlePanel').classList.add('show-lb')" aria-label="Leaderboard"><i class="fa-solid fa-ranking-star"></i></button>
+                  </div>
+                </aside>
+                <div class="gx-main"><div class="gx-board-slot gx-wordle-slot"><div id="wordleBoard" class="h0w1e-wordle-board" aria-label="Wordle board"></div></div></div>
+                <aside class="gx-side" aria-label="wordle leaderboard">
+                  <h3><i class="fa-solid fa-ranking-star"></i> LEADERBOARD <button type="button" class="gx-lb-close" onclick="document.getElementById('wordlePanel').classList.remove('show-lb')" aria-label="Close leaderboard">✕</button></h3>
+                  <ol id="wordleLbList" class="gx-lb"></ol>
+                  <p id="wordleLbNote" class="gx-lb-note"></p>
+                </aside>
               </section>
             </div>
           </div>
@@ -10686,7 +10708,7 @@ function h0w1eShowGame(name) {
   h0w1eActiveGame = name || null;
   PK.running = name === 'pikachu';
   if (!name) {
-    h0w1eLbSubmit('2048'); h0w1eLbSubmit('pikachu');
+    h0w1ePikaAutoPause(); h0w1eLbSubmit('2048'); h0w1eLbSubmit('pikachu'); h0w1eLbSubmit('wordle');
     play.classList.add('hidden'); hub.classList.remove('hidden'); h0w1eRenderGamesHub();
     return;
   }
@@ -10698,8 +10720,8 @@ function h0w1eShowGame(name) {
   document.querySelector('main')?.scrollTo({ top: 0 });
   h0w1eSyncBest().then(function () { if (h0w1eActiveGame === '2048' && h0w1e2048Board.length) h0w1eRender2048(); });
   if (name === '2048') { if (!h0w1e2048Board.length) h0w1eNew2048(); else h0w1eRender2048(); h0w1eLbLoad(); }
-  if (name === 'wordle') h0w1eInitWordle();
-  if (name === 'pikachu') { if (!PK.grid) h0w1ePikaNew(); h0w1eLbLoad('pikachu'); }
+  if (name === 'wordle') { h0w1eInitWordle(); h0w1eLbLoad('wordle'); }
+  if (name === 'pikachu') { h0w1ePikaEnter(); h0w1eLbLoad('pikachu'); }
   requestAnimationFrame(function () { h0w1eFitGames(); setTimeout(h0w1eFitGames, 140); });
 }
 function h0w1eRenderGames() { h0w1eShowGame(null); }
@@ -10710,20 +10732,33 @@ function h0w1eFitGames() {
   var main = document.querySelector('main'), footer = document.getElementById('playerFooter');
   var cs = getComputedStyle(main);
   var contentTop = main.getBoundingClientRect().top + (parseFloat(cs.paddingTop) || 0);
-  var bottom = footer && footer.offsetParent !== null ? footer.getBoundingClientRect().top : window.innerHeight;
+  var fr = footer && getComputedStyle(footer).display !== 'none' ? footer.getBoundingClientRect() : null;
+  var bottom = fr && fr.height > 0 ? fr.top : window.innerHeight;
   var h = Math.max(340, Math.floor(Math.min(bottom, window.innerHeight) - contentTop - (parseFloat(cs.paddingBottom) || 0)));
   play.style.setProperty('--gx-h', h + 'px');
   var stage = document.getElementById('gxStage'); if (!stage) return;
   var sw = stage.clientWidth, sh = stage.clientHeight;
+  var wide = sw >= 900, lb = wide ? 270 : 0, lbP = wide ? 224 : 0;
   var touchPad = window.matchMedia('(hover:none),(pointer:coarse)').matches ? 112 : 0;
-  var lb = sw >= 900 ? 280 : 0;
-  var b = Math.max(200, Math.floor(Math.min(sw - lb - 64, sh - 32 - 56 - 28 - 24 - touchPad)));
-  play.style.setProperty('--gx-board', b + 'px');
-  var ts = Math.floor(Math.min((sw - lb - 40) / 18, (sh - 32 - 56 - 16 - 30 - 30) / 11));
-  play.style.setProperty('--pk-ts', Math.max(24, Math.min(66, ts)) + 'px');
-  var kh = Math.max(32, Math.min(46, Math.floor(sh * 0.07)));
-  var cell = Math.floor((sh - 32 - 52 - 30 - (3 * kh + 12) - 40 - 30) / 6);
-  play.style.setProperty('--wd-cell', Math.max(30, Math.min(58, cell)) + 'px');
+  // 2048
+  var b2048 = Math.max(200, Math.floor(Math.min(sw - lb - 64, sh - 32 - 56 - 28 - 24 - touchPad)));
+  play.style.setProperty('--gx-board', b2048 + 'px');
+  // Pikachu: controls on the left (or on top when narrow); tiles as large as the frame allows
+  var pkW = sw - (wide ? 150 + lbP + 28 + 28 : 24), pkH = sh - 76 - (wide ? 0 : 120);
+  var ts = Math.floor(Math.min(pkW / (PK.cols + .5), pkH / (PK.rows + .5)));
+  play.style.setProperty('--pk-ts', Math.max(26, Math.min(100, ts)) + 'px');
+  // Wordle: keyboard on the left, big board in the middle, leaderboard on the right
+  var kh, cell;
+  if (wide) {
+    var keysW = Math.min(460, Math.max(300, sw * 0.30));
+    kh = Math.max(40, Math.min(58, Math.floor(sh * 0.08)));
+    var availW = sw - keysW - lbP - 28 - 28, availH = sh - 40;
+    cell = Math.min(Math.floor((availH - 30) / 6), Math.floor((availW - 24) / 5));
+  } else {
+    kh = Math.max(32, Math.min(44, Math.floor(sh * 0.065)));
+    cell = Math.min(Math.floor((sh - 32 - (3 * kh + 12) - 90 - 30) / 6), Math.floor((sw - 24 - 24) / 5));
+  }
+  play.style.setProperty('--wd-cell', Math.max(36, Math.min(110, cell)) + 'px');
   play.style.setProperty('--wd-key', kh + 'px');
 }
 window.addEventListener('resize', function () { requestAnimationFrame(h0w1eFitGames); });
@@ -10781,16 +10816,28 @@ function h0w1eLbSchedule(immediate, game) {
   clearTimeout(cfg.timer);
   cfg.timer = setTimeout(function () { h0w1eLbSubmit(game); }, immediate ? 200 : 5000);
 }
-window.addEventListener('pagehide', function () { h0w1eLbSubmit('2048'); h0w1eLbSubmit('pikachu'); });
+window.addEventListener('pagehide', function () { h0w1eLbSubmit('2048'); h0w1eLbSubmit('pikachu'); h0w1eLbSubmit('wordle'); });
 
 /* ---------- Pikachu Classic ---------- */
-// Optional: host your own tile artwork as 01.png … 36.png and put its folder URL here. Emoji creatures are used otherwise.
+// Optional: host the 36 sprites (01.png … 36.png) on R2 and put the folder URL here. The built-in sprite sheet is used otherwise.
 var H0W1E_PIKA_SPRITE_BASE = '';
-var PK_EMOJI = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐦','🐤','🦆','🦉','🦇','🐺','🐗','🐴','🦄','🐝','🐛','🦋','🐌','🐞','🐢','🐍','🐙','🦀','🐠'];
-var PK_GRAVITY = ['none', 'down', 'up', 'left', 'right'];
-var PK = { rows: 9, cols: 16, level: 1, grid: null, ids: null, tiles: new Map(), nextId: 1, sel: null, score: 0, hints: 3, shuffles: 10, total: 600, left: 600, timer: null, over: false, last: 0, combo: 0, running: false, busy: false };
-function pkGravity() { return PK_GRAVITY[(PK.level - 1) % 5]; }
-function pkGravityLabel() { return { none: '', down: ' ↓', up: ' ↑', left: ' ←', right: ' →' }[pkGravity()]; }
+var PK_MODES = [
+  { name: 'Tiles stay where they are', arrow: '', groups: [] },
+  { name: 'Tiles drop DOWN', arrow: ' ↓', groups: [{ dir: 'down', area: 'all' }] },
+  { name: 'Tiles rise UP', arrow: ' ↑', groups: [{ dir: 'up', area: 'all' }] },
+  { name: 'Tiles slide LEFT', arrow: ' ←', groups: [{ dir: 'left', area: 'all' }] },
+  { name: 'Tiles slide RIGHT', arrow: ' →', groups: [{ dir: 'right', area: 'all' }] },
+  { name: 'Board splits LEFT / RIGHT', arrow: ' ←|→', groups: [{ dir: 'left', area: 'L' }, { dir: 'right', area: 'R' }] },
+  { name: 'Tiles gather in the CENTER (sideways)', arrow: ' →|←', groups: [{ dir: 'right', area: 'L' }, { dir: 'left', area: 'R' }] },
+  { name: 'Board splits UP / DOWN', arrow: ' ↑|↓', groups: [{ dir: 'up', area: 'T' }, { dir: 'down', area: 'B' }] },
+  { name: 'Tiles gather in the CENTER (vertical)', arrow: ' ↓|↑', groups: [{ dir: 'down', area: 'T' }, { dir: 'up', area: 'B' }] }
+];
+var PK = { rows: 9, cols: 16, level: 1, grid: null, ids: null, tiles: new Map(), nextId: 1, sel: null, score: 0, levelStartScore: 0, hints: 3, shuffles: 10, total: 600, left: 600, timer: null, over: false, paused: false, pending: null, last: 0, combo: 0, running: false, busy: false };
+function pkMode(level) { return PK_MODES[((level || PK.level) - 1) % PK_MODES.length]; }
+function pkArea(a) {
+  var R = PK.rows, C = PK.cols, hc = C / 2, hr = Math.floor(R / 2);
+  return { all: [1, R, 1, C], L: [1, R, 1, hc], R: [1, R, hc + 1, C], T: [1, hr, 1, C], B: [hr + 1, R, 1, C] }[a];
+}
 function pkShuffleArr(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function pkEmptyGrid(fill) { var R = PK.rows + 2, C = PK.cols + 2; return Array.from({ length: R }, function () { return Array(C).fill(fill); }); }
 function pkRemaining() { var n = 0; PK.grid.forEach(function (row) { row.forEach(function (v) { if (v !== -1) n++; }); }); return n; }
@@ -10829,14 +10876,13 @@ function pkFindMove() {
   return found;
 }
 function pkFace(type) {
-  if (H0W1E_PIKA_SPRITE_BASE) return '<img src="' + H0W1E_PIKA_SPRITE_BASE.replace(/\/+$/, '') + '/' + String(type + 1).padStart(2, '0') + '.png" alt="" draggable="false" onerror="this.replaceWith(document.createTextNode(\'' + PK_EMOJI[type] + '\'))">';
-  return PK_EMOJI[type];
+  if (H0W1E_PIKA_SPRITE_BASE) return '<img class="pk-img" src="' + H0W1E_PIKA_SPRITE_BASE.replace(/\/+$/, '') + '/' + String(type + 1).padStart(2, '0') + '.png" alt="" draggable="false">';
+  return '<span class="pk-sprite" style="--sx:' + (type % 6) + ';--sy:' + Math.floor(type / 6) + '"></span>';
 }
 function pkPlace(t) { t.el.style.setProperty('--r', t.r); t.el.style.setProperty('--c', t.c); }
 function pkSizeBoard() {
-  var wrap = document.getElementById('pkWrap'), board = document.getElementById('pkBoard'); if (!wrap || !board) return;
-  var R = PK.rows + 2, C = PK.cols + 2;
-  wrap.style.width = 'calc(var(--pk-ts,48px)*' + C + ')'; wrap.style.height = 'calc(var(--pk-ts,48px)*' + R + ')';
+  var wrap = document.getElementById('pkWrap'); if (!wrap) return;
+  wrap.style.width = 'calc(var(--pk-ts,48px)*' + (PK.cols + .5) + ')'; wrap.style.height = 'calc(var(--pk-ts,48px)*' + (PK.rows + .5) + ')';
 }
 function pkRender() {
   var board = document.getElementById('pkBoard'); if (!board) return;
@@ -10852,24 +10898,81 @@ function pkRender() {
 }
 function pkHud() {
   var s = function (id, t) { var e = document.getElementById(id); if (e) e.textContent = t; };
-  s('pkScore', String(PK.score)); s('pkLevel', PK.level + pkGravityLabel());
+  s('pkScore', String(PK.score)); s('pkLevel', PK.level + pkMode().arrow);
   s('pkHintCount', String(PK.hints)); s('pkShuffleCount', String(PK.shuffles));
   var hb = document.getElementById('pkHintBtn'), sb = document.getElementById('pkShuffleBtn');
   if (hb) hb.disabled = PK.hints <= 0; if (sb) sb.disabled = PK.shuffles <= 0;
   var m = Math.max(0, Math.ceil(PK.left)); s('pkTime', Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'));
   var f = document.getElementById('pkTimeFill');
   if (f) { var p = Math.max(0, PK.left / PK.total * 100); f.style.width = p + '%'; f.className = p < 15 ? 'danger' : p < 35 ? 'warn' : ''; }
+  var pb = document.getElementById('pkPauseBtn');
+  if (pb) { pb.querySelector('span').textContent = PK.paused ? 'RESUME' : 'PAUSE'; pb.querySelector('i').className = 'fa-solid ' + (PK.paused ? 'fa-play' : 'fa-pause'); }
   var best = 0; try { best = Number(localStorage.getItem('h0w1e-pika-best') || 0); } catch (_) {}
   if (PK.score > best) { try { localStorage.setItem('h0w1e-pika-best', String(PK.score)); } catch (_) {} h0w1eLbSchedule(false, 'pikachu'); }
 }
 function pkStatus(t) { var e = document.getElementById('pikaStatus'); if (e) e.textContent = t; }
 function pkOverlay(html) { var o = document.getElementById('pkOverlay'); if (!o) return; if (!html) { o.classList.add('hidden'); o.innerHTML = ''; return; } o.innerHTML = html; o.classList.remove('hidden'); }
+function pkPauseOverlay(title, note) {
+  pkOverlay('<b>' + title + '</b><span>' + note + '</span><button type="button" class="gx-btn" onclick="h0w1ePikaTogglePause()"><i class="fa-solid fa-play"></i> RESUME</button>');
+}
+
+/* progress: saved per account (game_progress table) with a local copy as fallback */
+function pkProgKey() { return 'h0w1e-pika-progress-' + (currentUser?.id || 'guest'); }
+function pkSnapshot() {
+  var pend = PK.pending, inner = null;
+  if (PK.grid && !pend) inner = PK.grid.slice(1, PK.rows + 1).map(function (r) { return r.slice(1, PK.cols + 1); });
+  return { v: 1, level: PK.level, score: pend === 'retry' ? PK.levelStartScore : PK.score, levelStartScore: PK.levelStartScore, hints: PK.hints, shuffles: PK.shuffles, left: pend ? PK.total : Math.ceil(PK.left), grid: inner, savedAt: Date.now() };
+}
+var pkSaveTimer = null;
+function pkSaveProgress(now) {
+  if (!PK.grid) return;
+  try { localStorage.setItem(pkProgKey(), JSON.stringify(pkSnapshot())); } catch (_) {}
+  if (!currentUser?.id) return;
+  clearTimeout(pkSaveTimer);
+  var send = async function () {
+    try { await supabaseClient.from('game_progress').upsert({ user_id: currentUser.id, game: 'pikachu', state: pkSnapshot(), updated_at: new Date().toISOString() }, { onConflict: 'user_id,game' }); } catch (_) {}
+  };
+  if (now) send(); else pkSaveTimer = setTimeout(send, 2500);
+}
+async function pkLoadProgress() {
+  var local = null, remote = null;
+  try { local = JSON.parse(localStorage.getItem(pkProgKey()) || 'null'); } catch (_) {}
+  if (currentUser?.id) {
+    try { var r = await supabaseClient.from('game_progress').select('state').eq('user_id', currentUser.id).eq('game', 'pikachu').maybeSingle(); if (!r.error && r.data) remote = r.data.state; } catch (_) {}
+  }
+  var best = null;
+  [local, remote].forEach(function (s) { if (s && s.v === 1 && (!best || (s.savedAt || 0) > (best.savedAt || 0))) best = s; });
+  return best;
+}
+function pkValidSnapshot(s) {
+  if (!s || !(s.level >= 1)) return false;
+  if (s.grid === null) return true;
+  return Array.isArray(s.grid) && s.grid.length === PK.rows && s.grid.every(function (row) { return Array.isArray(row) && row.length === PK.cols && row.every(function (v) { return Number.isInteger(v) && v >= -1 && v < 36; }); });
+}
+async function h0w1ePikaEnter() {
+  if (PK.grid) { pkHud(); return; }
+  pkStatus('Loading your progress…');
+  var snap = await pkLoadProgress();
+  if (!snap || !pkValidSnapshot(snap)) { h0w1ePikaNew(); return; }
+  PK.level = snap.level; PK.score = snap.score || 0; PK.levelStartScore = snap.levelStartScore != null ? snap.levelStartScore : PK.score;
+  PK.hints = snap.hints != null ? snap.hints : 3; PK.shuffles = snap.shuffles != null ? snap.shuffles : 10;
+  if (!snap.grid) { pkStartLevel(); return; }
+  PK.grid = pkEmptyGrid(-1);
+  for (var r = 0; r < PK.rows; r++) for (var c = 0; c < PK.cols; c++) PK.grid[r + 1][c + 1] = snap.grid[r][c];
+  PK.left = Math.min(PK.total, Math.max(1, snap.left || PK.total)); PK.over = false; PK.sel = null; PK.pending = null; PK.paused = true; PK.combo = 0; PK.last = 0;
+  pkRender(); pkHud();
+  pkPauseOverlay('WELCOME BACK', 'Level ' + PK.level + ' · Score ' + PK.score + ' — your progress was saved.');
+  pkStatus('Level ' + PK.level + ' — ' + pkMode().name + '.');
+  clearInterval(PK.timer); PK.timer = setInterval(pkTick, 250);
+  requestAnimationFrame(h0w1eFitGames);
+}
+
 function pkTick() {
-  if (!PK.running || PK.over || !PK.grid) return;
+  if (!PK.running || PK.paused || PK.over || !PK.grid) return;
   PK.left -= 0.25;
   if (PK.left <= 0) {
-    PK.left = 0; PK.over = true; pkHud();
-    pkOverlay('<b>TIME\'S UP</b><span>Level ' + PK.level + ' · Score ' + PK.score + '</span><button type="button" class="gx-btn" onclick="h0w1ePikaNew()">NEW GAME</button>');
+    PK.left = 0; PK.over = true; PK.pending = 'retry'; pkHud(); pkSaveProgress(true);
+    pkOverlay('<b>TIME\'S UP</b><span>Level ' + PK.level + ' · Score ' + PK.score + '</span><div class="pk-ov-actions"><button type="button" class="gx-btn" onclick="h0w1ePikaRetry()">RETRY LEVEL ' + PK.level + '</button><button type="button" class="gx-btn" onclick="h0w1ePikaNew()">NEW GAME</button></div>');
     h0w1eLbSubmit('pikachu');
   } else pkHud();
 }
@@ -10881,25 +10984,45 @@ function pkStartLevel() {
     for (var r = 1; r <= PK.rows; r++) for (var c = 1; c <= PK.cols; c++) PK.grid[r][c] = types[i++];
     tries++;
   } while (!pkFindMove() && tries < 60);
-  PK.left = PK.total; PK.over = false; PK.sel = null; PK.combo = 0; PK.last = 0; PK.busy = false;
+  PK.left = PK.total; PK.over = false; PK.paused = false; PK.pending = null; PK.sel = null; PK.combo = 0; PK.last = 0; PK.busy = false; PK.levelStartScore = PK.score;
   pkOverlay(''); pkRender(); pkHud();
-  var g = pkGravity();
-  pkStatus(g === 'none' ? 'Level ' + PK.level + ' — match two identical tiles connected by up to 2 turns.' : 'Level ' + PK.level + ' — tiles slide ' + g.toUpperCase() + ' after every match.');
+  pkStatus('Level ' + PK.level + ' — ' + pkMode().name + '.');
   clearInterval(PK.timer); PK.timer = setInterval(pkTick, 250);
+  pkSaveProgress(true);
   requestAnimationFrame(h0w1eFitGames);
 }
 function h0w1ePikaNew() {
   h0w1eLbSubmit('pikachu');
-  PK.level = 1; PK.score = 0; PK.hints = 3; PK.shuffles = 10; H_LB.pikachu.last = Math.max(H_LB.pikachu.last, 0);
+  PK.level = 1; PK.score = 0; PK.hints = 3; PK.shuffles = 10;
   pkStartLevel();
 }
-function h0w1ePikaNextLevel() { PK.level++; PK.shuffles++; pkStartLevel(); }
+function h0w1ePikaRetry() { PK.score = PK.levelStartScore; pkStartLevel(); }
+function h0w1ePikaNextLevel() { pkStartLevel(); }
+function h0w1ePikaTogglePause() {
+  if (PK.over || !PK.grid) return;
+  PK.paused = !PK.paused;
+  if (PK.paused) { pkPauseOverlay('PAUSED', 'Time is stopped and the tiles are hidden.'); pkSaveProgress(true); }
+  else pkOverlay('');
+  pkHud();
+}
+function h0w1ePikaAutoPause() {
+  if (!PK.grid || PK.over || PK.paused) return;
+  PK.paused = true; pkPauseOverlay('PAUSED', 'Time is stopped and the tiles are hidden.'); pkHud(); pkSaveProgress(true);
+}
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) return;
+  if (h0w1eActiveGame === 'pikachu') h0w1ePikaAutoPause(); else pkSaveProgress(true);
+});
+window.addEventListener('pagehide', function () { pkSaveProgress(true); });
+
 function pkDrawLine(path) {
   var board = document.getElementById('pkBoard'), svg = document.getElementById('pkLines');
   var first = board.firstElementChild; if (!svg) return;
-  var ts = first ? first.offsetWidth : 40, R = PK.rows + 2, C = PK.cols + 2;
-  svg.setAttribute('viewBox', '0 0 ' + (C * ts) + ' ' + (R * ts));
-  svg.innerHTML = '<polyline points="' + path.map(function (p) { return ((p[1] + .5) * ts) + ',' + ((p[0] + .5) * ts); }).join(' ') + '"/>';
+  var ts = first ? first.offsetWidth : 40;
+  var X = function (c) { return (c === 0 ? .125 : c === PK.cols + 1 ? PK.cols + .375 : c - .25) * ts; };
+  var Y = function (r) { return (r === 0 ? .125 : r === PK.rows + 1 ? PK.rows + .375 : r - .25) * ts; };
+  svg.setAttribute('viewBox', '0 0 ' + ((PK.cols + .5) * ts) + ' ' + ((PK.rows + .5) * ts));
+  svg.innerHTML = '<polyline points="' + path.map(function (p) { return X(p[1]) + ',' + Y(p[0]); }).join(' ') + '"/>';
 }
 function pkReshuffle(auto) {
   var items = []; PK.tiles.forEach(function (t) { if (!t.gone) items.push(t); });
@@ -10914,35 +11037,43 @@ function pkReshuffle(auto) {
   pkStatus(auto ? 'No moves left — tiles were shuffled.' : 'Tiles shuffled.');
 }
 function h0w1ePikaShuffle() {
-  if (PK.over || !PK.grid || PK.busy) return;
+  if (PK.over || PK.paused || !PK.grid || PK.busy) return;
   if (PK.shuffles <= 0) { pkStatus('No shuffles left.'); return; }
-  PK.shuffles--; pkReshuffle(false); pkHud();
+  PK.shuffles--; pkReshuffle(false); pkHud(); pkSaveProgress(false);
 }
 function h0w1ePikaHint() {
-  if (PK.over || !PK.grid) return;
+  if (PK.over || PK.paused || !PK.grid) return;
   if (PK.hints <= 0) { pkStatus('No hints left.'); return; }
   var m = pkFindMove(); if (!m) return;
-  PK.hints--; pkHud();
+  PK.hints--; pkHud(); pkSaveProgress(false);
   m.forEach(function (p) { var t = PK.tiles.get(PK.ids[p.r][p.c]); if (t) { t.el.classList.remove('hint'); void t.el.offsetWidth; t.el.classList.add('hint'); setTimeout(function () { t.el.classList.remove('hint'); }, 1700); } });
 }
-function pkApplyGravity() {
-  var dir = pkGravity(); if (dir === 'none') return false;
-  var R = PK.rows, C = PK.cols, moved = false;
-  var lines = (dir === 'down' || dir === 'up') ? C : R;
-  for (var n = 1; n <= lines; n++) {
-    var cells = [];
-    for (var i = 1; i <= ((dir === 'down' || dir === 'up') ? R : C); i++) cells.push((dir === 'down' || dir === 'up') ? [i, n] : [n, i]);
-    var seq = (dir === 'down' || dir === 'right') ? cells.slice().reverse() : cells;   // order from the target edge
+function pkCompact(dir, area) {
+  var a = pkArea(area), r1 = a[0], r2 = a[1], c1 = a[2], c2 = a[3], moved = false, vertical = dir === 'down' || dir === 'up';
+  var from = vertical ? c1 : r1, to = vertical ? c2 : r2;
+  for (var n = from; n <= to; n++) {
+    var cells = [], lo = vertical ? r1 : c1, hi = vertical ? r2 : c2;
+    for (var i = lo; i <= hi; i++) cells.push(vertical ? [i, n] : [n, i]);
+    var seq = (dir === 'down' || dir === 'right') ? cells.slice().reverse() : cells;   // ordered from the edge the tiles move toward
     var items = seq.filter(function (p) { return PK.grid[p[0]][p[1]] !== -1; }).map(function (p) { return { type: PK.grid[p[0]][p[1]], id: PK.ids[p[0]][p[1]] }; });
     seq.forEach(function (p, idx) {
       var it = items[idx];
-      var oldId = PK.ids[p[0]][p[1]];
       PK.grid[p[0]][p[1]] = it ? it.type : -1;
       PK.ids[p[0]][p[1]] = it ? it.id : 0;
       if (it) { var t = PK.tiles.get(it.id); if (t && (t.r !== p[0] || t.c !== p[1])) { t.r = p[0]; t.c = p[1]; pkPlace(t); moved = true; } }
     });
   }
   return moved;
+}
+function pkApplyGravity() { var moved = false; pkMode().groups.forEach(function (g) { if (pkCompact(g.dir, g.area)) moved = true; }); return moved; }
+function pkLevelComplete() {
+  PK.over = true;
+  var done = PK.level, secs = Math.floor(PK.left);
+  var timeBonus = secs * 2, levelBonus = 200 + 50 * done;
+  PK.score += timeBonus + levelBonus; PK.level++; PK.shuffles++; PK.pending = 'next'; PK.levelStartScore = PK.score;
+  pkHud(); pkSaveProgress(true);
+  pkOverlay('<b>LEVEL ' + done + ' COMPLETE!</b><span>Time bonus +' + timeBonus + ' (' + secs + 's left) · Level bonus +' + levelBonus + ' · +1 shuffle</span><span>Next: ' + pkMode().name + '</span><button type="button" class="gx-btn" onclick="h0w1ePikaNextLevel()">START LEVEL ' + PK.level + '</button>');
+  h0w1eLbSubmit('pikachu');
 }
 function pkMatch(a, b, path) {
   PK.sel = null; PK.busy = true;
@@ -10962,19 +11093,17 @@ function pkMatch(a, b, path) {
     setTimeout(function () {
       PK.busy = false;
       if (PK.over) return;
-      if (pkRemaining() === 0) {
-        PK.over = true; PK.score += Math.floor(PK.left) * 2; pkHud();
-        var nextG = PK_GRAVITY[PK.level % 5];
-        var msg = nextG === 'none' ? 'Tiles stay in place.' : 'Next level: tiles slide ' + nextG.toUpperCase() + '.';
-        pkOverlay('<b>LEVEL ' + PK.level + ' COMPLETE!</b><span>Score ' + PK.score + ' · +1 shuffle · ' + msg + '</span><button type="button" class="gx-btn" onclick="h0w1ePikaNextLevel()">START LEVEL ' + (PK.level + 1) + '</button>');
-        h0w1eLbSubmit('pikachu');
-      } else if (!pkFindMove()) { pkReshuffle(true); }
-      else pkStatus(PK.combo > 0 ? 'Combo x' + (PK.combo + 1) + '!' : 'Nice match!');
+      if (pkRemaining() === 0) pkLevelComplete();
+      else {
+        if (!pkFindMove()) pkReshuffle(true);
+        else pkStatus(PK.combo > 0 ? 'Combo x' + (PK.combo + 1) + '!' : 'Nice match!');
+        pkSaveProgress(false);
+      }
     }, moved ? 260 : 0);
   }, 260);
 }
 document.getElementById('pkBoard')?.addEventListener('click', function (e) {
-  var el = e.target.closest('.pk-tile'); if (!el || PK.over) return;
+  var el = e.target.closest('.pk-tile'); if (!el || PK.over || PK.paused) return;
   var t = PK.tiles.get(Number(el.dataset.id)); if (!t || t.gone) return;
   var r = t.r, c = t.c;
   if (!PK.sel) { PK.sel = { r: r, c: c }; el.classList.add('sel'); return; }
@@ -11078,6 +11207,7 @@ try { if (currentQueue[currentSongIndex]) { var _s = currentQueue[currentSongInd
   var have = new Set(H0W1E_WORDLE_WORDS);
   more.forEach(function (w) { if (/^[a-z]{5}$/.test(w) && !have.has(w)) { have.add(w); H0W1E_WORDLE_WORDS.push(w); } });
 })();
+(function () { var extra = 'abide abode abuse acorn actor adapt adept adopt adult agent agile agree ahead alarm alert alien align alive allow alone along alter amaze among amuse angel anger angry anime annex apart apple apply apron arise armor aroma array arrow ashen aside asset atoms audit avert await badly baggy baker barge baron basis bathe baton beefy beets belch below berth bible bikes bingo birch black blare bleed bliss bloat bluer blush bonds bored botch bough brace braid brawn briar brine broil brood broth brute buddy budge buggy bugle bulky bully bumpy burly burnt bushy buyer cameo canoe canon caper carat cargo carol cedar chafe chant chaps cheat chime chimp choke chore chuck churn cigar cinch circa clamp clang clank clasp cleft clink cloak clone coach cocoa comic comma condo corny couch cough covet crabs cramp crank crate crave crawl craze creak creep crepe crick crimp croak crook crumb crust crypt cubic curly cynic daisy dandy dated deals decal decor decoy deity demon denim depot derby deter devil digit diner dingo dirge ditto diver dolls dowdy downy dread dregs drier drove druid dummy dusty dwarf dwell easel eaten ebony edict eerie eject elfin elope elude embed ember empty endow ensue envoy epoch equip erase erode erupt ether ethic evade evoke exalt excel exert exile expel facet famed farce fatty fauna feral ferry fetch fiend filet filly filmy filth finer fishy fizzy flair flake flank flare flask flaws fleas flier flint flirt flora flown fluff flume flung flunk flute foamy foggy folio folly foray forgo forte forty foyer frail friar fried frill frisk frock frond frown froze fudge fungi funky furry fussy gauge gaunt gavel genie genre ghost ghoul giddy girth gizmo gland glare glaze glean glint gloat gloss glove glued gnome godly golem gooey goofy gorge gouge gourd graft grail grate graze grime grimy gripe groom grope grout growl gruel gruff grunt guava guild guise gulch gully gummy guppy gusto gusty gypsy hairy halve handy hardy harem harpy hasty hatch haven havoc hazel heath heave hedge hefty heist hinge hitch hoard hoist holly homer hooch horde hover howdy humid humps husky hutch hydra icing idiom idler igloo imbue impel inane inbox incur inept inert infer ingot inlet inter intro irate islet itchy jaunt jazzy jerky jiffy joker jolly joust juicy jumpy junky juror kayak kebab khaki kiosk knack knead knelt knoll krill laced lager lance lanky lapel larva latch latte leach leaky leapt leash ledge leech leery lefty leggy libel liken lilac limbo lingo lipid lithe livid loamy loath lobby locus lofty loopy lorry loser lousy lucid lumen lumpy lunge lurch lurid lying lymph macho madam madly mafia magma maize mambo mangy manic manly manor marry masse matey mauve maxim mealy meaty mecca melee mercy merge merry messy midge midst milky mimic mince miner minty mirth miser mogul moist molar moldy moody morph mossy motel motif mound mourn mover mower mucky muddy mulch mummy munch mural murky mushy musky musty myrrh nadir nasal nasty natal naval navel needy neigh nerdy niche niece ninja ninth nobly noisy nomad noose nosey notch nudge nylon nymph oaken obese octal octet odder oddly olden older ombre omega opine optic organ ounce outdo outer ovary overt owing oxide ozone paddy pagan paler palsy pansy papal parka parry parse patio patty payee peach pecan penal pence perch peril perky pesky petty phony picky piety piggy piney pinky pinto piper pique pithy pivot pixie plaid plait plead pleat plied plier pluck plumb plume plump plunk plush poach poesy poise poker polka polyp pooch poppy porch poser posit posse pouch pouty prank prawn preen prick pried primo privy probe prone prong prose prowl prude psalm pudgy puffy pulpy puree purer purge pushy putty pygmy quack quake qualm quark quart quash quasi queer quell quill quilt quirk quota rabbi rabid racer radii rajah ramen randy rarer raspy ratty rayon razor rearm rebar rebus rebut recap recur reedy refit regal rehab renal renew repay repel rerun resin retch retro retry reuse revel revue rigor rinse ripen riper risen riser rivet roach rodeo rogue roomy roost rotor rouge rouse rover rowdy rower ruddy ruder rumba rumor rupee saner sappy sassy satin satyr saucy sauna saute savor savvy scald scalp scaly scamp scant scarf scary scion scoff scold scone scoop scorn scour scowl scram scree scuba sedan seedy segue sepia serif serum setup sever sewer shack shady shaky shale shank shard shave shawl shear sheen sheik shied shire shirk shoal shone shook shorn showy shrub shuck shunt shush shyly siege sieve sigma silky sinew singe siren sixty skiff skimp skulk slack slain slant slick slime slimy sling slink sloop slosh slung slunk slurp slyly smack smash smear smelt smirk smite smith smock smoky smote snail snaky snare snarl sneak sneer snide sniff snipe snoop snore snort snout snowy snuck snuff soapy sober soggy sonar sonic sooth sooty sower spade spank spasm spawn spear speck spelt spent spicy spied spiel spiky spilt spiny spire spite splat spoof spook spool spore spout spree sprig spurn spurt squib staid stalk stall stank stark stash stave stead steed stein stern stilt sting stink stint stoic stoke stole stomp stony stool stoop stout strut stump stung stunk stunt suave suing sulky sully sumac surer surge surly swami swamp swarm swash swath swear swell swept swill swine swirl swish swoon swoop swore sworn swung synod tabby taboo tacit tacky taffy taint taken taker tally talon tamer tango taper tardy tarot tasty tatty taunt tawny teary tease teddy tenet tenth tepee tepid terra terse testy theft theta thief thigh thong threw throb thrum thump thyme tiara tibia tidal tilde timid tipsy titan tithe toddy tonal tonic topaz torso torus totem toxin tract tramp trawl tread tress triad trice tripe trite troll trope trove truce truer trump truss tryst tuber tulle tumor tunic turbo tutor twang tweak tweed tweet twine twirl twixt udder ulcer ultra umbra uncut undid undue unfed unfit unify unlit unmet unset untie unwed unzip usher usurp utile utter vague valet valor valve vapid vaunt vegan venom verge verso verve vicar vigil villa vinyl viper visor vista vodka vogue voila vomit vouch vowel vying wacky wafer wager waist waive waltz warty waver waxen weedy wharf whelp whiff whine whiny whirl whisk whoop wider wield wimpy wince winch wiser wispy witty woken wooer wooly woozy wordy woven wrack wreak wreck wrest wring wrist wrote wrung wryly yearn yeast zesty zonal'.split(' '); var have = new Set(H0W1E_WORDLE_WORDS); extra.forEach(function (w) { if (/^[a-z]{5}$/.test(w) && !have.has(w)) { have.add(w); H0W1E_WORDLE_WORDS.push(w); } }); })();
 var H0W1E_WORDLE_VALID = new Set(H0W1E_WORDLE_WORDS), h0w1eWordYes = new Set(), h0w1eWordNo = new Set();
 var H_WORDLE_KEY = 'h0w1e-wordle-state-v2', H_WORDLE_RECENT = 'h0w1e-wordle-recent';
 function h0w1eWordleNewAnswer() {
@@ -11105,7 +11235,7 @@ async function h0w1eWordleIsWord(word) {
     var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 4500);
     var res = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word), { signal: ctl.signal });
     clearTimeout(timer);
-    if (res.ok) { h0w1eWordYes.add(word); return true; }
+    if (res.ok) { var data = null; try { data = await res.json(); } catch (_) {} if (Array.isArray(data) && data.length) { h0w1eWordYes.add(word); return true; } return false; }
     if (res.status === 404) { h0w1eWordNo.add(word); return false; }
   } catch (_) {}
   return false;
@@ -11125,7 +11255,7 @@ async function h0w1eWordleSubmit() {
     return;
   }
   var guess = g.current; g.guesses.push(guess); g.current = '';
-  if (guess === g.answer) { g.finished = true; g.message = 'Excellent! You solved it.'; }
+  if (guess === g.answer) { g.finished = true; var pts = h0w1eWordleAward(g.guesses.length); g.message = 'Excellent! +' + pts + ' points.'; }
   else if (g.guesses.length >= 6) { g.finished = true; g.message = 'Out of tries. The word was ' + g.answer + '.'; }
   else g.message = 'Not quite — try again.';
   h0w1eSaveWordle(); h0w1eRenderWordle();
@@ -11202,10 +11332,12 @@ try { if (h0w1eVideos.length) { renderVideosView(); } } catch (_) {}
 <script id="h0w1e-rev9-script">
 /* ---------- Artist links above the album cover ---------- */
 function h0w1eArtistLinks(info) {
-  var names = String(info.artist || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
-  var out = names.map(function (n) { return artistIndex.has(n) ? '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(n) + '">' + haEscape(n) + '</span>' : haEscape(n); });
-  if (info.producer) out.push(haEscape(info.producer));
-  return out.join(', ');
+  var seen = new Set(), names = [];
+  (String(info.artist || '') + ',' + String(info.producer || '')).split(',').forEach(function (x) { x = x.trim(); if (x && !seen.has(x)) { seen.add(x); names.push(x); } });
+  return names.map(function (n) {
+    var key = canonicalArtist(n);
+    return artistIndex.has(key) ? '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(key) + '">' + haEscape(n) + '</span>' : haEscape(n);
+  }).join(', ');
 }
 
 /* ---------- Back returns to where you left off after a Go to Artist / Album ---------- */
@@ -11338,6 +11470,124 @@ var h0w1eVideoOrigin = null;
     return r;
   };
 })();
+</script>
+
+
+<style id="h0w1e-rev10-styles">
+  .gx-panel,.gx-panel *{box-sizing:border-box}
+  /* Artist names above an album cover can wrap and stay clickable */
+  .group-detail-artist-line{flex-wrap:wrap;row-gap:4px}
+  .group-detail-artist-line .keep-case{white-space:normal;overflow:visible;text-align:center}
+
+  /* Games: left control column + stats */
+  .gx-left{flex:0 0 150px;width:150px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto}
+  .gx-stats{display:grid;gap:8px}
+  .gx-stat{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+  .gx-stat small{display:block;font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--tx-3)}
+  .gx-stat b{display:block;margin-top:2px;font-size:20px;font-weight:900;color:var(--tx);letter-spacing:0}
+  .gx-controls{display:flex;flex-direction:column;gap:8px}
+  .gx-controls .gx-btn{width:100%;justify-content:center}
+  .gx-pika .gx-side,.gx-wordle .gx-side{flex:0 0 224px;width:224px;padding-left:14px}
+  .gx-pika.gx-panel,.gx-wordle.gx-panel{gap:14px!important;padding:14px!important}
+  .gx-pika .gx-main,.gx-wordle .gx-main{justify-content:center}
+  .pk-ov-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .pk-overlay{padding:16px}
+  .pk-overlay span{max-width:420px;line-height:1.5}
+
+  /* Pikachu Classic: real sprite sheet on cream tiles, bigger tiles */
+  .pk-wrap{background:#17110a;border:2px solid #8a6a2f;box-shadow:inset 0 0 0 2px #3a2a12}
+  .pk-tile{left:calc((var(--c,1) - .75)*var(--pk-ts,48px));top:calc((var(--r,1) - .75)*var(--pk-ts,48px))}
+  .pk-face{background:linear-gradient(160deg,#fdffe9,#f1f5c4);border:1px solid #4d3d24;border-radius:calc(var(--pk-ts,48px)*.08);box-shadow:2px 2px 0 #b3a272,inset 0 0 0 1px rgba(255,255,255,.75)}
+  .pk-sprite{display:block;width:88%;height:88%;background-image:var(--pk-sheet);background-repeat:no-repeat;background-size:600% 600%;background-position:calc(var(--sx)*20%) calc(var(--sy)*20%);image-rendering:pixelated}
+  .pk-img{width:88%;height:88%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+  .pk-tile.sel .pk-face{background:linear-gradient(160deg,#d4fbe8,#9fe6c4);border-color:#10b981}
+  .pk-tile.matched .pk-face{background:linear-gradient(160deg,#b9f6d8,#4ade80)}
+
+  /* Wordle: keyboard on the left, big board, leaderboard on the right, no transitions */
+  .gx-wordle .gx-left.gx-keys{flex:0 0 clamp(300px,30vw,460px);width:clamp(300px,30vw,460px);justify-content:center;gap:14px}
+  .gx-stats-row{display:grid;grid-template-columns:1fr 1fr}
+  .gx-controls-row{flex-direction:row;justify-content:center}
+  .gx-controls-row .gx-btn{width:auto}
+  #wordlePanel .h0w1e-game-status{min-height:20px}
+  #wordlePanel *,#wordlePanel *::before,#wordlePanel *::after{transition:none!important;animation:none!important}
+  #wordlePanel .h0w1e-wordle-keyboard{width:100%;max-width:none!important}
+  .gx-wordle.show-lb .gx-side{display:flex}
+
+  @media(max-width:900px){
+    .gx-pika,.gx-wordle{flex-direction:column}
+    .gx-left,.gx-wordle .gx-left.gx-keys{flex:0 0 auto;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;overflow:visible}
+    .gx-wordle .gx-left.gx-keys{flex-direction:column;align-items:stretch;order:2}
+    .gx-wordle .gx-main{order:1}
+    .gx-stats{display:flex}
+    .gx-stat{padding:6px 10px}.gx-stat b{font-size:16px}
+    .gx-controls{flex-direction:row;flex-wrap:wrap;width:auto}
+    .gx-controls .gx-btn{width:auto}
+    .gx-pika .gx-side,.gx-wordle .gx-side{width:auto;flex:none}
+    .gx-lb-toggle{display:inline-flex}
+  }
+</style>
+<style id="h0w1e-pika-sprites">:root{--pk-sheet:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMwAAADMCAMAAAAI/LzAAAABIFBMVEXh1qFilOMdnxf12x2a1uThq9+cJhVaHhDn1WDlnl8PZRDnmiYWHCAXHVamZRsTzRGkoKPZbR5lZGKmXdUME5rh2NjcoKIYpW+UptPQaPRfSyZaaagd047bbGJZbdMnZ9elb1eWYqktX6nieatVj6kHEdkykOLOEwtTJWNu1OJOnVYtl6RKoi2sh19OGo2p5KAiTWWNKkug9W4hyXFKyIm0gSa8O+1j8G3DOPVCxCT5/d8GAgT7/Pv8/M8EAiwqAAH8yvv6+7ACFQGu+e759k/8+DL01PT4+pABAUz39m3R+fXV5vP15vPpqeoAJQC6u7r7mcn55c1vx/TLys3v6483mPYEA2z3mFHa2ddvl/Hs07OoyO/KyvKZ/P307G7qyU1MrytWAAAAYHRSTlP/////////////////////////////////////////////////////////////////////////////AP/////////////////////////////////////////////////saFBaAAA7v0lEQVR42u2daVsbSdKuS2grgcBikSyLZjVt463d28ycQ5QyUVloAaFuQI0B2+L//4sTT2RmVZYkPDPvp/fMNdVtUwgMdSvWjMglOPkPugL+Q0S4JXeDV/7Zv3vyO+wXFn2dyPwCclfmVTxA5sOCH5F5bf4bGIaWq1V+nUbUnkwN1tUo/RWLH3l5mRY/cBTJP+UPc18ql1utFn9t6C4ha8mruJsQSPQ+yYN2uxNa9HYsuk9gaIOv4yqzRJPpNMRPYhS8uEFPvPcUL/MVA2jud0W0ioui2V9GrVJJ82v9YffMXF3+ZcyitTZv4TA+oX29tlZm3il/E7UWvKGUFVzmTQdMix99la7ow8oKYJhlw17zPyqOAbK0bC7KklRXV6tq1Vzy0X8YPHbAjAkLaHSrpR/D0KrZlEnW1hmGv6XbHU6ovLb2FI1FiUQTUpgWVfgXMQwLZmVFU502ynLNwRiJLC8tmT8ZGKpWLcZqsfjF3bICe2qGd5rCfB4ccjGMHg779vGGDLPOLBos+FZmWdunRWZnkIAS1VIagQkrGjAsmGlFBw9Aw4+agUlQGET+8mHoZ35y/tFViOYLC6gqn2VpxGBC0LCGwXYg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)}</style>
+
+<script id="h0w1e-rev10-script">
+/* ---------- Wordle: score + leaderboard ---------- */
+H_LB.wordle = { list: 'wordleLbList', note: 'wordleLbNote', last: 0, timer: null,
+  best: function () { try { return Number(localStorage.getItem('h0w1e-wordle-total') || 0); } catch (_) { return 0; } },
+  cur: function () { try { return Number(localStorage.getItem('h0w1e-wordle-total') || 0); } catch (_) { return 0; } } };
+// Points for a solved word: 100 + 60 for every unused guess (400 for a first-try, 100 for the last guess).
+function h0w1eWordleAward(guessesUsed) {
+  var pts = 100 + Math.max(0, 6 - guessesUsed) * 60;
+  try {
+    localStorage.setItem('h0w1e-wordle-total', String(Number(localStorage.getItem('h0w1e-wordle-total') || 0) + pts));
+    localStorage.setItem('h0w1e-wordle-solved', String(Number(localStorage.getItem('h0w1e-wordle-solved') || 0) + 1));
+  } catch (_) {}
+  h0w1eLbSchedule(true, 'wordle');
+  return pts;
+}
+function h0w1eWordleHud() {
+  var t = 0, n = 0; try { t = Number(localStorage.getItem('h0w1e-wordle-total') || 0); n = Number(localStorage.getItem('h0w1e-wordle-solved') || 0); } catch (_) {}
+  var a = document.getElementById('wordleScore'), b = document.getElementById('wordleSolved');
+  if (a) a.textContent = t.toLocaleString(); if (b) b.textContent = String(n);
+}
+(function () {
+  var baseRender = h0w1eRenderWordle;
+  h0w1eRenderWordle = function () { baseRender(); h0w1eWordleHud(); };
+})();
+
+/* ---------- Best scores / totals follow the account ---------- */
+function h0w1eSaveBestMeta() {
+  try {
+    var g = function (k) { return Number(localStorage.getItem(k) || 0); };
+    var a = Math.max(g(H0W1E_2048_BEST_KEY), h0w1e2048Score || 0), p = Math.max(g('h0w1e-pika-best'), PK.score || 0), w = g('h0w1e-wordle-total'), ws = g('h0w1e-wordle-solved');
+    var v = [a, p, w, ws].join('|'); if (v === h0w1eMetaWritten) return; h0w1eMetaWritten = v;
+    Promise.resolve(supabaseClient.auth.updateUser({ data: { gameBest: { '2048': a, pikachu: p, wordle: w, wordleSolved: ws } } })).catch(function () {});
+  } catch (_) {}
+}
+async function h0w1eSyncBest() {
+  if (!currentUser?.id || h0w1eBestSyncedFor === currentUser.id) return;
+  h0w1eBestSyncedFor = currentUser.id;
+  var server = { '2048': 0, pikachu: 0, wordle: 0, wordleSolved: 0 };
+  try {
+    var u = await supabaseClient.auth.getUser(), gb = u?.data?.user?.user_metadata?.gameBest || {};
+    Object.keys(server).forEach(function (k) { server[k] = Number(gb[k] || 0); });
+  } catch (_) {}
+  try {
+    var r = await supabaseClient.from('game_scores').select('game,score').eq('user_id', currentUser.id);
+    (r.data || []).forEach(function (row) { if (row.game in server) server[row.game] = Math.max(server[row.game], Number(row.score) || 0); });
+  } catch (_) {}
+  var map = [['2048', H0W1E_2048_BEST_KEY], ['pikachu', 'h0w1e-pika-best'], ['wordle', 'h0w1e-wordle-total'], ['wordleSolved', 'h0w1e-wordle-solved']];
+  var pushUp = false;
+  map.forEach(function (pair) {
+    try {
+      var local = Number(localStorage.getItem(pair[1]) || 0);
+      if (server[pair[0]] > local) localStorage.setItem(pair[1], String(server[pair[0]]));
+      else if (local > server[pair[0]]) pushUp = true;
+      if (H_LB[pair[0]]) H_LB[pair[0]].last = Math.max(H_LB[pair[0]].last, server[pair[0]]);
+    } catch (_) {}
+  });
+  h0w1eMetaWritten = [server['2048'], server.pikachu, server.wordle, server.wordleSolved].join('|');
+  if (pushUp) { h0w1eMetaWritten = ''; h0w1eSaveBestMeta(); }
+  h0w1eWordleHud();
+}
 </script>
 
 </body>
