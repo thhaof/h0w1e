@@ -2129,13 +2129,29 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         </div>
 
         <!-- ALL SONGS VIEW -->
-        <div id="discoverView" class="hidden">
-          <div class="h0w1e-page-head">
-            <div class="h0w1e-page-head-left"><button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button></div>
-            <div class="h0w1e-page-head-title"><h2>SONGS</h2><p id="songsScope" class="h0w1e-scope hidden"></p></div>
-            <div class="h0w1e-page-head-right"><button id="songsPlayAllBtn" type="button" onclick="playAllQueue([...sortSongsArray(songs, sortStates.songs)])" class="h0w1e-playall"><i class="fa-solid fa-play"></i><span>PLAY ALL (<b id="totalSongsCount">0</b> SONGS)</span></button><select data-sort-kind="songs" onchange="handleSortSelectChange('songs', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="artist">ARTIST</option><option value="album">ALBUM</option><option value="release">RELEASE DATE</option></select></div>
+        <div id="libraryHead" class="lib-head hidden" data-tab="discover">
+          <div class="lib-top">
+            <div class="lib-top-left"><button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button></div>
+            <div class="lib-tabs" role="tablist" aria-label="Library">
+              <button type="button" role="tab" data-lib="discover" onclick="h0w1eLibTab('discover')">SONGS</button>
+              <button type="button" role="tab" data-lib="albums" onclick="h0w1eLibTab('albums')">ALBUMS</button>
+              <button type="button" role="tab" data-lib="artists" onclick="h0w1eLibTab('artists')">ARTISTS</button>
+            </div>
+            <div class="lib-top-right"></div>
           </div>
-          <div class="bg-[#151620]/70 rounded-2xl p-5 border border-gray-800/60 backdrop-blur-md">
+          <div class="lib-bar">
+            <label class="lib-filter"><i class="fa-solid fa-magnifying-glass"></i><input id="libFilter" type="text" autocomplete="off" spellcheck="false" placeholder="Filter songs…" oninput="h0w1eLibFilterChanged()"><button type="button" id="libFilterClear" class="hidden" onclick="h0w1eLibClearFilter()" aria-label="Clear filter"><i class="fa-solid fa-xmark"></i></button></label>
+            <div class="lib-actions">
+              <span class="lib-pane" data-lib-pane="songs"><button id="songsPlayAllBtn" type="button" onclick="playAllQueue([...sortSongsArray(songs, sortStates.songs)])" class="h0w1e-playall"><i class="fa-solid fa-play"></i><span>PLAY ALL (<b id="totalSongsCount">0</b> SONGS)</span></button><select data-sort-kind="songs" onchange="handleSortSelectChange('songs', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="artist">ARTIST</option><option value="album">ALBUM</option><option value="release">RELEASE DATE</option></select></span>
+              <span class="lib-pane" data-lib-pane="albums"><button id="albumsPlayAllBtn" type="button" onclick="h0w1ePlayAllAlbums()" class="h0w1e-playall"><i class="fa-solid fa-play"></i><span>PLAY ALL (<b id="albumsPlayAllCount">0</b> ALBUMS)</span></button><select data-sort-kind="albums" onchange="handleSortSelectChange('albums', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="artist">ARTIST</option><option value="release">RELEASE DATE</option></select></span>
+              <span class="lib-pane" data-lib-pane="artists"><button id="artistsPlayAllBtn" type="button" onclick="h0w1ePlayAllArtists()" class="h0w1e-playall"><i class="fa-solid fa-play"></i><span>PLAY ALL (<b id="artistsPlayAllCount">0</b> ARTISTS)</span></button><select data-sort-kind="artists" onchange="handleSortSelectChange('artists', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="albums">ALBUM COUNT</option><option value="songs">SONG COUNT</option><option value="release">RELEASE DATE</option></select></span>
+              <button type="button" id="libSortDir" class="lib-dir" onclick="h0w1eLibToggleDir()" title="Reverse order" aria-label="Reverse order"><i class="fa-solid fa-arrow-down-wide-short"></i></button>
+            </div>
+          </div>
+          <p id="libScope" class="h0w1e-scope hidden"></p>
+        </div>
+        <div id="discoverView" class="hidden">
+                    <div class="bg-[#151620]/70 rounded-2xl p-5 border border-gray-800/60 backdrop-blur-md">
             <div
               class="flex flex-col gap-2"
               id="songList"
@@ -2145,22 +2161,12 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
 
         <!-- ALBUMS VIEW -->
         <div id="albumsView" class="hidden">
-          <div class="h0w1e-page-head">
-            <div class="h0w1e-page-head-left"><button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button></div>
-            <div class="h0w1e-page-head-title"><h2>FEATURED ALBUMS</h2><p id="albumsScope" class="h0w1e-scope hidden"></p></div>
-            <div class="h0w1e-page-head-right"><button id="albumsPlayAllBtn" type="button" onclick="h0w1ePlayAllAlbums()" class="h0w1e-playall"><i class="fa-solid fa-play"></i><span>PLAY ALL (<b id="albumsPlayAllCount">0</b> ALBUMS)</span></button><select data-sort-kind="albums" onchange="handleSortSelectChange('albums', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="artist">ARTIST</option><option value="release">RELEASE DATE</option></select></div>
-          </div>
-          <div id="albumList" class="h0w1e-card-grid"></div>
+                    <div id="albumList" class="h0w1e-card-grid"></div>
         </div>
 
         <!-- ARTISTS VIEW -->
         <div id="artistsView" class="hidden">
-          <div class="h0w1e-page-head">
-            <div class="h0w1e-page-head-left"><button type="button" onclick="goBack()" class="h0w1e-back-button"><i class="fa-solid fa-arrow-left"></i><span>BACK</span></button></div>
-            <div class="h0w1e-page-head-title"><h2>ARTISTS</h2><p id="artistsScope" class="h0w1e-scope hidden"></p></div>
-            <div class="h0w1e-page-head-right"><button id="artistsPlayAllBtn" type="button" onclick="h0w1ePlayAllArtists()" class="h0w1e-playall"><i class="fa-solid fa-play"></i><span>PLAY ALL (<b id="artistsPlayAllCount">0</b> ARTISTS)</span></button><select data-sort-kind="artists" onchange="handleSortSelectChange('artists', this)" class="bg-[#1f202e] border border-gray-700/50 text-xs text-gray-300 rounded-xl px-3 py-2 uppercase focus:outline-none focus:border-blue-500"><option value="">SORT BY</option><option value="title">TITLE</option><option value="albums">ALBUM COUNT</option><option value="songs">SONG COUNT</option><option value="release">RELEASE DATE</option></select></div>
-          </div>
-          <div id="artistList" class="h0w1e-card-grid"></div>
+                    <div id="artistList" class="h0w1e-card-grid"></div>
         </div>
 
          <!-- ALBUM / ARTIST DETAIL VIEW -->
@@ -4423,9 +4429,13 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       }
       const items = [];
       items.push(`<button type="button" role="menuitem" class="sm-item" onclick="songMenuAddToPlaylist()"><i class="fa-solid fa-circle-plus"></i><span>ADD TO PLAYLIST</span></button>`);
+      if (source !== 'queue') items.push(`<button type="button" role="menuitem" class="sm-item" onclick="songMenuPlayNext()"><i class="fa-solid fa-forward-step"></i><span>PLAY NEXT</span></button>`);
       if (source !== 'queue') items.push(`<button type="button" role="menuitem" class="sm-item" onclick="songMenuAddToQueue()"><i class="fa-solid fa-list-ol"></i><span>ADD TO QUEUE</span></button>`);
       items.push(`<button type="button" role="menuitem" class="sm-item" onclick="songMenuGoToArtist()"><i class="fa-solid fa-microphone-lines"></i><span>GO TO ARTIST</span></button>`);
       items.push(`<button type="button" role="menuitem" class="sm-item" onclick="songMenuGoToAlbum()"><i class="fa-solid fa-compact-disc"></i><span>GO TO ALBUM</span></button>`);
+      if (source === 'queue' && songMenuState.index !== currentSongIndex) {
+        items.push(`<div class="sm-sep"></div><button type="button" role="menuitem" class="sm-item danger" onclick="closeSongMenu(); removeFromQueue(${songMenuState.index})"><i class="fa-solid fa-xmark"></i><span>REMOVE FROM QUEUE</span></button>`);
+      }
       if (source === 'playlist' && playlistId) {
         items.push(`<div class="sm-sep"></div><button type="button" role="menuitem" class="sm-item danger" onclick="songMenuRemoveFromPlaylist()"><i class="fa-solid fa-trash"></i><span>REMOVE SONG OUT OF PLAYLIST</span></button>`);
       }
@@ -4528,11 +4538,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           </div>
 
           <div class="flex items-center gap-2 flex-shrink-0">
-            ${queueSource === 'queue' && !isThisPlaying ? `
-            <!-- Remove from Playing Queue -->
-            <button onclick="event.stopPropagation(); removeFromQueue(${index})" title="REMOVE FROM QUEUE" class="text-gray-500 hover:text-red-400 p-2 rounded-lg hover:bg-red-500/10 transition">
-              <i class="fa-solid fa-xmark text-xs"></i>
-            </button>` : ''}
 
             <!-- More (⋮): add to playlist / queue, go to artist / album, remove from playlist -->
             <button type="button" onclick="openSongMenu(event, ${song.id}, '${queueSource}', ${index})" title="MORE" aria-haspopup="menu" aria-label="More options" class="song-more-btn">
@@ -11731,6 +11736,7 @@ function h0w1eSetScopeText(id) { var e = document.getElementById(id); if (!e) re
   };
   window.renderAllSongsList = function (arr) {
     var list = h0w1eScope && h0w1eScope.artist ? (artistIndex.get(h0w1eScope.artist) || []) : arr;
+    list = h0w1eLibApply(list, 'songs');
     baseSongs.call(this, list);
     var b = document.getElementById('songsPlayAllBtn');
     if (b) b.onclick = function () { playAllQueue([...sortSongsArray(list, sortStates.songs)]); };
@@ -11744,6 +11750,7 @@ function renderAlbumsView() {
     var names = new Set((artistIndex.get(h0w1eScope.artist) || []).map(function (s) { return s.album; }));
     infos = infos.filter(function (a) { return names.has(a.name); });
   }
+  infos = h0w1eLibApply(infos, 'albums');
   h0w1eAlbumsShown = sortAlbumCollection(infos, sortStates.albums);
   container.innerHTML = h0w1eAlbumsShown.map(h0w1eAlbumCard).join('') || '<p class="text-xs text-gray-500 py-8">NO ALBUMS</p>';
   var c = document.getElementById('albumsPlayAllCount'); if (c) c.textContent = String(h0w1eAlbumsShown.length);
@@ -11751,7 +11758,7 @@ function renderAlbumsView() {
 }
 function renderArtistsView() {
   var container = document.getElementById('artistList'); if (!container) return;
-  h0w1eArtistsShown = h0w1eSortedArtistEntries();
+  h0w1eArtistsShown = h0w1eLibApply(h0w1eSortedArtistEntries(), 'artists');
   container.innerHTML = h0w1eArtistsShown.map(function (e) { return h0w1eArtistCard(e[0], e[1]); }).join('') || '<p class="text-xs text-gray-500 py-8">NO ARTISTS</p>';
   var c = document.getElementById('artistsPlayAllCount'); if (c) c.textContent = String(h0w1eArtistsShown.length);
   updateSortSelect('artists');
@@ -12132,6 +12139,122 @@ function howieRenderModeSwitch() {
 function howieGoHome() { howieManagementMode = false; howieRenderModeSwitch(); switchView('home'); }
 function howieGoManage() { if (!musicCanEdit()) return; howieManagementMode = true; howieRenderModeSwitch(); switchView('home'); }
 try { howieRenderModeSwitch(); } catch (_) {}
+</script>
+
+
+<style id="h0w1e-rev13-styles">
+  /* Library: one page with Songs / Albums / Artists tabs */
+  .lib-head{margin-bottom:24px}
+  .lib-head.hidden{display:none}
+  .lib-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-bottom:16px}
+  .lib-top-left{justify-self:start}
+  .lib-tabs{display:inline-flex;padding:4px;gap:2px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+  .lib-tabs button{padding:9px 24px;border-radius:10px;font-size:12px;font-weight:850;letter-spacing:.09em;color:var(--tx-3,#9ca3af);transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+  .lib-tabs button:hover{color:var(--tx,#fff)}
+  .lib-tabs button.is-active{background:var(--acc-solid,#0891b2);color:#fff;box-shadow:0 8px 18px -8px rgba(var(--acc-rgb,34,211,238),.7)}
+  .lib-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .lib-filter{position:relative;flex:1 1 220px;max-width:380px;display:block}
+  .lib-filter>i.fa-magnifying-glass{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--tx-3,#9ca3af);pointer-events:none}
+  .lib-filter input{width:100%;padding:9px 34px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--tx,#fff);text-transform:none;outline:none;transition:border-color .15s ease}
+  .lib-filter input:focus{border-color:var(--acc,#22d3ee)}
+  .lib-filter button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:var(--tx-3,#9ca3af)}
+  .lib-filter button:hover{color:var(--tx,#fff);background:rgba(255,255,255,.1)}
+  .lib-filter button.hidden{display:none}
+  .lib-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .lib-pane{display:none;align-items:center;gap:10px}
+  .lib-head[data-tab="discover"] [data-lib-pane="songs"],.lib-head[data-tab="albums"] [data-lib-pane="albums"],.lib-head[data-tab="artists"] [data-lib-pane="artists"]{display:inline-flex}
+  .lib-dir{width:38px;height:38px;border-radius:12px;background:#1f202e;border:1px solid rgba(255,255,255,.1);color:var(--tx-2,#d1d5db);font-size:13px;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .lib-dir:hover{background:rgba(var(--acc-rgb,34,211,238),.16);border-color:var(--acc,#22d3ee);color:var(--acc-hi,#a5f3fc)}
+  #libScope{margin-top:10px}
+  #libScope button{margin-left:8px;color:var(--tx-3,#9ca3af)}
+  #libScope button:hover{color:var(--tx,#fff)}
+  @media(max-width:760px){.lib-top{grid-template-columns:1fr;justify-items:center}.lib-top-left{justify-self:start}.lib-actions{margin-left:0;width:100%;justify-content:flex-start}}
+</style>
+<script id="h0w1e-rev13-script">
+/* ---------- Library page: tabs + one filter + one sort ---------- */
+var h0w1eLibQuery = '', h0w1eLibTimer = null;
+function h0w1eLibKind() { var t = document.getElementById('libraryHead')?.dataset.tab; return t === 'albums' ? 'albums' : t === 'artists' ? 'artists' : 'songs'; }
+function h0w1eLibApply(list, kind) {
+  var q = h0w1eLibQuery; if (!q) return list;
+  return list.filter(function (x) {
+    var hay = kind === 'songs' ? [x.title, x.artistLine, x.album] : kind === 'albums' ? [x.name, x.artist, x.producer] : [x[0]];
+    return hay.filter(Boolean).join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+}
+function h0w1eLibRerender() {
+  var k = h0w1eLibKind();
+  if (k === 'songs') renderAllSongsList(songs); else if (k === 'albums') renderAlbumsView(); else renderArtistsView();
+}
+function h0w1eLibTab(name) {
+  var len = viewHistory.length;
+  h0w1eScopeKeep = true;
+  try { switchView(name); } finally { h0w1eScopeKeep = false; }
+  if (viewHistory.length > len) viewHistory.length = len;      // switching tabs does not add Back steps
+}
+function h0w1eLibFilterChanged() {
+  var input = document.getElementById('libFilter'), clear = document.getElementById('libFilterClear');
+  if (clear) clear.classList.toggle('hidden', !input.value);
+  clearTimeout(h0w1eLibTimer);
+  h0w1eLibTimer = setTimeout(function () { h0w1eLibQuery = input.value.trim().toLowerCase(); h0w1eLibRerender(); }, 120);
+}
+function h0w1eLibClearFilter() {
+  var input = document.getElementById('libFilter'); if (!input) return;
+  input.value = ''; h0w1eLibFilterChanged(); input.focus();
+}
+function h0w1eLibClearScope() { h0w1eScope = null; h0w1eViewAllBack = null; h0w1eLibRerender(); }
+function h0w1eLibToggleDir() {
+  var kind = h0w1eLibKind(), st = sortStates[kind]; if (!st) return;
+  if (!st.field) st.field = DEFAULT_SORT.field;
+  cycleSort(kind, st.field); h0w1eLibSyncDir();
+}
+function h0w1eLibSyncDir() {
+  var st = sortStates[h0w1eLibKind()], i = document.querySelector('#libSortDir i');
+  if (i && st) i.className = 'fa-solid ' + (st.direction === 'desc' ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-short-wide');
+}
+function h0w1eSetScopeText() {
+  var e = document.getElementById('libScope'); if (!e) return;
+  var t = h0w1eScopeLabel();
+  e.innerHTML = t ? haEscape(t) + '<button type="button" onclick="h0w1eLibClearScope()" aria-label="Show everything"><i class="fa-solid fa-xmark"></i></button>' : '';
+  e.classList.toggle('hidden', !t);
+}
+function h0w1eLibSync() {
+  var head = document.getElementById('libraryHead'); if (!head) return;
+  var views = { discover: 'discoverView', albums: 'albumsView', artists: 'artistsView' }, active = null;
+  Object.keys(views).forEach(function (k) { var v = document.getElementById(views[k]); if (v && !v.classList.contains('hidden')) active = k; });
+  head.classList.toggle('hidden', !active);
+  if (!active) return;
+  head.dataset.tab = active;
+  head.querySelectorAll('.lib-tabs button').forEach(function (b) { var on = b.dataset.lib === active; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
+  var input = document.getElementById('libFilter'); if (input) input.placeholder = active === 'discover' ? 'Filter songs…' : active === 'albums' ? 'Filter albums…' : 'Filter artists…';
+  h0w1eLibSyncDir(); h0w1eSetScopeText();
+}
+(function () {
+  var pending = false;
+  var run = function () { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; h0w1eLibSync(); }); };
+  var obs = new MutationObserver(run);
+  ['discoverView', 'albumsView', 'artistsView'].forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+  // The filter is per visit: leaving the Library clears it.
+  var baseSwitch = window.switchView;
+  window.switchView = function (name) {
+    var inLib = ['discover', 'albums', 'artists'].indexOf(name) >= 0;
+    if (!inLib && h0w1eLibQuery) { h0w1eLibQuery = ''; var i = document.getElementById('libFilter'); if (i) i.value = ''; var c = document.getElementById('libFilterClear'); if (c) c.classList.add('hidden'); }
+    return baseSwitch.apply(this, arguments);
+  };
+  run();
+})();
+
+/* ---------- Song menu: Play next ---------- */
+function songMenuPlayNext() {
+  var song = songMenuState && songMenuState.song; closeSongMenu();
+  if (!song) return;
+  if (!currentQueue.length || currentSongIndex < 0) { playAllQueue([song]); showToast('PLAYING NOW'); return; }
+  if (currentQueue.some(function (s) { return s.id === song.id; })) { showToast('ALREADY IN THE QUEUE'); return; }
+  var at = currentSongIndex + 1, start = getAutoPlayStart();
+  currentQueue.splice(at, 0, song);
+  if (start !== null && start >= at) autoPlayStart = start + 1;
+  renderQueueSidebarList(); updateFloatingNavControls(); schedulePlaybackSave();
+  showToast('PLAYS NEXT');
+}
 </script>
 
 </body>
