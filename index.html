@@ -1732,7 +1732,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       <i class="fa-solid fa-bars"></i>
     </button>
 
-    <button type="button" id="topBrand" onclick="switchView('home')" title="HOME" class="topbar-brand">
+    <button type="button" id="topBrand" onclick="howieGoHome()" title="HOME" class="topbar-brand">
       <img src="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png" alt="H0W1E logo" class="topbar-brand-icon">
       <span class="topbar-brand-text">H0W1E</span>
     </button>
@@ -1825,15 +1825,14 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       <div class="flex-1 min-h-0 overflow-y-auto sidebar-scroll pb-4">
         <!-- H0W1E multimedia navigation -->
         <nav class="px-3 flex flex-col gap-1.5 font-medium" aria-label="Main navigation">
-          <div class="howie-home-nav">
-            <a href="#" onclick="switchView('home'); return false;" id="nav-home" class="nav-item active-nav flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase">
-              <i id="navHomeIcon" class="fa-solid fa-house text-lg w-5 text-center text-blue-400"></i>
-              <span id="navHomeLabel">HOME</span>
-            </a>
-            <button type="button" id="howieModeSwitch" class="howie-mode-switch hidden" onclick="howieToggleManagement()" aria-label="Switch to Manage" title="Switch to Manage" aria-pressed="false">
-              <i class="fa-solid fa-right-left" aria-hidden="true"></i>
-            </button>
-          </div>
+          <a href="#" onclick="howieGoHome(); return false;" id="nav-home" class="nav-item active-nav flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase">
+            <i id="navHomeIcon" class="fa-solid fa-house text-lg w-5 text-center text-blue-400"></i>
+            <span id="navHomeLabel">HOME</span>
+          </a>
+          <a href="#" onclick="howieGoManage(); return false;" id="nav-manage" title="Manage" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase">
+            <i class="fa-solid fa-screwdriver-wrench text-lg w-5 text-center text-violet-400"></i>
+            <span>MANAGE</span>
+          </a>
           <a href="#" onclick="switchView('chat'); return false;" id="nav-chat" title="Chats" class="nav-item hidden flex items-center gap-4 px-4 py-3 text-sm text-gray-300 hover:text-white rounded-xl transition duration-200 uppercase"><i class="fa-solid fa-comments text-lg w-5 text-center text-orange-400"></i><span>CHATS</span><span id="chatSidebarBadge" class="hidden ml-auto rounded-full px-2 py-0.5 text-[9px] font-extrabold text-white" style="background:#7563e8">0</span></a>
           <hr class="border-gray-800/80 my-3 mx-1">
           <div class="library-nav-label">LIBRARY</div>
@@ -2037,6 +2036,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
                 <aside class="gx-left" aria-label="Tetris controls">
                   <div class="gx-stats">
                     <div class="gx-stat"><small>SCORE</small><b id="ttScore">0</b></div>
+                    <div class="gx-stat"><small>BEST</small><b id="ttBest">0</b></div>
                     <div class="gx-stat"><small>LINES</small><b id="ttLines">0</b></div>
                     <div class="gx-stat"><small>LEVEL</small><b id="ttLevel">1</b></div>
                   </div>
@@ -3630,6 +3630,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     function switchView(viewName, options = {}) {
       // Howie starts on the normal Home, until switching to Management.
       if (viewName === 'home' && musicCanEdit() && howieManagementMode) viewName = 'adminDashboard';
+      if (['adminDashboard', 'adminMonitor', 'adminStudio', 'adminVideos'].includes(viewName)) howieManagementMode = musicCanEdit();
+      else if (viewName !== 'home') howieManagementMode = false;
       if (['adminDashboard','adminStudio','adminVideos'].includes(viewName) && !musicCanEdit()) viewName = 'home';
       if (viewName === 'adminMonitor' && !haRequire()) viewName = 'home';
       if (viewName !== 'adminMonitor' && typeof adminStopMonitorRealtime === 'function') adminStopMonitorRealtime();
@@ -3663,19 +3665,19 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
         document.getElementById('chatView').classList.remove('hidden');
         chatOnView();
       } else if (viewName === 'adminDashboard') {
-        document.getElementById('nav-home')?.classList.add('active-nav');
+        document.getElementById('nav-manage')?.classList.add('active-nav');
         document.getElementById('adminDashboardView').classList.remove('hidden');
         adminRenderDashboard();
       } else if (viewName === 'adminMonitor') {
-        document.getElementById('nav-home')?.classList.add('active-nav');
+        document.getElementById('nav-manage')?.classList.add('active-nav');
         document.getElementById('adminMonitorView').classList.remove('hidden');
         adminLoadMonitor();
       } else if (viewName === 'adminStudio') {
-        document.getElementById('nav-home')?.classList.add('active-nav');
+        document.getElementById('nav-manage')?.classList.add('active-nav');
         document.getElementById('adminStudioView').classList.remove('hidden');
         adminRenderStudio();
       } else if (viewName === 'adminVideos') {
-        document.getElementById('nav-home')?.classList.add('active-nav');
+        document.getElementById('nav-manage')?.classList.add('active-nav');
         document.getElementById('adminVideosView').classList.remove('hidden');
         adminRenderVideos();
       } else if (viewName === 'home') {
@@ -11519,8 +11521,8 @@ var h0w1eVideoOrigin = null;
   .gx-stat b{display:block;margin-top:2px;font-size:20px;font-weight:900;color:var(--tx);letter-spacing:0}
   .gx-controls{display:flex;flex-direction:column;gap:8px}
   .gx-controls .gx-btn{width:100%;justify-content:center}
-  .gx-pika .gx-side,.gx-wordle .gx-side{flex:0 0 224px;width:224px;padding-left:14px}
-  .gx-pika.gx-panel,.gx-wordle.gx-panel{gap:14px!important;padding:14px!important}
+  .gx-pika .gx-side,.gx-wordle .gx-side,.gx-tetris .gx-side{flex:0 0 224px;width:224px;padding-left:14px}
+  .gx-pika.gx-panel,.gx-wordle.gx-panel,.gx-tetris.gx-panel{gap:14px!important;padding:14px!important}
   .gx-pika .gx-main,.gx-wordle .gx-main{justify-content:center}
   .pk-ov-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
   .pk-overlay{padding:16px}
@@ -11918,6 +11920,7 @@ function ttOverlay(html) { var o = document.getElementById('ttOverlay'); if (!o)
 function ttHud() {
   var s = function (id, t) { var e = document.getElementById(id); if (e) e.textContent = t; };
   s('ttScore', TT.score.toLocaleString()); s('ttLines', String(TT.lines)); s('ttLevel', String(TT.level));
+  try { s('ttBest', Math.max(Number(localStorage.getItem(TT_BEST_KEY) || 0), TT.score).toLocaleString()); } catch (_) {}
   var pb = document.getElementById('ttPauseBtn');
   if (pb) { pb.querySelector('span').textContent = TT.paused ? 'RESUME' : 'PAUSE'; pb.querySelector('i').className = 'fa-solid ' + (TT.paused ? 'fa-play' : 'fa-pause'); }
   var best = 0; try { best = Number(localStorage.getItem(TT_BEST_KEY) || 0); } catch (_) {}
@@ -12101,6 +12104,34 @@ async function h0w1eSyncBest() {
   if (pushUp) { h0w1eMetaWritten = ''; h0w1eSaveBestMeta(); }
   h0w1eWordleHud();
 }
+</script>
+
+
+<style id="h0w1e-rev12-styles">
+  /* Manage is its own sidebar item (Howie only) */
+  #nav-manage{--na:167,139,250}
+  #nav-manage.hidden{display:none!important}
+  #nav-manage i{color:#a78bfa!important}
+  #nav-manage.active-nav{background:linear-gradient(90deg,rgba(167,139,250,.24),rgba(167,139,250,.04));border-left:4px solid #a78bfa;color:#a78bfa!important}
+  html[data-theme="light"] #nav-manage i,html[data-theme="light"] #nav-manage.active-nav{color:#7c3aed!important}
+  .gx-tetris .gx-stats{grid-template-columns:1fr 1fr}
+  .gx-tetris .gx-stats .gx-stat:first-child{grid-column:1/-1}
+  .gx-tetris .gx-stats .gx-stat:last-child{grid-column:1/-1}
+</style>
+<script id="h0w1e-rev12-script">
+/* ---------- Home and Manage are separate items ---------- */
+function howieRenderModeSwitch() {
+  var admin = musicCanEdit();
+  if (!admin) howieManagementMode = false;
+  var manage = document.getElementById('nav-manage'); if (manage) manage.classList.toggle('hidden', !admin);
+  var home = document.getElementById('nav-home'); if (home) home.classList.remove('howie-management-selected');
+  var label = document.getElementById('navHomeLabel'); if (label) label.textContent = 'HOME';
+  var icon = document.getElementById('navHomeIcon'); if (icon) { icon.classList.add('fa-house'); icon.classList.remove('fa-screwdriver-wrench'); }
+  var brand = document.getElementById('topBrand'); if (brand) brand.title = 'HOME';
+}
+function howieGoHome() { howieManagementMode = false; howieRenderModeSwitch(); switchView('home'); }
+function howieGoManage() { if (!musicCanEdit()) return; howieManagementMode = true; howieRenderModeSwitch(); switchView('home'); }
+try { howieRenderModeSwitch(); } catch (_) {}
 </script>
 
 </body>
