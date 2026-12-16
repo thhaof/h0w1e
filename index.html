@@ -15,7 +15,7 @@
     })();
   </script>
   <title>H0W1E — Multimedia</title>
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png">
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1410,7 +1410,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       class="bg-[#181922] p-8 rounded-2xl w-96 border border-gray-800 shadow-2xl view-transition"
     >
       <div class="flex flex-col items-center justify-center gap-3 mb-7">
-        <img src="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png" alt="H0W1E logo" class="w-16 h-16 object-contain drop-shadow-lg">
+        <img src="https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png" alt="H0W1E logo" class="w-16 h-16 object-contain drop-shadow-lg">
         <h2 class="text-4xl font-black tracking-wider text-center leading-none bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">H0W1E</h2>
       </div>
 
@@ -1733,7 +1733,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     </button>
 
     <button type="button" id="topBrand" onclick="howieGoHome()" title="HOME" class="topbar-brand">
-      <img src="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png" alt="H0W1E logo" class="topbar-brand-icon">
+      <img src="https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png" alt="H0W1E logo" class="topbar-brand-icon">
       <span class="topbar-brand-text">H0W1E</span>
     </button>
     <span id="welcomeHeader" class="hidden" aria-hidden="true"></span>
@@ -2577,14 +2577,14 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       </div>
       <form id="musicUploadForm" onsubmit="submitMusicUpload(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="text-xs text-gray-400">RELEASE NAME<input id="musicAlbumName" required maxlength="160" class="music-input" placeholder="Song Name"></label>
-          <label class="text-xs text-gray-400">MAIN ARTIST<input id="musicMainArtist" required maxlength="160" class="music-input" placeholder="Artist Name"></label>
+          <label class="text-xs text-gray-400">ALBUM NAME<input id="musicAlbumName" required maxlength="160" class="music-input" placeholder="e.g. HVL"></label>
+          <label class="text-xs text-gray-400">MAIN ARTIST<input id="musicMainArtist" required maxlength="160" class="music-input" placeholder="e.g. RPT MCK"></label>
           <label class="text-xs text-gray-400">RELEASE DATE (DD/MM/YYYY)<span class="ha-date-wrap"><input id="musicReleaseDate" required maxlength="10" placeholder="DD/MM/YYYY" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" class="music-input" inputmode="numeric" autocomplete="off"><button type="button" class="ha-date-button" onclick="haShowCalendar(this)" title="Choose a date" aria-label="Choose release date"><i class="fa-solid fa-calendar-days"></i></button><input type="date" class="ha-native-calendar" aria-label="Calendar date" tabindex="-1" onchange="haCalendarChanged(this)"></span></label>
           <label class="text-xs text-gray-400">RELEASE TYPE<select id="musicReleaseType" class="music-input" required><option value="" disabled selected>Select Type</option><option>Album</option><option>EP</option><option>Single</option><option>Mixtape</option><option>Compilation</option></select></label>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="text-xs text-gray-400">COVER FILE (OPTIONAL — DEFAULT MUSIC NOTE IF EMPTY)<input id="musicCoverFile" type="file" accept=".jpg,.jpeg,.png,.webp,.jfif,image/jpeg,image/png,image/webp" class="music-file"></label>
-          <label class="text-xs text-gray-400">TRACK FILES (.MP3, MULTIPLE)<input id="musicTrackFiles" type="file" accept=".mp3,audio/mpeg" multiple required onchange="renderMusicUploadTracks()" class="music-file"></label>
+          <label class="text-xs text-gray-400">COVER FILE<input id="musicCoverFile" type="file" accept=".jpg,.jpeg,.png,.webp,.jfif,image/jpeg,image/png,image/webp" class="music-file"></label>
+          <label class="text-xs text-gray-400">TRACK FILES<input id="musicTrackFiles" type="file" accept=".mp3,audio/mpeg" multiple required onchange="renderMusicUploadTracks()" class="music-file"></label>
         </div>
         <div id="musicTrackInformationSection" class="hidden">
           <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-gray-300 uppercase">TRACK INFORMATION</span><span id="musicTrackCount" class="text-xs text-gray-400">0 SONGS</span></div>
@@ -2609,8 +2609,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       </div>
       <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="text-xs text-gray-400 sm:col-span-2">TITLE<input id="h0w1eVideoAddTitle" class="music-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video Title"></label>
-          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">TITLE<input id="h0w1eVideoAddTitle" class="music-input" type="text" maxlength="160" required autocomplete="off" placeholder="e.g. GTA Tập 1"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" required inputmode="url" placeholder="e.g. https://.../videos/example.mp4"></label>
           <label class="text-xs text-gray-400">UPLOADER<input id="h0w1eVideoAddUploader" class="music-input" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Dũng Senpai"></label>
           <label class="text-xs text-gray-400">CATEGORY<input id="h0w1eVideoAddCategory" class="music-input" type="text" maxlength="60" list="h0w1eVideoCategoryList" autocomplete="off" placeholder="e.g. Gaming"><datalist id="h0w1eVideoCategoryList"><option value="AI Film"></option><option value="Gaming"></option></datalist></label>
           <label class="text-xs text-gray-400 sm:col-span-2">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="music-input" rows="2" maxlength="1000" placeholder="Description"></textarea></label>
@@ -5458,7 +5458,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const titleEl = document.querySelector('title');
       const favicon = document.getElementById('dynamicFavicon');
       const defaultTitle = "H0W1E — Multimedia";
-      const defaultIcon = 'https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png';
+      const defaultIcon = 'https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png';
 
       // No song in the player/queue: restore the default tab.
       if (!song) {
