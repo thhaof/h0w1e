@@ -15,7 +15,7 @@
     })();
   </script>
   <title>H0W1E — Multimedia</title>
-  <link id="dynamicFavicon" rel="icon" type="image/png" href="https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png">
+  <link id="dynamicFavicon" rel="icon" type="image/png" href="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -1410,7 +1410,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       class="bg-[#181922] p-8 rounded-2xl w-96 border border-gray-800 shadow-2xl view-transition"
     >
       <div class="flex flex-col items-center justify-center gap-3 mb-7">
-        <img src="https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png" alt="H0W1E logo" class="w-16 h-16 object-contain drop-shadow-lg">
+        <img src="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png" alt="H0W1E logo" class="w-16 h-16 object-contain drop-shadow-lg">
         <h2 class="text-4xl font-black tracking-wider text-center leading-none bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">H0W1E</h2>
       </div>
 
@@ -1733,7 +1733,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
     </button>
 
     <button type="button" id="topBrand" onclick="howieGoHome()" title="HOME" class="topbar-brand">
-      <img src="https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png" alt="H0W1E logo" class="topbar-brand-icon">
+      <img src="https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png" alt="H0W1E logo" class="topbar-brand-icon">
       <span class="topbar-brand-text">H0W1E</span>
     </button>
     <span id="welcomeHeader" class="hidden" aria-hidden="true"></span>
@@ -1910,17 +1910,18 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
             <div><p class="h0w1e-kicker">LIBRARY</p><h1 class="h0w1e-page-title">MUSIC</h1></div>
             <button id="nav-upload" type="button" onclick="openMusicUploadModal()" class="h0w1e-primary-button hidden"><i class="fa-solid fa-cloud-arrow-up"></i> UPLOAD MUSIC</button>
           </div>
+          <div class="music-browse" aria-label="Browse the library">
+            <button type="button" onclick="switchView('discover')"><i class="fa-solid fa-music"></i><span>SONGS</span></button>
+            <button type="button" onclick="switchView('albums')"><i class="fa-solid fa-compact-disc"></i><span>ALBUMS</span></button>
+            <button type="button" onclick="switchView('artists')"><i class="fa-solid fa-microphone-lines"></i><span>ARTISTS</span></button>
+          </div>
           <section class="mb-9">
-            <div class="h0w1e-section-head"><h2>SONGS <span id="musicSongsCount" class="h0w1e-count">0</span></h2><button type="button" onclick="switchView('discover')">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div>
-            <div id="musicSongRail" class="h0w1e-media-rail"></div>
+            <div class="h0w1e-section-head"><h2>NEW POSTED ALBUMS</h2></div>
+            <div id="musicNewAlbumsRail" class="h0w1e-media-rail"></div>
           </section>
           <section class="mb-9">
-            <div class="h0w1e-section-head"><h2>ALBUMS <span id="musicAlbumsCount" class="h0w1e-count">0</span></h2><button type="button" onclick="switchView('albums')">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div>
-            <div id="musicAlbumRail" class="h0w1e-media-rail"></div>
-          </section>
-          <section class="mb-9">
-            <div class="h0w1e-section-head"><h2>ARTISTS <span id="musicArtistsCount" class="h0w1e-count">0</span></h2><button type="button" onclick="switchView('artists')">VIEW ALL <i class="fa-solid fa-arrow-right"></i></button></div>
-            <div id="musicArtistRail" class="h0w1e-media-rail"></div>
+            <div class="h0w1e-section-head"><h2>RECENTLY PLAYED</h2></div>
+            <div id="musicRecentRail" class="h0w1e-media-rail"></div>
           </section>
           <section class="mb-9">
             <div class="h0w1e-section-head"><h2>PLAYLISTS <span id="musicPlaylistsCount" class="h0w1e-count">0</span></h2><button type="button" onclick="currentUser ? openModal('createPlaylistModal') : document.getElementById('authModal')?.classList.remove('hidden')">+ CREATE</button></div>
@@ -2036,7 +2037,6 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
                 <aside class="gx-left" aria-label="Tetris controls">
                   <div class="gx-stats">
                     <div class="gx-stat"><small>SCORE</small><b id="ttScore">0</b></div>
-                    <div class="gx-stat"><small>BEST</small><b id="ttBest">0</b></div>
                     <div class="gx-stat"><small>LINES</small><b id="ttLines">0</b></div>
                     <div class="gx-stat"><small>LEVEL</small><b id="ttLevel">1</b></div>
                   </div>
@@ -2337,14 +2337,17 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
           <button id="queueGoToPlayingBtn" onclick="scrollQueueToPlaying(true)" title="GO TO PLAYING SONG" class="hidden text-gray-400 hover:text-cyan-300 text-xs w-8 h-8 rounded-lg hover:bg-gray-800/80 items-center justify-center transition">
             <i class="fa-solid fa-music text-xs"></i>
           </button>
-        </div>
-        <button type="button" id="autoPlayToggle" onclick="toggleAutoPlay()" role="switch" aria-checked="false" class="w-full mb-3 flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 transition text-left">
+          <button id="queueMenuBtn" type="button" onclick="h0w1eToggleQueueMenu(event)" title="Queue options" aria-label="Queue options" aria-haspopup="true" aria-expanded="false" class="text-gray-400 hover:text-white w-8 h-8 rounded-lg hover:bg-gray-800/80 flex items-center justify-center transition"><i class="fa-solid fa-ellipsis"></i></button>
+          <div id="queueMenuPop" class="np-menu hidden" role="menu">
+        <button type="button" id="autoPlayToggle" onclick="toggleAutoPlay()" role="switch" aria-checked="false" class="w-full flex items-center justify-between gap-4 px-3 py-2.5 rounded-xl hover:bg-white/10 transition text-left">
           <span class="min-w-0 flex flex-col">
             <span id="autoPlayLabel" class="text-xs font-extrabold uppercase text-gray-300 flex items-center gap-2"><i class="fa-solid fa-infinity"></i> AUTO PLAY IS OFF</span>
             <span id="autoPlayHint" class="text-[10px] text-gray-400 normal-case font-medium mt-0.5">Turn on to add similar songs to the end of the queue.</span>
           </span>
           <span class="autoplay-switch"><span class="autoplay-knob"></span></span>
         </button>
+          </div>
+        </div>
         <div id="queueListContainer" class="np-list"></div>
       </div>
     </section>
@@ -2577,14 +2580,14 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       </div>
       <form id="musicUploadForm" onsubmit="submitMusicUpload(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="text-xs text-gray-400">ALBUM NAME<input id="musicAlbumName" required maxlength="160" class="music-input" placeholder="e.g. HVL"></label>
-          <label class="text-xs text-gray-400">MAIN ARTIST<input id="musicMainArtist" required maxlength="160" class="music-input" placeholder="e.g. RPT MCK"></label>
+          <label class="text-xs text-gray-400">RELEASE NAME<input id="musicAlbumName" required maxlength="160" class="music-input" placeholder="Song Name"></label>
+          <label class="text-xs text-gray-400">MAIN ARTIST<input id="musicMainArtist" required maxlength="160" class="music-input" placeholder="Artist Name"></label>
           <label class="text-xs text-gray-400">RELEASE DATE (DD/MM/YYYY)<span class="ha-date-wrap"><input id="musicReleaseDate" required maxlength="10" placeholder="DD/MM/YYYY" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" class="music-input" inputmode="numeric" autocomplete="off"><button type="button" class="ha-date-button" onclick="haShowCalendar(this)" title="Choose a date" aria-label="Choose release date"><i class="fa-solid fa-calendar-days"></i></button><input type="date" class="ha-native-calendar" aria-label="Calendar date" tabindex="-1" onchange="haCalendarChanged(this)"></span></label>
           <label class="text-xs text-gray-400">RELEASE TYPE<select id="musicReleaseType" class="music-input" required><option value="" disabled selected>Select Type</option><option>Album</option><option>EP</option><option>Single</option><option>Mixtape</option><option>Compilation</option></select></label>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="text-xs text-gray-400">COVER FILE<input id="musicCoverFile" type="file" accept=".jpg,.jpeg,.png,.webp,.jfif,image/jpeg,image/png,image/webp" class="music-file"></label>
-          <label class="text-xs text-gray-400">TRACK FILES<input id="musicTrackFiles" type="file" accept=".mp3,audio/mpeg" multiple required onchange="renderMusicUploadTracks()" class="music-file"></label>
+          <label class="text-xs text-gray-400">COVER FILE (OPTIONAL — DEFAULT MUSIC NOTE IF EMPTY)<input id="musicCoverFile" type="file" accept=".jpg,.jpeg,.png,.webp,.jfif,image/jpeg,image/png,image/webp" class="music-file"></label>
+          <label class="text-xs text-gray-400">TRACK FILES (.MP3, MULTIPLE)<input id="musicTrackFiles" type="file" accept=".mp3,audio/mpeg" multiple required onchange="renderMusicUploadTracks()" class="music-file"></label>
         </div>
         <div id="musicTrackInformationSection" class="hidden">
           <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-gray-300 uppercase">TRACK INFORMATION</span><span id="musicTrackCount" class="text-xs text-gray-400">0 SONGS</span></div>
@@ -2609,8 +2612,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       </div>
       <form id="h0w1eVideoAddForm" onsubmit="h0w1eSaveVideoFromAdmin(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <label class="text-xs text-gray-400 sm:col-span-2">TITLE<input id="h0w1eVideoAddTitle" class="music-input" type="text" maxlength="160" required autocomplete="off" placeholder="e.g. GTA Tập 1"></label>
-          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" required inputmode="url" placeholder="e.g. https://.../videos/example.mp4"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">TITLE<input id="h0w1eVideoAddTitle" class="music-input" type="text" maxlength="160" required autocomplete="off" placeholder="Video Title"></label>
+          <label class="text-xs text-gray-400 sm:col-span-2">VIDEO URL<input id="h0w1eVideoAddUrl" class="music-input" type="url" required inputmode="url" placeholder="https://.../videos/example.mp4"></label>
           <label class="text-xs text-gray-400">UPLOADER<input id="h0w1eVideoAddUploader" class="music-input" type="text" maxlength="80" autocomplete="off" placeholder="e.g. Dũng Senpai"></label>
           <label class="text-xs text-gray-400">CATEGORY<input id="h0w1eVideoAddCategory" class="music-input" type="text" maxlength="60" list="h0w1eVideoCategoryList" autocomplete="off" placeholder="e.g. Gaming"><datalist id="h0w1eVideoCategoryList"><option value="AI Film"></option><option value="Gaming"></option></datalist></label>
           <label class="text-xs text-gray-400 sm:col-span-2">DESCRIPTION<textarea id="h0w1eVideoAddDescription" class="music-input" rows="2" maxlength="1000" placeholder="Description"></textarea></label>
@@ -5384,22 +5387,8 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       queueContexts.search = [...songResults];
 
       let html = '';
-      if (artistResults.length) {
-        html += searchSection('ARTISTS', artistResults.length, `<div class="search-grid">${artistResults.map(a => `
-          <div onclick='openGroupDetail("artist", decodeURIComponent(this.dataset.artist))' data-artist="${encodeDataValue(a.name)}" class="glass-card p-4 rounded-2xl cursor-pointer group flex flex-col items-center text-center">
-            <div class="w-24 h-24 rounded-full overflow-hidden mb-3 shadow-lg border-2 border-white/10">${artistAvatarHTML('w-full h-full group-hover:scale-105 transition duration-500', 'text-4xl')}</div>
-            <p class="font-bold text-sm text-white truncate w-full keep-case">${escapeHTML(a.name)}</p>
-            <p class="text-[10px] text-gray-400 mt-1 uppercase font-semibold">${formatCount(a.count, 'SONG')}</p>
-          </div>`).join('')}</div>`);
-      }
-      if (albumResults.length) {
-        html += searchSection('ALBUMS', albumResults.length, `<div class="search-grid">${albumResults.map(alb => `
-          <div onclick='openGroupDetail("album", decodeURIComponent(this.dataset.album))' data-album="${encodeDataValue(alb.name)}" class="glass-card p-3 rounded-2xl cursor-pointer group">
-            <div class="relative w-full aspect-square rounded-xl overflow-hidden mb-3 shadow-lg"><img src="${alb.cover}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="album"></div>
-            <p class="font-bold text-sm text-white truncate keep-case">${escapeHTML(alb.name)}</p>
-            <p class="text-[10px] text-gray-400 truncate mt-1 uppercase font-semibold">${albumDescriptionHTML(alb)}</p>
-          </div>`).join('')}</div>`);
-      }
+      if (artistResults.length) html += searchSection('ARTISTS', artistResults.length, `<div class="h0w1e-card-grid">${artistResults.map(a => h0w1eArtistCard(a.name, artistIndex.get(a.name) || [])).join('')}</div>`);
+      if (albumResults.length) html += searchSection('ALBUMS', albumResults.length, `<div class="h0w1e-card-grid">${albumResults.map(h0w1eAlbumCard).join('')}</div>`);
       if (videoResults.length) {
         html += searchSection('VIDEOS', videoResults.length, `<div class="h0w1e-video-grid">${videoResults.map(v => h0w1eVideoCard(v, true)).join('')}</div>`);
       }
@@ -5458,7 +5447,7 @@ html[data-theme="light"] #nav-home.active-nav.howie-management-selected{backgrou
       const titleEl = document.querySelector('title');
       const favicon = document.getElementById('dynamicFavicon');
       const defaultTitle = "H0W1E — Multimedia";
-      const defaultIcon = 'https://pub-caeda2673da04f08981e066b6c14b818.r2.dev/h0w1e.png';
+      const defaultIcon = 'https://pub-05c71ade887741969add5d4ed602eb19.r2.dev/musicserver%20icon.png';
 
       // No song in the player/queue: restore the default tab.
       if (!song) {
@@ -11927,7 +11916,6 @@ function ttOverlay(html) { var o = document.getElementById('ttOverlay'); if (!o)
 function ttHud() {
   var s = function (id, t) { var e = document.getElementById(id); if (e) e.textContent = t; };
   s('ttScore', TT.score.toLocaleString()); s('ttLines', String(TT.lines)); s('ttLevel', String(TT.level));
-  try { s('ttBest', Math.max(Number(localStorage.getItem(TT_BEST_KEY) || 0), TT.score).toLocaleString()); } catch (_) {}
   var pb = document.getElementById('ttPauseBtn');
   if (pb) { pb.querySelector('span').textContent = TT.paused ? 'RESUME' : 'PAUSE'; pb.querySelector('i').className = 'fa-solid ' + (TT.paused ? 'fa-play' : 'fa-pause'); }
   var best = 0; try { best = Number(localStorage.getItem(TT_BEST_KEY) || 0); } catch (_) {}
@@ -12121,9 +12109,6 @@ async function h0w1eSyncBest() {
   #nav-manage i{color:#a78bfa!important}
   #nav-manage.active-nav{background:linear-gradient(90deg,rgba(167,139,250,.24),rgba(167,139,250,.04));border-left:4px solid #a78bfa;color:#a78bfa!important}
   html[data-theme="light"] #nav-manage i,html[data-theme="light"] #nav-manage.active-nav{color:#7c3aed!important}
-  .gx-tetris .gx-stats{grid-template-columns:1fr 1fr}
-  .gx-tetris .gx-stats .gx-stat:first-child{grid-column:1/-1}
-  .gx-tetris .gx-stats .gx-stat:last-child{grid-column:1/-1}
 </style>
 <script id="h0w1e-rev12-script">
 /* ---------- Home and Manage are separate items ---------- */
@@ -12255,6 +12240,180 @@ function songMenuPlayNext() {
   renderQueueSidebarList(); updateFloatingNavControls(); schedulePlaybackSave();
   showToast('PLAYS NEXT');
 }
+</script>
+
+
+<style id="h0w1e-rev14-styles">
+  /* ===== One accent for everything Music (cyan) ===== */
+  .song-item-card,.h0w1e-media-card,.thhaof-sort-dropdown,#songMenu,#libraryHead,#queueSidebar,#playerFooter,#playlistDetailView,#groupDetailView,#searchView,#musicView,#discoverView,#albumsView,#artistsView,#albumInfoPop,
+  #addToPlaylistModal,#createPlaylistModal,#renamePlaylistModal,#musicUploadModal{--acc:#22d3ee;--acc-rgb:34,211,238;--acc-hi:#a5f3fc;--acc-solid:#0891b2;--acc-solid-hi:#06b6d4}
+  #addToPlaylistModal .bg-blue-600,#createPlaylistModal .bg-blue-600,#renamePlaylistModal .bg-blue-600{background-color:#0891b2!important}
+  #addToPlaylistModal .hover\:bg-blue-500:hover,#createPlaylistModal .hover\:bg-blue-500:hover,#renamePlaylistModal .hover\:bg-blue-500:hover{background-color:#06b6d4!important}
+  #addToPlaylistModal .text-blue-400,#createPlaylistModal .text-blue-400,#renamePlaylistModal .text-blue-400{color:#22d3ee!important}
+  #addToPlaylistModal .music-input:focus,#createPlaylistModal .music-input:focus,#renamePlaylistModal .music-input:focus{border-color:#22d3ee!important}
+
+  /* ===== Music hub ===== */
+  .music-browse{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
+  .music-browse button{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);color:var(--tx-2,#d1d5db);font-size:12px;font-weight:850;letter-spacing:.09em;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+  .music-browse button i{color:#22d3ee}
+  .music-browse button:hover{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.6);color:#a5f3fc;transform:translateY(-2px)}
+  .music-browse button:active{transform:scale(.97)}
+
+  /* ===== One card for everything (playlists get a cover mosaic) ===== */
+  .h0w1e-mosaic{display:grid;grid-template-columns:1fr 1fr;width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:linear-gradient(140deg,rgba(34,211,238,.22),rgba(14,165,233,.08))}
+  .h0w1e-mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+  .h0w1e-mosaic.is-one{grid-template-columns:1fr}
+  .h0w1e-mosaic .h0w1e-mosaic-icon{grid-column:1/-1;grid-row:1/-1;display:grid;place-items:center;font-size:38px;color:#67e8f9}
+  .h0w1e-mosaic.is-public{background:linear-gradient(140deg,rgba(139,92,246,.28),rgba(59,130,246,.1))}
+  .h0w1e-mosaic.is-public .h0w1e-mosaic-icon{color:#c4b5fd}
+
+  /* ===== Artist page: songs list + albums grid ===== */
+  .h0w1e-artist-home .h0w1e-section-head{margin-bottom:12px}
+  .h0w1e-artist-home .h0w1e-section-head button{font-size:11px}
+
+  /* ===== Album credits popover ===== */
+  #groupInfoBtn{width:46px;height:46px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);color:var(--tx-2,#d1d5db);font-size:15px;transition:background .15s ease,color .15s ease}
+  #groupInfoBtn:hover{background:rgba(34,211,238,.22);color:#a5f3fc}
+  #groupInfoBtn.hidden{display:none}
+  #albumInfoPop{position:fixed;z-index:120;min-width:230px;max-width:min(320px,calc(100vw - 24px));padding:14px 16px;border-radius:14px;background:#1b1c27;border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px -12px rgba(0,0,0,.7);text-transform:none}
+  #albumInfoPop.hidden{display:none}
+  #albumInfoPop dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0}
+  #albumInfoPop dt{font-size:9px;font-weight:850;letter-spacing:.14em;color:var(--tx-3,#9ca3af);text-transform:uppercase;padding-top:2px}
+  #albumInfoPop dd{margin:0;font-size:12px;font-weight:650;color:var(--tx,#fff)}
+
+  /* ===== Playing queue: ⋯ menu holds Auto Play ===== */
+  #queueSidebar .np-head{position:relative;gap:4px}
+  #queueSidebar .np-head h3{margin-right:auto}
+  .np-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:240px;padding:6px;border-radius:14px;background:#1b1c27;border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+  .np-menu.hidden{display:none}
+  #queueMenuBtn{position:relative}
+  #queueMenuBtn.is-on::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee}
+</style>
+
+<script id="h0w1e-rev14-script">
+/* ---------- Recently played ---------- */
+var h0w1eLastRecorded = null;
+function h0w1eRecentKey() { return 'h0w1e-recent-songs-' + (currentUser?.id || 'guest'); }
+function h0w1eRecentIds() { try { return JSON.parse(localStorage.getItem(h0w1eRecentKey()) || '[]') || []; } catch (_) { return []; } }
+function h0w1eRecentSongs() {
+  var map = new Map(songs.map(function (s) { return [String(s.id), s]; }));
+  return h0w1eRecentIds().map(function (id) { return map.get(String(id)); }).filter(Boolean);
+}
+audio.addEventListener('playing', function () {
+  var s = currentQueue[currentSongIndex]; if (!s || h0w1eLastRecorded === s.id) return;
+  h0w1eLastRecorded = s.id;
+  var ids = h0w1eRecentIds().filter(function (x) { return String(x) !== String(s.id); }); ids.unshift(s.id);
+  try { localStorage.setItem(h0w1eRecentKey(), JSON.stringify(ids.slice(0, 40))); } catch (_) {}
+  var v = document.getElementById('musicView'); if (v && !v.classList.contains('hidden')) renderMusicView();
+});
+
+/* ---------- Music hub: two shelves ---------- */
+function renderMusicView() {
+  var empty = function (t) { return '<p class="text-xs text-gray-500 py-5">' + t + '</p>'; };
+  var r1 = document.getElementById('musicNewAlbumsRail'), r2 = document.getElementById('musicRecentRail');
+  var newest = [...albumIndex.keys()].map(getAlbumInfo).sort(function (a, b) { return b.upload - a.upload; }).slice(0, 18);
+  if (r1) r1.innerHTML = newest.length ? newest.map(h0w1eAlbumCard).join('') : empty('NO ALBUMS YET');
+  var recent = h0w1eRecentSongs().slice(0, 18); queueContexts.recentShelf = [...recent];
+  if (r2) r2.innerHTML = recent.length ? recent.map(function (s) { return h0w1eSongCard(s, 'recentShelf'); }).join('') : empty('PLAY SOMETHING AND IT WILL SHOW UP HERE');
+  renderMusicPlaylistShelves();
+}
+
+/* ---------- Playlist card = the same card as albums / artists ---------- */
+function h0w1ePlaylistCard(pl, isPublic) {
+  var ids = isPublic ? (pl.playlist_songs || []).map(function (x) { return x.song_id; }) : (pl.songIds || []);
+  var map = new Map(songs.map(function (s) { return [String(s.id), s]; }));
+  var covers = ids.map(function (id) { return map.get(String(id)); }).filter(function (s) { return s && s.cover; }).slice(0, 4);
+  var click = isPublic ? 'openPublicMusicPlaylist(\'' + haEscape(String(pl.id)) + '\')' : 'openPlaylistDetail(\'' + haEscape(String(pl.id)) + '\')';
+  var art = covers.length
+    ? '<span class="h0w1e-mosaic' + (covers.length < 4 ? ' is-one' : '') + (isPublic ? ' is-public' : '') + '">' + (covers.length < 4 ? '<img src="' + haEscape(covers[0].cover) + '" alt="" loading="lazy">' : covers.map(function (s) { return '<img src="' + haEscape(s.cover) + '" alt="" loading="lazy">'; }).join('')) + '</span>'
+    : '<span class="h0w1e-mosaic is-one' + (isPublic ? ' is-public' : '') + '"><span class="h0w1e-mosaic-icon"><i class="fa-solid ' + (isPublic ? 'fa-globe' : 'fa-list-ul') + '"></i></span></span>';
+  return '<button type="button" class="h0w1e-media-card" onclick="' + click + '" title="' + haEscape(pl.name) + '">' + art + '<h3>' + haEscape(pl.name) + '</h3><p>' + (isPublic ? 'PUBLIC PLAYLIST' : 'PLAYLIST') + '</p><p class="h0w1e-card-sub">' + formatCount(ids.length, 'SONG') + '</p></button>';
+}
+
+/* ---------- Credits: cards and the album header only show the artists ---------- */
+function h0w1eArtistLinks(info) {
+  var seen = new Set(), names = [];
+  String(info.artist || '').split(',').forEach(function (x) { x = x.trim(); if (x && !seen.has(x)) { seen.add(x); names.push(x); } });
+  return names.map(function (n) {
+    var key = canonicalArtist(n);
+    return artistIndex.has(key) ? '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(key) + '">' + haEscape(n) + '</span>' : haEscape(n);
+  }).join(', ');
+}
+function h0w1eCreditLinks(names) {
+  return String(names || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean).map(function (n) {
+    var key = canonicalArtist(n);
+    return artistIndex.has(key) ? '<span class="go-link" data-go="artist" data-name="' + encodeURIComponent(key) + '">' + haEscape(n) + '</span>' : haEscape(n);
+  }).join(', ');
+}
+function h0w1eHideAlbumInfo() { var p = document.getElementById('albumInfoPop'); if (p) p.classList.add('hidden'); }
+function h0w1eToggleAlbumInfo(e) {
+  e.stopPropagation();
+  var pop = document.getElementById('albumInfoPop'), btn = document.getElementById('groupInfoBtn');
+  if (!pop) { pop = document.createElement('div'); pop.id = 'albumInfoPop'; pop.className = 'hidden'; document.body.appendChild(pop); }
+  if (!pop.classList.contains('hidden')) { pop.classList.add('hidden'); return; }
+  var info = getAlbumInfo(h0w1eAlbumKeyNow()); if (!info) return;
+  var rows = [['TYPE', haEscape(info.type || '')], ['RELEASED', haEscape(groupBannerReleaseDate(info.releaseDate) || '—')], ['SONGS', String(info.count)]];
+  if (info.producer) rows.push(['PRODUCER', h0w1eCreditLinks(info.producer)]);
+  pop.innerHTML = '<dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>';
+  pop.classList.remove('hidden');
+  var r = btn.getBoundingClientRect();
+  pop.style.left = Math.max(12, Math.min(window.innerWidth - pop.offsetWidth - 12, r.left + r.width / 2 - pop.offsetWidth / 2)) + 'px';
+  pop.style.top = (r.bottom + 8) + 'px';
+}
+document.addEventListener('pointerdown', function (e) {
+  var pop = document.getElementById('albumInfoPop');
+  if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target) && !(e.target.closest && e.target.closest('#groupInfoBtn'))) pop.classList.add('hidden');
+  var q = document.getElementById('queueMenuPop');
+  if (q && !q.classList.contains('hidden') && !q.contains(e.target) && !(e.target.closest && e.target.closest('#queueMenuBtn'))) h0w1eToggleQueueMenu(null, false);
+}, true);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { h0w1eHideAlbumInfo(); h0w1eToggleQueueMenu(null, false); } });
+(function () {
+  var prevOpen = window.openGroupDetail;
+  window.openGroupDetail = function (type, key) {
+    var r = prevOpen.apply(this, arguments);
+    h0w1eHideAlbumInfo();
+    var add = document.getElementById('groupAddToPlaylistBtn'), btn = document.getElementById('groupInfoBtn');
+    if (add && !btn) {
+      btn = document.createElement('button'); btn.id = 'groupInfoBtn'; btn.type = 'button'; btn.title = 'Album details'; btn.setAttribute('aria-label', 'Album details');
+      btn.innerHTML = '<i class="fa-solid fa-ellipsis"></i>'; btn.addEventListener('click', h0w1eToggleAlbumInfo);
+      add.insertAdjacentElement('afterend', btn);
+    }
+    if (btn) btn.classList.toggle('hidden', type !== 'album');
+    return r;
+  };
+})();
+
+/* ---------- Artist page: a few songs, then the albums ---------- */
+var h0w1eArtistExpanded = false, h0w1eArtistFor = null;
+function h0w1eRenderArtistHome(key) {
+  var list = document.getElementById('groupSongsList'); if (!list) return;
+  if (h0w1eArtistFor !== key) { h0w1eArtistFor = key; h0w1eArtistExpanded = false; }
+  var all = artistIndex.get(key) || [], sorted = sortSongsArray(all, sortStates.songs);
+  queueContexts.group = [...sorted]; queueContexts.groupBase = [...all];
+  var shown = h0w1eArtistExpanded ? sorted : sorted.slice(0, 5);
+  var albums = sortAlbumCollection([...new Set(all.map(function (s) { return s.album; }))].map(getAlbumInfo), sortStates.albums);
+  var toggle = sorted.length > 5 ? '<button type="button" onclick="h0w1eArtistToggleSongs()">' + (h0w1eArtistExpanded ? 'SHOW LESS' : 'SHOW ALL (' + sorted.length + ')') + '</button>' : '';
+  list.className = 'h0w1e-artist-home';
+  list.innerHTML = '<section class="mb-9"><div class="h0w1e-section-head"><h2>SONGS</h2>' + toggle + '</div><div class="flex flex-col gap-2">' + shown.map(function (s, i) { return generateSongRowHTML(s, i, 'group'); }).join('') + '</div></section>' +
+    '<section class="mb-6"><div class="h0w1e-section-head"><h2>ALBUMS</h2></div><div class="h0w1e-card-grid">' + albums.map(h0w1eAlbumCard).join('') + '</div></section>';
+  try { updateHighlightItem(); } catch (_) {}
+}
+function h0w1eArtistToggleSongs() { h0w1eArtistExpanded = !h0w1eArtistExpanded; h0w1eRenderArtistHome(currentGroupKey); }
+
+/* ---------- Playing queue ⋯ menu ---------- */
+function h0w1eToggleQueueMenu(e, force) {
+  if (e) e.stopPropagation();
+  var pop = document.getElementById('queueMenuPop'), btn = document.getElementById('queueMenuBtn'); if (!pop) return;
+  var open = typeof force === 'boolean' ? force : pop.classList.contains('hidden');
+  pop.classList.toggle('hidden', !open);
+  if (btn) btn.setAttribute('aria-expanded', String(open));
+}
+(function () {
+  var t = document.getElementById('autoPlayToggle'), b = document.getElementById('queueMenuBtn'); if (!t || !b) return;
+  var sync = function () { b.classList.toggle('is-on', t.getAttribute('aria-checked') === 'true'); };
+  new MutationObserver(sync).observe(t, { attributes: true, attributeFilter: ['aria-checked'] }); sync();
+})();
+try { if (songs.length) renderMusicView(); } catch (_) {}
 </script>
 
 </body>
